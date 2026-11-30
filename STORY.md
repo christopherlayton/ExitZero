@@ -1,0 +1,69 @@
+# Exit Zero — the story
+
+## Premise
+
+You've just bought a tired 1990s camper van called the *Shebang* from Mags Lund, a retired
+surveyor who drove it for twenty years. Mags is heading overseas and left you three things: the
+keys, the van's old dashboard laptop, and the **glovebox drive**, a folder tree of every trip she
+took: photos named every which way, fuel-receipt spreadsheets in three date formats, campsite notes,
+a route file, and a crate of half-finished shell scripts.
+
+Her note, taped to the steering wheel:
+
+> Everything you need to find my favourite places is on the drive. The laptop only speaks shell.
+> Start in the driveway. — M.
+
+Each leg of the trip teaches a skill, and with it you recover **one Postcard**: one of Mags's
+favourite places, found by commands you can now write. By The Coast you'll have a script that
+rebuilds her whole route from the archive, the same kind of tool you'd write to tame your own
+folders of data files.
+
+## Rules for the story
+
+- **Every number is real for its source.** Numbers about Mags's trips come from the glovebox drive
+  as `scripts/make_glovebox.swift` generates it; numbers about the wider world come from the
+  data bank (`Content/data-bank/`). The command that produces each number is listed below, in the
+  shell. If the data changes, rerun the commands and update the text.
+- **The glovebox drive is fiction and says so.** Mags and her trips are made up; real places may be
+  named (a national park, a highway), but nothing is claimed about real people.
+- **Tell what the archive shows; don't solve the leg's puzzle.** A Postcard's text appears once the
+  leg is complete; a leg's arrival text poses the question its skills answer.
+- **Messy on purpose.** The drive's mess is the curriculum: spaces and parentheses in filenames,
+  `IMG_0042.JPG` next to `img_42.jpeg`, a `.DS_Store` in every folder, Windows line endings in one
+  CSV, dates as `2019-07-04`, `07/04/2019` and `4 Jul 2019`, a duplicate trip folder, a script
+  that only works in Bash 3.2. Each problem is planted where a leg teaches the fix.
+
+## Where the story appears
+
+- **Leg arrival** (`briefing` in `leg.json`): shown in the leg panel on the Road Atlas.
+- **Postcard** (`postcard` {title, place, text} in `leg.json`): shown once the leg is complete, on
+  the completion card of the stop that completes it, and in the Postcard wall in the Logbook.
+- **"From the glovebox" call-outs** in lessons, where a skill meets the archive.
+- **Long Hauls** on The Coast use the whole drive; the finale, *The Whole Shebang*, is a single
+  script (with usage, dry-run, logging and tests) that rebuilds Mags's route and prints her
+  itinerary, then finds the place she marked "come back here".
+
+## Legs, hooks and Postcards (plan; numbers filled in at the content steps)
+
+| # | Leg | Arrival hook | Postcard (what the skill recovers) |
+|---|---|---|---|
+| 0 | The Driveway | The laptop boots to a blinking prompt. Learn to ask it where you are and what's here. | The drive's top-level folders: how many years of trips there are. |
+| 1 | Cubby Hollow | The drive is a jumble. Make a home for things. | The oldest trip folder, found by sorting, and the first place it names. |
+| 2 | Pipeline Pass | The fuel receipts hold the route, if you can sift them. | The town where Mags bought fuel most often (`cut \| sort \| uniq -c \| sort -rn`). |
+| 3 | Quote Canyon | Half the filenames have spaces and some have `$` in them. | A photo folder that only opens when quoted properly, and the canyon it shows. |
+| 4 | Shebang Springs | Mags's first script, `where.sh`, won't run. | `where.sh` running at last, printing the trip it was written for. |
+| 5 | Fork Junction | Her notes rate campsites in three different ways. | The campsite she rated highest, by a script that understands all three. |
+| 6 | Switchback Ridge | Four hundred photos, one at a time. | The busiest day of photos on any trip. |
+| 7 | Function Falls | Her scripts repeat themselves; give them a toolbox. | The longest drive day, from a small library of trip functions. |
+| 8 | Sed & Awk Badlands | Three date formats and Windows line endings in one file. | Total miles per year once the dates agree (and what a gallon cost each year). |
+| 9 | Parameter Plains | Names like `2019 - Utah (final) FINAL.txt`. | Every place she visited more than once, counted in an associative array. |
+| 10 | Dotfile Harbor | The laptop's shell still has Mags's prompt and aliases. | Her alias `home=` points at the place she calls home. |
+| 11 | Process Pines | Her photo script takes an hour; run things side by side. | The year with the most photos, counted in parallel. |
+| 12 | Mac Mesa | The laptop is a Mac; use what's built in. | A photo's creation date and size (`sips -g`), placing her favourite shot. |
+| 13 | The Coast | Put it all together. | *The Whole Shebang*: the full route, and "come back here". |
+| 14 | *(optional)* Research Rig | Back from the road, with data of your own. | A one-command analysis pipeline: Rscript and Quarto, run from a script. |
+
+## Commands that reproduce each number
+
+*(Empty until content steps; every Postcard number gets the exact shell command here, run
+against the generated glovebox drive or the data bank.)*

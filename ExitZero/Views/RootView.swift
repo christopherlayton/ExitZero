@@ -1,0 +1,80 @@
+import SwiftUI
+
+/// The sidebar's sections.
+enum Destination: String, CaseIterable, Identifiable {
+    case atlas, campfire, garage, logbook
+
+    var id: Self { self }
+
+    var title: String {
+        switch self {
+        case .atlas: "Road Atlas"
+        case .campfire: "Campfire"
+        case .garage: "Garage"
+        case .logbook: "Logbook"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .atlas: "map"
+        case .campfire: "flame"
+        case .garage: "wrench.and.screwdriver"
+        case .logbook: "book.closed"
+        }
+    }
+
+    /// What the section is for, under its title in the sidebar's help tag.
+    var help: String {
+        switch self {
+        case .atlas: "The route: every stop is a shell skill."
+        case .campfire: "Quick review cards for skills you've cleared."
+        case .garage: "Interactive tools that make the shell's invisible steps visible."
+        case .logbook: "Your rank, miles, badges and Postcards."
+        }
+    }
+}
+
+struct RootView: View {
+    @State private var destination: Destination? = .atlas
+    @Environment(GameModel.self) private var model
+    @AppStorage(Preferences.codeFontSize) private var codeFontSize = Preferences.defaultCodeFontSize
+    @AppStorage(Preferences.lessonFontSize) private var lessonFontSize = Preferences.defaultLessonFontSize
+
+    var body: some View {
+        @Bindable var model = model
+        NavigationSplitView {
+            List(Destination.allCases, selection: $destination) { item in
+                Label(item.title, systemImage: item.symbol)
+                    .help(item.help)
+                    .tag(item)
+            }
+            .navigationSplitViewColumnWidth(min: 180, ideal: 200)
+        } detail: {
+            switch destination ?? .atlas {
+            case .atlas:
+                NavigationStack(path: $model.path) {
+                    RoadAtlasView()
+                        .navigationDestination(for: String.self) { id in
+                            // Level screens arrive in Step 4.
+                            ContentUnavailableView(model.level(id: id)?.title ?? "Level not found",
+                                                   systemImage: "hammer",
+                                                   description: Text("This level can't be played yet."))
+                        }
+                }
+            case .campfire:
+                CampfireView()
+            case .garage:
+                GarageView()
+            case .logbook:
+                LogbookView()
+            }
+        }
+        .overlay(alignment: .bottom) { BadgeToast() }
+        .environment(\.codeFontSize, CGFloat(codeFontSize))
+        .environment(\.lessonFontSize, CGFloat(lessonFontSize))
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in
+            model.save()
+        }
+    }
+}

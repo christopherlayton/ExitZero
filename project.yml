@@ -1,0 +1,52 @@
+name: ExitZero
+options:
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  ExitZero:
+    type: application
+    platform: macOS
+    sources:
+      - ExitZero
+      # Step 2 adds Shell/ (runner.zsh, checks.zsh, mocks/) and Step 3 adds Content/,
+      # each copied into the app as a folder resource.
+    info:
+      path: ExitZero/Info.plist
+      properties:
+        CFBundleDisplayName: Exit Zero
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.education
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.exitzero.ExitZero
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon   # drawn by scripts/make_app_icon.swift
+        PRODUCT_NAME: ExitZero
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        # The app runs shells and sandbox-exec, so it can't live in the App Sandbox.
+        # Learner code is sandboxed instead (Step 2).
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: NO
+    scheme:
+      testTargets:
+        - ExitZeroTests
+  ExitZeroTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - ExitZeroTests
+    dependencies:
+      - target: ExitZero
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.exitzero.ExitZeroTests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
