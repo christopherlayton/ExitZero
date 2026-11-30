@@ -1,0 +1,4 @@
+Trip: Grand Canyon
+Year: 2005
+Nights: 19
+Miles: 1000

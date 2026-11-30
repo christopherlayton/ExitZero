@@ -1,0 +1,11 @@
+{
+  "id": 6,
+  "name": "Switchback Ridge",
+  "skills": "for, while IFS= read -r, until, break / continue, find -print0 | xargs -0, {1..10} vs seq",
+  "concepts": "Spaces and newlines in filenames",
+  "map_position": {
+    "x": 0.465,
+    "y": 0.311
+  },
+  "briefing": "Four hundred photos, one at a time."
+}

@@ -40,6 +40,15 @@ struct RoadAtlasView: View {
             .scrollIndicators(.hidden)
         }
         .overlay(alignment: .top) { HUDBar(player: model.player).padding(.top, 12) }
+        .overlay {
+            if let loadError = model.loadError {
+                ContentUnavailableView("Couldn't load the road atlas", systemImage: "exclamationmark.triangle",
+                                       description: Text(loadError))
+                    .padding(30)
+                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20))
+                    .frame(maxWidth: 520)
+            }
+        }
         .overlay(alignment: .trailing) {
             if let leg = legs.first(where: { $0.id == selectedID }) {
                 LegPanel(leg: leg, stars: model.bestStars, isOpen: model.isOpen, open: model.open) {

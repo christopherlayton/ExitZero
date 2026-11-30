@@ -1,0 +1,4 @@
+Trip: Sierra Nevada
+Year: 2009
+Nights: 11
+Miles: 400

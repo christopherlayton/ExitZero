@@ -1,0 +1,11 @@
+{
+  "id": 1,
+  "name": "Cubby Hollow",
+  "skills": "paths, ~ . .., ls -la, mkdir -p, touch, cp, mv, rm (safely), hidden files, find, du, file",
+  "concepts": "The filesystem as a tree; nothing goes to the Trash",
+  "map_position": {
+    "x": 0.119,
+    "y": 0.731
+  },
+  "briefing": "The drive is a jumble. Make a home for things."
+}

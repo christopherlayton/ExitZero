@@ -1,0 +1,11 @@
+{
+  "id": 8,
+  "name": "Sed & Awk Badlands",
+  "skills": "grep -E, regular expressions, sed (BSD -i ''), awk fields and sums, sort -k -t, join, paste, column",
+  "concepts": "Text as data; CSV pitfalls",
+  "map_position": {
+    "x": 0.604,
+    "y": 0.734
+  },
+  "briefing": "Three date formats and Windows line endings in one file."
+}

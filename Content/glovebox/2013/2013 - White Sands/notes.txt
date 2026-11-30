@@ -1,0 +1,4 @@
+Trip: White Sands
+Year: 2013
+Nights: 8
+Miles: 350

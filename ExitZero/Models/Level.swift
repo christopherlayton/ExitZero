@@ -84,17 +84,23 @@ struct LongHaulStep: Hashable, Sendable, Decodable {
     let summary: String?
 }
 
-/// One level. Step 3 loads these from folders under each leg:
+/// One level, loaded by `ContentLibrary` from a folder under its leg:
 ///
-///     level.json     id, title, summary, type, shell, miles, par, hints, unlocks, time_limit
+///     level.json     id, title, summary, type, shell, miles, par, hints, unlocks, time_limit,
+///                    quiz, steps, args, stdin, portable, shellcheck_allow, glovebox
 ///     lesson.md      briefing text (Markdown)
 ///     starter.sh     what the editor starts with (.zsh for zsh levels)
 ///     solution.sh    reference answer
 ///     check.zsh      checks, using the helpers in Shell/checks.zsh
-///     setup.sh       optional: runs silently in the sandbox first
-///     files/         optional fixture tree copied into the sandbox
+///     setup.sh       optional: runs silently in the sandbox first (always Bash 5)
+///     files/         optional fixture tree copied into the sandbox's work folder
 ///
-/// Until then there are no levels: the Road Atlas shows the legs with no stops in them.
+/// - `args` and `stdin` are what the learner's own Run uses (checks can run the script again
+///   with others, see `run_script`).
+/// - `portable: true` means the solution must also pass under Bash 3.2 (the validator checks).
+/// - `shellcheck_allow` lists ShellCheck codes the solution may trigger (e.g. "SC2086").
+/// - `glovebox: true` means `files/` is part of the glovebox drive and must match it exactly.
+/// - Briefing and Predict levels have a `quiz` list instead of script files.
 struct Level: Identifiable, Hashable, Sendable {
     let id: String
     let title: String
@@ -113,6 +119,11 @@ struct Level: Identifiable, Hashable, Sendable {
     var quiz: [QuizQuestion]? = nil
     /// The steps, for Long Haul levels.
     var steps: [LongHaulStep]? = nil
+    var args: [String] = []
+    var stdin = ""
+    var portable = false
+    var shellcheckAllow: [String] = []
+    var usesGlovebox = false
 
     var lesson = ""
     var starterCode = ""
@@ -122,4 +133,13 @@ struct Level: Identifiable, Hashable, Sendable {
 
     /// The folder the level was loaded from (nil for levels made in code, e.g. in tests).
     var folder: URL? = nil
+    /// The level's `files/` fixture folder, if it has one.
+    var filesFolder: URL? = nil
+
+    /// A job that runs `code` the way this level does: its shell, arguments, stdin, setup,
+    /// fixture files and time limit, with or without its checks.
+    func job(code: String, check: Bool = true, shell: ShellKind? = nil) -> ShellJob {
+        ShellJob(shell: shell ?? self.shell, code: code, args: args, stdin: stdin, setup: setupCode,
+                 files: filesFolder, checks: check && !checkCode.isEmpty ? checkCode : nil, timeLimit: timeLimit)
+    }
 }

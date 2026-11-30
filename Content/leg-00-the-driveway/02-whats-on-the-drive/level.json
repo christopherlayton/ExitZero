@@ -1,0 +1,14 @@
+{
+  "id": "driveway.whats-on-the-drive",
+  "title": "What's on the Drive",
+  "summary": "Your first script: one command, ls.",
+  "type": "script",
+  "shell": "bash",
+  "miles": 50,
+  "par": 2,
+  "glovebox": true,
+  "hints": [
+    "The command that lists a folder is two letters long.",
+    "On a line of its own under the comments, type `ls`."
+  ]
+}

@@ -1,0 +1,4 @@
+Trip: Olympic Peninsula
+Year: 2014
+Nights: 21
+Miles: 1100

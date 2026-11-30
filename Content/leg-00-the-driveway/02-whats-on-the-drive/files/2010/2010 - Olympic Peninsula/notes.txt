@@ -1,0 +1,4 @@
+Trip: Olympic Peninsula
+Year: 2010
+Nights: 14
+Miles: 450

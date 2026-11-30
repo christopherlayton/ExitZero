@@ -1,0 +1,36 @@
+{
+  "id": "driveway.echo-echo",
+  "title": "Echo, Echo",
+  "summary": "Predict what echo prints, then see what Bash really does.",
+  "type": "predict",
+  "shell": "bash",
+  "miles": 40,
+  "hints": [
+    "The shell splits a line into words at spaces before echo ever sees it.",
+    "Quotes keep a group of characters, spaces and all, together as one word.",
+    "In Bash, `echo -n` leaves off the newline at the end."
+  ],
+  "quiz": [
+    {
+      "prompt": "What does this print?",
+      "code": "echo Hello,     driveway",
+      "choices": ["Hello,     driveway", "Hello, driveway", "Hello,driveway"],
+      "answer": 1,
+      "explain": "The shell splits the line into words at the spaces, so echo gets two arguments, `Hello,` and `driveway`, and prints them with one space between."
+    },
+    {
+      "prompt": "And with quotes?",
+      "code": "echo \"Hello,     driveway\"",
+      "choices": ["Hello,     driveway", "Hello, driveway", "\"Hello,     driveway\""],
+      "answer": 0,
+      "explain": "The quotes make everything inside them one argument, spaces included. The quotes themselves are removed by the shell; echo never sees them."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "echo -n no newline\necho .",
+      "choices": ["no newline\n.", "no newline.", "-n no newline\n."],
+      "answer": 1,
+      "explain": "In Bash, `-n` tells echo not to end with a newline, so the next echo carries on on the same line. (Other shells' echo can treat options differently; `printf` is the portable way.)"
+    }
+  ]
+}

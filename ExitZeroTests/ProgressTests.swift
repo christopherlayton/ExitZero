@@ -231,13 +231,15 @@ struct SaveTests {
 @Suite("Game model")
 @MainActor
 struct GameModelTests {
-    @Test func placeholderAtlasMatchesThePlan() {
-        let legs = Leg.placeholderAtlas
+    @Test func theBundledContentHasEveryLegOfThePlan() {
+        let model = GameModel(store: .temporary())
+        #expect(model.loadError == nil)
+        let legs = model.legs
         #expect(legs.map(\.id) == Array(0...14))
         #expect(legs.filter(\.isOptional).map(\.name) == ["Research Rig"])
         #expect(legs.allSatisfy { (0...1).contains($0.mapPosition.x) && (0...1).contains($0.mapPosition.y) })
-        let model = GameModel(store: .temporary())
-        #expect(model.legs.first?.status == .current)
+        #expect(legs.allSatisfy { !$0.briefing.isEmpty })
+        #expect(legs.first?.status == .current)
         #expect(model.currentLegID == 0)
     }
 

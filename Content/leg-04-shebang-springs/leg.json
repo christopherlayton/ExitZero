@@ -1,0 +1,11 @@
+{
+  "id": 4,
+  "name": "Shebang Springs",
+  "skills": "shebang, chmod +x, ./script, $PATH, $1 $# \"$@\", shift, exit, $?, read -r, set -euo pipefail",
+  "concepts": "Exit status as the language of success",
+  "map_position": {
+    "x": 0.327,
+    "y": 0.401
+  },
+  "briefing": "Mags's first script, where.sh, won't run."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "driveway.shell-and-terminal",
+  "title": "Shell and Terminal",
+  "summary": "What the blinking prompt is, and which shells this Mac has.",
+  "type": "briefing",
+  "miles": 30,
+  "hints": [
+    "Terminal draws the window and passes on what you type; something else decides what it means.",
+    "Apple changed the default shell for new accounts in macOS Catalina (10.15).",
+    "Bash 4 and later are licensed under GPLv3; Apple only ships software under the older GPLv2."
+  ],
+  "quiz": [
+    {
+      "prompt": "You type `ls` and press Return. Which program reads that line and runs the `ls` command?",
+      "choices": ["Terminal, the app", "The shell, a program running inside Terminal's window", "Finder"],
+      "answer": 1,
+      "explain": "Terminal shows text and passes your typing to the shell (zsh or Bash). The shell works out what the line means and starts the `ls` program."
+    },
+    {
+      "prompt": "Since macOS Catalina (10.15, 2019), which shell does a new user account on a Mac get by default?",
+      "choices": ["Bash 3.2", "zsh", "Bash 5"],
+      "answer": 1,
+      "explain": "Catalina made zsh the default login shell for new accounts. Bash 3.2 is still installed at /bin/bash."
+    },
+    {
+      "prompt": "Why does this Mac have two Bashes, /bin/bash (3.2) and /opt/homebrew/bin/bash (5)?",
+      "choices": [
+        "Apple stopped at Bash 3.2, the last version under the GPLv2 licence; Bash 5 was installed separately with Homebrew",
+        "Bash 3.2 is for Intel Macs and Bash 5 for Apple silicon",
+        "Bash 3.2 is the newer one"
+      ],
+      "answer": 0,
+      "explain": "Bash 4.0 (2009) moved to GPLv3, which Apple doesn't ship, so macOS kept Bash 3.2 from 2006. In this game, scripts run in Homebrew's Bash 5 unless a level says otherwise."
+    }
+  ]
+}

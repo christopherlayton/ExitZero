@@ -1,0 +1,12 @@
+{
+  "id": 14,
+  "name": "Research Rig",
+  "skills": "Rscript in scripts, quarto render, batch-processing data files, make basics",
+  "concepts": "A reproducible analysis pipeline",
+  "map_position": {
+    "x": 0.93,
+    "y": 0.62
+  },
+  "optional": true,
+  "briefing": "Back from the road, with data of your own."
+}

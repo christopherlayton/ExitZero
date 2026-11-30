@@ -1,0 +1,4 @@
+Trip: Death Valley
+Year: 2008
+Nights: 21
+Miles: 1150

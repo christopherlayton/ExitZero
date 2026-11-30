@@ -1,0 +1,11 @@
+{
+  "id": 11,
+  "name": "Process Pines",
+  "skills": "ps, &, jobs, wait, kill, signals, subshells, export, pipeline exit status, xargs -P",
+  "concepts": "Why cd in a subshell or | while read loses changes",
+  "map_position": {
+    "x": 0.812,
+    "y": 0.396
+  },
+  "briefing": "Her photo script takes an hour; run things side by side."
+}

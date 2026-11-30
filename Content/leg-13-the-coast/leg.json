@@ -1,0 +1,11 @@
+{
+  "id": 13,
+  "name": "The Coast",
+  "skills": "getopts, usage messages, logging, dry-run flags, error handling, ShellCheck, a tiny test harness",
+  "concepts": "Robust, readable, tested scripts",
+  "map_position": {
+    "x": 0.95,
+    "y": 0.314
+  },
+  "briefing": "Put it all together."
+}

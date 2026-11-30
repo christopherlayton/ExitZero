@@ -1,0 +1,4 @@
+Trip: White Sands
+Year: 2009
+Nights: 16
+Miles: 1450

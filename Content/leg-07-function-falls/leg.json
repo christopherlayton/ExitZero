@@ -1,0 +1,11 @@
+{
+  "id": 7,
+  "name": "Function Falls",
+  "skills": "functions, local, return vs output, arguments, source, mktemp, trap ... EXIT",
+  "concepts": "Scope; cleaning up after yourself",
+  "map_position": {
+    "x": 0.535,
+    "y": 0.525
+  },
+  "briefing": "Her scripts repeat themselves; give them a toolbox."
+}

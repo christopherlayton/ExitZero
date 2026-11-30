@@ -1,0 +1,4 @@
+Trip: Moab
+Year: 2024
+Nights: 4
+Miles: 1750

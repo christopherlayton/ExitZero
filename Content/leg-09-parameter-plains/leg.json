@@ -1,0 +1,11 @@
+{
+  "id": 9,
+  "name": "Parameter Plains",
+  "skills": "indexed and associative arrays, ${var:-default}, ${var#} ${var%}, ${var//a/b}, ${#var}, case changes",
+  "concepts": "Bash vs zsh arrays (zsh counts from 1); Bash 3.2 limits",
+  "map_position": {
+    "x": 0.673,
+    "y": 0.782
+  },
+  "briefing": "Names like 2019 - Utah (final) FINAL.txt."
+}

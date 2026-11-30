@@ -1,0 +1,11 @@
+{
+  "id": 5,
+  "name": "Fork Junction",
+  "skills": "if, test / [ ] / [[ ]], string, number and file tests, && / ||, case, (( ))",
+  "concepts": "Conditions are commands",
+  "map_position": {
+    "x": 0.396,
+    "y": 0.256
+  },
+  "briefing": "Her notes rate campsites in three different ways."
+}

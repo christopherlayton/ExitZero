@@ -1,0 +1,16 @@
+{
+  "id": 0,
+  "name": "The Driveway",
+  "skills": "prompt, commands, arguments, options, echo, pwd, ls, cd, man, --help, history, tab completion",
+  "concepts": "What a shell and a terminal are; Bash vs zsh on macOS",
+  "map_position": {
+    "x": 0.05,
+    "y": 0.52
+  },
+  "briefing": "The laptop boots to a blinking prompt. Learn to ask it where you are and what's here.",
+  "postcard": {
+    "title": "Postcard 1: Nineteen Summers",
+    "place": "The Driveway",
+    "text": "The glovebox drive has a folder for every year Mags took the van out: 19 of them, from 2005 to 2024. One year is missing. In 2020 the Shebang never left the driveway."
+  }
+}

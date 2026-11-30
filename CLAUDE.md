@@ -20,6 +20,8 @@ Xcode-beta is the only Xcode and is not the selected toolchain, so scripts set
 - `scripts/test.sh [xcodebuild args]`: unit tests (Swift Testing). Tests use temporary progress files, never the real save.
 - `scripts/package.sh`: Release build wrapped in `build/ExitZero-<version>.pkg`.
 - `swift scripts/make_app_icon.swift`: redraw the app icon into `ExitZero/Assets.xcassets`.
+- `scripts/validate_content.sh [filter]`: check Content/ (see its header). Needs the sandbox; stops if it's unavailable.
+- `swift scripts/make_glovebox.swift`: regenerate `Content/glovebox` (deterministic, seed 1990); levels with `"glovebox": true` copy parts of it into `files/`.
 - `zsh Shell/runner.zsh job.json [result.json]`: run one job through the sandbox from the command line (job fields in the runner's header). This is the only way level code may run.
 
 ## Safety rules (always)

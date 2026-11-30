@@ -1,0 +1,4 @@
+Trip: Grand Canyon
+Year: 2022
+Nights: 10
+Miles: 1650

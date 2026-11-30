@@ -1,0 +1,11 @@
+{
+  "id": 10,
+  "name": "Dotfile Harbor",
+  "skills": ".zshrc / .zprofile / .zshenv, PROMPT, aliases, setopt, autoload, glob qualifiers, zmv",
+  "concepts": "Login vs interactive shells; making your own shell yours",
+  "map_position": {
+    "x": 0.742,
+    "y": 0.631
+  },
+  "briefing": "The laptop's shell still has Mags's prompt and aliases."
+}

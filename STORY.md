@@ -65,5 +65,15 @@ folders of data files.
 
 ## Commands that reproduce each number
 
-*(Empty until content steps; every Postcard number gets the exact shell command here, run
-against the generated glovebox drive or the data bank.)*
+Each command runs in the folder named, through the sandbox (`Shell/runner.zsh` with that folder
+as the job's `files`), in Bash 5.
+
+### Leg 0, Postcard 1: Nineteen Summers (checked 2026-11-30)
+In `Content/glovebox` (seed 1990):
+
+```bash
+ls -d [0-9][0-9][0-9][0-9] | wc -l                                   # 19 year folders
+ls -d [0-9][0-9][0-9][0-9] | head -1                                 # 2005
+ls -d [0-9][0-9][0-9][0-9] | tail -1                                 # 2024
+for y in $(seq 2005 2024); do [ -d "$y" ] || echo "missing $y"; done   # missing 2020
+```

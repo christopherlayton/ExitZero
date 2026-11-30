@@ -1,0 +1,4 @@
+Trip: Big Sur
+Year: 2014
+Nights: 18
+Miles: 500

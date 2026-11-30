@@ -5,12 +5,13 @@ import Observation
 /// miles, rank, solar charge and streak, badges, unlocked levels and code drafts).
 /// (Ported from Sample Space with the R engine and Workbench taken out.)
 ///
-/// Content is the placeholder atlas until Step 3 loads `Content/`; the shell engine joins in
-/// Step 2.
+/// Content comes from the `Content/` folder in the app bundle (`ContentLibrary`).
 @MainActor @Observable
 final class GameModel {
-    /// The legs as loaded (placeholder data for now), without status.
+    /// The legs as loaded, without status.
     private(set) var content: [Leg]
+    /// Why the content couldn't be loaded, if it couldn't (shown on the Road Atlas).
+    private(set) var loadError: String?
     /// Runs code in the sandbox (nil, with `engineError` saying why, if the runner is missing).
     let engine: ShellEngine?
     let engineError: String?
@@ -30,12 +31,22 @@ final class GameModel {
     /// The current time; tests replace it to play across several days.
     @ObservationIgnored var now: () -> Date = { .now }
 
-    init(store: ProgressStore = .standard, legs: [Leg] = Leg.placeholderAtlas) {
+    /// Loads the bundled content, unless `legs` are given (tests).
+    init(store: ProgressStore = .standard, legs: [Leg]? = nil) {
         self.store = store
         let loaded = store.load()
         progress = loaded.progress
         progressProblem = loaded.problem
-        content = legs
+        if let legs {
+            content = legs
+        } else {
+            do {
+                content = try ContentLibrary.loadBundled().legs
+            } catch {
+                content = []
+                loadError = error.localizedDescription
+            }
+        }
         do {
             engine = try ShellEngine.bundled()
             engineError = nil

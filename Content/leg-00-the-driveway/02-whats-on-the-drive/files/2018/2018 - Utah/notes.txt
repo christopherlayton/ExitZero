@@ -1,0 +1,4 @@
+Trip: Utah
+Year: 2018
+Nights: 13
+Miles: 1650

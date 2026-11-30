@@ -1,0 +1,4 @@
+Trip: Outer Banks
+Year: 2011
+Nights: 18
+Miles: 1850

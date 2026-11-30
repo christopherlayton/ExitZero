@@ -18,7 +18,10 @@ targets:
       - path: Shell
         type: folder
         buildPhase: resources
-      # Step 3 adds Content/ the same way.
+      # Legs, levels and the glovebox drive, copied in as Resources/Content/
+      - path: Content
+        type: folder
+        buildPhase: resources
     info:
       path: ExitZero/Info.plist
       properties:

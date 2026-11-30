@@ -1,0 +1,4 @@
+Trip: Big Sur
+Year: 2013
+Nights: 19
+Miles: 1850

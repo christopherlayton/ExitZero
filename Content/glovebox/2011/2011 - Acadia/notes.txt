@@ -1,0 +1,4 @@
+Trip: Acadia
+Year: 2011
+Nights: 14
+Miles: 800

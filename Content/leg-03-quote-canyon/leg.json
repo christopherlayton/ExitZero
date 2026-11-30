@@ -1,0 +1,11 @@
+{
+  "id": 3,
+  "name": "Quote Canyon",
+  "skills": "variables, quotes, $(...), $((...)), brace expansion, globbing, printf vs echo",
+  "concepts": "The order of expansions; word splitting; why to quote",
+  "map_position": {
+    "x": 0.258,
+    "y": 0.635
+  },
+  "briefing": "Half the filenames have spaces and some have $ in them."
+}

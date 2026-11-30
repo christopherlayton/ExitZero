@@ -1,0 +1,11 @@
+{
+  "id": 2,
+  "name": "Pipeline Pass",
+  "skills": "stdin/stdout/stderr, |, >, >>, <, 2>, 2>&1, tee, /dev/null, cat head tail wc sort uniq cut tr",
+  "concepts": "Small tools joined by pipes; file descriptors",
+  "map_position": {
+    "x": 0.188,
+    "y": 0.783
+  },
+  "briefing": "The fuel receipts hold the route, if you can sift them."
+}

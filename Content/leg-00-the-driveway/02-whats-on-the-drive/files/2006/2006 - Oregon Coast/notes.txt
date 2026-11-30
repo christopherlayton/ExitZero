@@ -1,0 +1,4 @@
+Trip: Oregon Coast
+Year: 2006
+Nights: 7
+Miles: 850

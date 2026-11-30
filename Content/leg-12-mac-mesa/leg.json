@@ -1,0 +1,11 @@
+{
+  "id": 12,
+  "name": "Mac Mesa",
+  "skills": "open, pbcopy/pbpaste, mdfind, plutil, defaults read, sips, osascript, say, launchd vs cron",
+  "concepts": "macOS-only tools; scheduling",
+  "map_position": {
+    "x": 0.881,
+    "y": 0.255
+  },
+  "briefing": "The laptop is a Mac; use what's built in."
+}

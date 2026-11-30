@@ -1,0 +1,4 @@
+Trip: Olympic Peninsula
+Year: 2018
+Nights: 17
+Miles: 1300

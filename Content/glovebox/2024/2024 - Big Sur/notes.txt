@@ -1,0 +1,4 @@
+Trip: Big Sur
+Year: 2024
+Nights: 12
+Miles: 600
