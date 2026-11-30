@@ -1,0 +1,9 @@
+#!/bin/zsh -f
+# Exit Zero stand-in for `open` (Shell/mocks/). Nothing opens outside the sandbox; a missing file gets open's own error.
+source ${0:h}/_log.zsh
+__mock_log open "$@"
+for a in "$@"; do
+  case $a in -*) continue ;; esac
+  if [[ $a != *://* && ! -e $a ]]; then print -u2 "The file $a does not exist."; exit 1; fi
+done
+exit 0

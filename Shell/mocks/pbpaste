@@ -1,0 +1,6 @@
+#!/bin/zsh -f
+# Exit Zero stand-in for `pbpaste` (Shell/mocks/). Pastes from the clipboard file pbcopy wrote.
+source ${0:h}/_log.zsh
+__mock_log pbpaste "$@"
+[[ -f $__mock_store/clipboard ]] && cat $__mock_store/clipboard
+exit 0

@@ -14,8 +14,11 @@ targets:
     platform: macOS
     sources:
       - ExitZero
-      # Step 2 adds Shell/ (runner.zsh, checks.zsh, mocks/) and Step 3 adds Content/,
-      # each copied into the app as a folder resource.
+      # runner.zsh, checks.zsh, the preludes and mocks/, copied into the app as Resources/Shell/
+      - path: Shell
+        type: folder
+        buildPhase: resources
+      # Step 3 adds Content/ the same way.
     info:
       path: ExitZero/Info.plist
       properties:

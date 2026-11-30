@@ -1,0 +1,5 @@
+#!/bin/zsh -f
+# Exit Zero stand-in for `pbcopy` (Shell/mocks/). Copies to a clipboard file in the fake home, not your real clipboard.
+source ${0:h}/_log.zsh
+__mock_log pbcopy "$@"
+mkdir -p $__mock_store; cat > $__mock_store/clipboard

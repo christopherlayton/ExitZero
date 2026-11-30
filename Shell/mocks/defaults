@@ -1,0 +1,22 @@
+#!/bin/zsh -f
+# Exit Zero stand-in for `defaults` (Shell/mocks/). Keeps preferences in the fake home, not in your real ~/Library/Preferences.
+source ${0:h}/_log.zsh
+__mock_log defaults "$@"
+dir=$__mock_store/defaults; mkdir -p $dir
+verb=$1 domain=${2-} key=${3-}
+file=$dir/${domain//\//_}
+case $verb in
+  read)
+    [[ -f $file ]] || { print -u2 "Domain $domain does not exist"; exit 1 }
+    if [[ -z $key ]]; then print "{"; while IFS=$'\t' read -r k v; do print -r -- "    $k = $v;"; done < $file; print "}"; exit 0; fi
+    while IFS=$'\t' read -r k v; do [[ $k == $key ]] && { print -r -- $v; exit 0 }; done < $file
+    print -u2 "The domain/default pair of ($domain, $key) does not exist"; exit 1 ;;
+  write)
+    shift 3; [[ $1 == -* ]] && shift
+    value="$*"
+    touch $file; grep -v "^${key}"$'\t' $file > $file.new; print -r -- "$key"$'\t'"$value" >> $file.new; mv $file.new $file ;;
+  delete)
+    if [[ -n $key && -f $file ]]; then grep -v "^${key}"$'\t' $file > $file.new; mv $file.new $file; else rm -f $file; fi ;;
+  *) print -u2 "defaults: Exit Zero's stand-in knows read, write and delete"; exit 1 ;;
+esac
+exit 0

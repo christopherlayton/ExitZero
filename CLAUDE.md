@@ -20,6 +20,7 @@ Xcode-beta is the only Xcode and is not the selected toolchain, so scripts set
 - `scripts/test.sh [xcodebuild args]`: unit tests (Swift Testing). Tests use temporary progress files, never the real save.
 - `scripts/package.sh`: Release build wrapped in `build/ExitZero-<version>.pkg`.
 - `swift scripts/make_app_icon.swift`: redraw the app icon into `ExitZero/Assets.xcassets`.
+- `zsh Shell/runner.zsh job.json [result.json]`: run one job through the sandbox from the command line (job fields in the runner's header). This is the only way level code may run.
 
 ## Safety rules (always)
 - Learner code, solutions, starters and Predict snippets only ever run through `Shell/runner.zsh`, under `sandbox-exec`, in a throwaway folder with a fake `HOME`. Never run level code directly in your own shell, not even to test it.

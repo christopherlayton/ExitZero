@@ -1,0 +1,5 @@
+#!/bin/zsh -f
+# Exit Zero stand-in for `osascript` (Shell/mocks/). Doesn't talk to any app; prints nothing.
+source ${0:h}/_log.zsh
+__mock_log osascript "$@"
+exit 0

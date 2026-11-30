@@ -1,0 +1,7 @@
+#!/bin/zsh -f
+# Exit Zero stand-in for `caffeinate` (Shell/mocks/). Doesn't keep the Mac awake; with a command, runs it.
+source ${0:h}/_log.zsh
+__mock_log caffeinate "$@"
+while [[ $1 == -* ]]; do [[ $1 == -[tw] ]] && shift; shift; done
+(( $# )) && exec "$@"
+exit 0

@@ -1,0 +1,7 @@
+#!/bin/zsh -f
+# Exit Zero stand-in for `curl` (Shell/mocks/). There's no network in the sandbox; fails like curl does with no connection.
+source ${0:h}/_log.zsh
+__mock_log curl "$@"
+host=""; for a in "$@"; do [[ $a == *://* ]] && { host=${${a#*://}%%[/:]*}; break }; done
+print -u2 "curl: (6) Could not resolve host: ${host:-(none)} (Exit Zero: there's no network in the sandbox)"
+exit 6

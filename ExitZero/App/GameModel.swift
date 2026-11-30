@@ -11,6 +11,9 @@ import Observation
 final class GameModel {
     /// The legs as loaded (placeholder data for now), without status.
     private(set) var content: [Leg]
+    /// Runs code in the sandbox (nil, with `engineError` saying why, if the runner is missing).
+    let engine: ShellEngine?
+    let engineError: String?
     /// Level ids pushed on top of the Road Atlas (level screens arrive in Step 4).
     var path: [String] = []
 
@@ -33,6 +36,13 @@ final class GameModel {
         progress = loaded.progress
         progressProblem = loaded.problem
         content = legs
+        do {
+            engine = try ShellEngine.bundled()
+            engineError = nil
+        } catch {
+            engine = nil
+            engineError = error.localizedDescription
+        }
         refreshUnlocks()
     }
 

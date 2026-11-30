@@ -1,0 +1,11 @@
+#!/bin/zsh -f
+# Exit Zero stand-in for `launchctl` (Shell/mocks/). Remembers loaded agents in the fake home; schedules nothing.
+source ${0:h}/_log.zsh
+__mock_log launchctl "$@"
+mkdir -p $__mock_store
+case $1 in
+  load|bootstrap) print -r -- ${@[-1]} >> $__mock_store/launchd-loaded ;;
+  unload|bootout) [[ -f $__mock_store/launchd-loaded ]] && print -r -- "${(F)${(f)"$(<$__mock_store/launchd-loaded)"}:#${@[-1]}}" > $__mock_store/launchd-loaded ;;
+  list) print "PID\tStatus\tLabel"; [[ -f $__mock_store/launchd-loaded ]] && for f in ${(f)"$(<$__mock_store/launchd-loaded)"}; do print -r -- "-\t0\t${${f:t}%.plist}"; done ;;
+esac
+exit 0

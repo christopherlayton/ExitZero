@@ -1,0 +1,13 @@
+#!/bin/zsh -f
+# Exit Zero stand-in for `crontab` (Shell/mocks/). Keeps the crontab in the fake home; schedules nothing.
+source ${0:h}/_log.zsh
+__mock_log crontab "$@"
+mkdir -p $__mock_store; tab=$__mock_store/crontab
+case ${1-} in
+  -l) [[ -s $tab ]] && cat $tab || { print -u2 "crontab: no crontab for ${USER:-you}"; exit 1 } ;;
+  -r) rm -f $tab ;;
+  -e) print -u2 "crontab: -e needs an editor; use crontab FILE instead"; exit 1 ;;
+  -|"") cat > $tab ;;
+  *) cp -- $1 $tab ;;
+esac
+exit 0

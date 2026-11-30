@@ -1,0 +1,5 @@
+#!/bin/zsh -f
+# Exit Zero stand-in for `say` (Shell/mocks/). Speaks nothing.
+source ${0:h}/_log.zsh
+__mock_log say "$@"
+exit 0
