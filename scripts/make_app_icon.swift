@@ -1,8 +1,8 @@
 // Draws the Exit Zero app icon and writes every macOS size into the asset catalog.
 //   swift scripts/make_app_icon.swift
-// Placeholder (Step 1): a desert road running to a dusk horizon under a low sun. Step 15
-// replaces the drawing with the planned van on a road under a `#!` sign; the size-writing part
-// at the bottom stays as it is. (Ported from Sample Space's make_app_icon.swift.)
+// The Shebang (a two-tone camper van, seen from behind) on a desert road running to a dusk
+// horizon under a low sun, with a green road sign reading `#!` beside the road. Step 1 drew the
+// road and sky; Step 15 added the van and the sign. (Ported from Sample Space's make_app_icon.swift.)
 import AppKit
 
 let root = URL(fileURLWithPath: CommandLine.arguments[0]).deletingLastPathComponent().deletingLastPathComponent()
@@ -78,6 +78,54 @@ func drawIcon(size: CGFloat) -> NSBitmapImageRep {
         y += dash * 1.7
         dash *= 0.62
     }
+
+    // The road sign: a green highway sign on two posts, reading #!.
+    ctx.setFillColor(color(0.55, 0.56, 0.58).cgColor)
+    ctx.fill(CGRect(x: 700, y: 300, width: 16, height: 300))
+    ctx.fill(CGRect(x: 828, y: 300, width: 16, height: 300))
+    let sign = CGRect(x: 640, y: 560, width: 264, height: 190)
+    ctx.addPath(CGPath(roundedRect: sign, cornerWidth: 26, cornerHeight: 26, transform: nil))
+    ctx.setFillColor(color(0.05, 0.42, 0.27).cgColor); ctx.fillPath()
+    ctx.addPath(CGPath(roundedRect: sign.insetBy(dx: 12, dy: 12), cornerWidth: 16, cornerHeight: 16, transform: nil))
+    ctx.setStrokeColor(color(1, 1, 1, 0.95).cgColor); ctx.setLineWidth(8); ctx.strokePath()
+    let label = NSAttributedString(string: "#!", attributes: [
+        .font: NSFont.monospacedSystemFont(ofSize: 132, weight: .heavy),
+        .foregroundColor: NSColor.white,
+    ])
+    let labelSize = label.size()
+    label.draw(at: CGPoint(x: sign.midX - labelSize.width / 2, y: sign.midY - labelSize.height / 2 + 4))
+
+    // The van, from behind: wheels, a two-tone body (teal below, cream above), a rear window,
+    // tail lights, a bumper and a roof rack.
+    let van = CGRect(x: 352, y: 170, width: 320, height: 300)
+    ctx.setFillColor(color(0.08, 0.08, 0.09).cgColor)
+    ctx.fill(CGRect(x: van.minX + 22, y: 120, width: 62, height: 70))
+    ctx.fill(CGRect(x: van.maxX - 84, y: 120, width: 62, height: 70))
+    ctx.saveGState()
+    ctx.setShadow(offset: CGSize(width: 0, height: -6), blur: 14, color: color(0, 0, 0, 0.35).cgColor)
+    ctx.addPath(CGPath(roundedRect: van, cornerWidth: 46, cornerHeight: 46, transform: nil))
+    ctx.setFillColor(color(0.30, 0.80, 0.78).cgColor); ctx.fillPath()
+    ctx.restoreGState()
+    ctx.saveGState()
+    ctx.addPath(CGPath(roundedRect: van, cornerWidth: 46, cornerHeight: 46, transform: nil)); ctx.clip()
+    ctx.setFillColor(color(0.97, 0.93, 0.82).cgColor)
+    ctx.fill(CGRect(x: van.minX, y: van.minY + 150, width: van.width, height: van.height - 150))
+    ctx.restoreGState()
+    ctx.addPath(CGPath(roundedRect: CGRect(x: van.minX + 44, y: van.minY + 172, width: van.width - 88, height: 92),
+                       cornerWidth: 18, cornerHeight: 18, transform: nil))
+    ctx.setFillColor(color(0.14, 0.16, 0.24).cgColor); ctx.fillPath()
+    ctx.setFillColor(color(0.95, 0.25, 0.22).cgColor)
+    ctx.fill(CGRect(x: van.minX + 14, y: van.minY + 70, width: 26, height: 54))
+    ctx.fill(CGRect(x: van.maxX - 40, y: van.minY + 70, width: 26, height: 54))
+    ctx.setFillColor(color(0.20, 0.20, 0.22).cgColor)
+    ctx.fill(CGRect(x: van.minX - 10, y: van.minY - 6, width: van.width + 20, height: 30))
+    ctx.setFillColor(color(1.0, 0.82, 0.30).cgColor)
+    ctx.fill(CGRect(x: van.midX - 40, y: van.minY + 34, width: 80, height: 26))
+    ctx.setStrokeColor(color(0.20, 0.20, 0.22).cgColor); ctx.setLineWidth(10)
+    ctx.move(to: CGPoint(x: van.minX + 50, y: van.maxY)); ctx.addLine(to: CGPoint(x: van.minX + 50, y: van.maxY + 26))
+    ctx.move(to: CGPoint(x: van.maxX - 50, y: van.maxY)); ctx.addLine(to: CGPoint(x: van.maxX - 50, y: van.maxY + 26))
+    ctx.move(to: CGPoint(x: van.minX + 30, y: van.maxY + 26)); ctx.addLine(to: CGPoint(x: van.maxX - 30, y: van.maxY + 26))
+    ctx.strokePath()
 
     NSGraphicsContext.restoreGraphicsState()
     return rep

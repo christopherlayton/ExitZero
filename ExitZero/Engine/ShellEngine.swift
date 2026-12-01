@@ -204,6 +204,8 @@ actor ShellEngine {
     }
 
     private func run(_ job: ShellJob, sandboxExec: String?) async throws -> ShellRunResult {
+        var job = job
+        if job.shellPath == nil { job.shellPath = Preferences.customShellPath(for: job.shell) }
         let fm = FileManager.default
         let folder = fm.temporaryDirectory.appending(path: "ExitZero-jobs/\(UUID().uuidString)", directoryHint: .isDirectory)
         try fm.createDirectory(at: folder, withIntermediateDirectories: true)

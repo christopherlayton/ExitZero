@@ -41,6 +41,8 @@ enum Destination: String, CaseIterable, Identifiable {
 struct RootView: View {
     @State private var destination: Destination? = .atlas
     @Environment(GameModel.self) private var model
+    /// Unit tests host the app; the tour shouldn't open over them.
+    private static let isTesting = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
     @AppStorage(Preferences.codeFontSize) private var codeFontSize = Preferences.defaultCodeFontSize
     @AppStorage(Preferences.lessonFontSize) private var lessonFontSize = Preferences.defaultLessonFontSize
 
@@ -79,6 +81,10 @@ struct RootView: View {
             }
         }
         .overlay(alignment: .bottom) { BadgeToast() }
+        .sheet(isPresented: $model.showWelcome) { WelcomeTourView().environment(model) }
+        .onAppear {
+            if !UserDefaults.standard.bool(forKey: Preferences.hasSeenOnboarding), !Self.isTesting { model.showWelcome = true }
+        }
         .environment(\.codeFontSize, CGFloat(codeFontSize))
         .environment(\.lessonFontSize, CGFloat(lessonFontSize))
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in

@@ -89,7 +89,8 @@ struct LevelView: View {
     /// its own sound (the completion card).
     private func checkFeedback(_ session: LevelSession) {
         guard session.completion == nil, !session.checks.isEmpty else { return }
-        SoundEffects.play(session.checks.allSatisfy(\.passed) ? .checkPassed : .checkFailed)
+        SoundEffects.play(session.stepJustCleared != nil ? .stepCleared
+                          : session.checks.allSatisfy(\.passed) ? .checkPassed : .checkFailed)
         let passed = session.checks.filter(\.passed).count
         var text = "\(passed) of \(session.checks.count) checks passed."
         if let first = session.checks.first(where: { !$0.passed }) { text += " Next: \(first.label)" }

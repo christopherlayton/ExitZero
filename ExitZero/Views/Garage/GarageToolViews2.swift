@@ -216,6 +216,7 @@ struct ExitCodeJunctionView: View {
                         Spacer()
                         Button { model.remove(at: index) } label: { Image(systemName: "trash") }
                             .buttonStyle(.borderless).disabled(junction.stops.count <= 1)
+                            .accessibilityLabel("Remove command \(index + 1)")
                     }
                     if index < junction.ops.count {
                         Picker("", selection: $model.junction.ops[index]) {

@@ -91,6 +91,7 @@ final class TerminalSession {
         do {
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             var job = jobBuilder()
+            if job.shellPath == nil { job.shellPath = Preferences.customShellPath(for: job.shell) }
             job.mode = "terminal"
             try JSONEncoder().encode(job).write(to: folder.appending(path: "job.json"))
         } catch {

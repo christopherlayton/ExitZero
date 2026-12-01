@@ -66,8 +66,8 @@ enum ShellKind: String, Sendable, Codable, CaseIterable {
     /// The extension of a level's code files: starter.sh / starter.zsh, solution.sh / …
     var fileExtension: String { self == .zsh ? "zsh" : "sh" }
 
-    /// Where this Mac keeps the shell (checked 2026-11-30, PLAN.md §5). Settings will be able to
-    /// override these in Step 15.
+    /// Where this Mac keeps the shell (checked 2026-11-30, PLAN.md §5). Settings can choose
+    /// another (`Preferences.customShellPath`).
     var defaultPath: String {
         switch self {
         case .bash: "/opt/homebrew/bin/bash"

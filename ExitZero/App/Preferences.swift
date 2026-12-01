@@ -8,14 +8,36 @@ enum Preferences {
     static let codeFontSize = "codeFontSize"
     static let lessonFontSize = "lessonFontSize"
     static let animatedBackground = "animatedBackground"
-    // Custom shell paths (Bash 5, Bash 3.2, zsh) arrive with the Settings window in Step 15;
-    // until then `ShellKind.defaultPath` is used.
+    /// Custom shell paths, set in Settings. Empty means `ShellKind.defaultPath`.
+    static let bashPath = "shellPath.bash"
+    static let bash3Path = "shellPath.bash3"
+    static let zshPath = "shellPath.zsh"
     static let hasSeenOnboarding = "hasSeenOnboarding"
 
     static let codeFontRange: ClosedRange<Double> = 10...22
     static let lessonFontRange: ClosedRange<Double> = 11...22
     static let defaultCodeFontSize = 13.0
     static let defaultLessonFontSize = 13.0
+
+    static func pathKey(for shell: ShellKind) -> String {
+        switch shell {
+        case .bash: bashPath
+        case .bash3: bash3Path
+        case .zsh: zshPath
+        }
+    }
+
+    /// The shell Settings chose, or nil for the usual one. Read by the engine and the terminal
+    /// when they start a run.
+    nonisolated static func customShellPath(for shell: ShellKind) -> String? {
+        let key: String = switch shell {
+        case .bash: "shellPath.bash"
+        case .bash3: "shellPath.bash3"
+        case .zsh: "shellPath.zsh"
+        }
+        let value = UserDefaults.standard.string(forKey: key)?.trimmingCharacters(in: .whitespaces) ?? ""
+        return value.isEmpty ? nil : value
+    }
 
     static func register() {
         UserDefaults.standard.register(defaults: [

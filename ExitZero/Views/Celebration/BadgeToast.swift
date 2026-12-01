@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A banner for a badge earned mid-level (e.g. the first plot). Shows the oldest waiting badge
+/// A banner for a badge earned mid-level (e.g. First Pipe). Shows the oldest waiting badge
 /// for a few seconds, then the next.
 struct BadgeToast: View {
     @Environment(GameModel.self) private var model
@@ -25,6 +25,9 @@ struct BadgeToast: View {
                 .onTapGesture { dismiss() }
                 .task(id: badge.id) {
                     SoundEffects.play(.badge)
+                    NSAccessibility.post(element: NSApp.mainWindow as Any, notification: .announcementRequested,
+                                         userInfo: [.announcement: "Badge earned: \(badge.title)",
+                                                    .priority: NSAccessibilityPriorityLevel.medium.rawValue])
                     try? await Task.sleep(for: .seconds(3.5))
                     dismiss()
                 }

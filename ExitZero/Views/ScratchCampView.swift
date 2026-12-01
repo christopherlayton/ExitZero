@@ -16,7 +16,7 @@ struct ScratchCampView: View {
             HSplitView {
                 VStack(spacing: 0) {
                     HStack {
-                        Label("Shell", systemImage: "terminal").font(.headline)
+                        Label("Shell", systemImage: "terminal").font(.headline).accessibilityAddTraits(.isHeader)
                         Spacer()
                         Button { camp.terminal.interrupt() } label: { Label("Ctrl-C", systemImage: "stop.fill") }
                             .disabled(camp.terminal.state != .running)
@@ -36,7 +36,7 @@ struct ScratchCampView: View {
                 VSplitView {
                     VStack(spacing: 0) {
                         HStack {
-                            Label("Script", systemImage: "doc.text").font(.headline)
+                            Label("Script", systemImage: "doc.text").font(.headline).accessibilityAddTraits(.isHeader)
                             Spacer()
                             if camp.running {
                                 Button { camp.stop() } label: { Label("Stop", systemImage: "stop.fill") }

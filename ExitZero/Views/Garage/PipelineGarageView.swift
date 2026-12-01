@@ -57,6 +57,7 @@ struct PipelineGarageView: View {
                     .buttonStyle(.borderless)
                     .disabled(model.stages.count <= 1)
                     .accessibilityLabel("Remove stage \(index + 1)")
+                    .accessibilityLabel("Remove stage \(index + 1)")
             }
             if !model.isStale, model.outputs.indices.contains(index) {
                 let output = model.outputs[index]

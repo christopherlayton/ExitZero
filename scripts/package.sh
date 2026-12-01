@@ -2,7 +2,8 @@
 # Build a Release copy of Exit Zero and wrap it in an installer package:
 #   build/ExitZero-<version>.pkg   (installs ExitZero.app into /Applications)
 # Double-click the .pkg to install. The app uses this Mac's shells (zsh, Homebrew Bash 5,
-# /bin/bash 3.2) and sandbox-exec; Step 15's systems check will say if anything is missing.
+# /bin/bash 3.2) and sandbox-exec; the welcome tour's systems check (also in Settings) says if
+# anything is missing.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export DEVELOPER_DIR=/Applications/Xcode-beta.app/Contents/Developer
