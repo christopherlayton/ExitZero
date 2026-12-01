@@ -1,0 +1,17 @@
+{
+  "id": "shebang-springs.permission-denied",
+  "title": "Permission Denied",
+  "summary": "Terminal: try to run where.sh, then give it permission.",
+  "type": "terminal",
+  "miles": 80,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`cd \"2011/2011 - Death Valley\"`, then try `../../scripts/where.sh`.",
+    "`ls -l ../../scripts/where.sh` shows its permissions: there's no `x`.",
+    "`chmod +x ../../scripts/where.sh`, then run it again."
+  ],
+  "shellcheck_allow": [
+    "SC2164"
+  ]
+}

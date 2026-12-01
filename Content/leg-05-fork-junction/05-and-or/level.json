@@ -1,0 +1,13 @@
+{
+  "id": "fork-junction.and-or",
+  "title": "And, Or",
+  "summary": "&& runs the next command only on success; || only on failure.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`mkdir -p backup && cp README.txt backup/ && echo \"backed up\"`",
+    "`cd nowhere 2> /dev/null || echo \"no such folder\"`"
+  ]
+}

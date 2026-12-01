@@ -1,0 +1,14 @@
+{
+  "id": "fork-junction.best-campsite",
+  "title": "The Best Campsite",
+  "summary": "Score every campsite, whichever way it was rated.",
+  "type": "script",
+  "miles": 120,
+  "par": 3,
+  "files": "glovebox",
+  "hints": [
+    "Inside the loop, `$rating` holds one rating, like `4/5`, `7/10` or `***`.",
+    "Use the same `case` as Three Ways to Rate, setting `score` instead of printing.",
+    "`*/5) score=$(( $(echo \"$rating\" | cut -d/ -f1) * 2 )) ;;`"
+  ]
+}

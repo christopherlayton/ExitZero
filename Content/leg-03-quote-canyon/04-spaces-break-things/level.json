@@ -1,0 +1,17 @@
+{
+  "id": "quote-canyon.spaces-break-things",
+  "title": "Spaces Break Things",
+  "summary": "Breakdown: a script that fails on folder names with spaces.",
+  "type": "breakdown",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "args": [
+    "2019/2019 - Black Hills"
+  ],
+  "hints": [
+    "Run it and read the errors: how many files is `cat` looking for?",
+    "`$trip` holds `2019/2019 - Black Hills`; unquoted, it's split into four words.",
+    "Put the whole path in double quotes: `cat \"$trip/notes.txt\"`."
+  ]
+}

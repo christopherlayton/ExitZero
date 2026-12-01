@@ -1,0 +1,53 @@
+{
+  "id": "fork-junction.tests",
+  "title": "True or False?",
+  "summary": "Predict what [ ] and [[ ]] decide.",
+  "type": "predict",
+  "miles": 50,
+  "hints": [
+    "`-gt` compares numbers; `\\>` compares text, character by character.",
+    "An unquoted empty variable vanishes from the command."
+  ],
+  "quiz": [
+    {
+      "prompt": "What does this print?",
+      "code": "[ 10 -gt 9 ] && echo yes || echo no",
+      "choices": [
+        "yes",
+        "no"
+      ],
+      "answer": 0,
+      "explain": "`-gt` compares as numbers: 10 is greater than 9."
+    },
+    {
+      "prompt": "And this?",
+      "code": "[ \"10\" \\> \"9\" ] && echo yes || echo no",
+      "choices": [
+        "yes",
+        "no"
+      ],
+      "answer": 1,
+      "explain": "`\\>` compares as *text*, character by character: `1` comes before `9`, so `\"10\"` sorts first."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "x=\n[ -n $x ] && echo set || echo unset",
+      "choices": [
+        "set",
+        "unset"
+      ],
+      "answer": 0,
+      "explain": "A trap! Unquoted and empty, `$x` disappears, leaving `[ -n ]`, which tests whether the string `-n` is non-empty: true. `[ -n \"$x\" ]` gives `unset`."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "[[ abc == a* ]] && echo match || echo no",
+      "choices": [
+        "match",
+        "no"
+      ],
+      "answer": 0,
+      "explain": "Inside `[[ ]]`, an unquoted right-hand side of `==` is a pattern, so `a*` matches `abc`. Quote it (`\"a*\"`) to compare literally."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "shebang-springs.strict-mode",
+  "title": "Strict Mode",
+  "summary": "Predict what set -e, set -u and pipefail do.",
+  "type": "predict",
+  "miles": 50,
+  "hints": [
+    "`set -e` stops the script at the first command that fails…",
+    "…except commands that are being tested, like the one after `if`.",
+    "`set -o pipefail` makes a pipeline fail if any part of it fails."
+  ],
+  "quiz": [
+    {
+      "prompt": "What does this print?",
+      "code": "set -e\necho start\nfalse\necho after",
+      "choices": [
+        "start",
+        "start\nafter",
+        "after"
+      ],
+      "answer": 0,
+      "explain": "With `set -e`, the script stops at `false`, so `after` never runs."
+    },
+    {
+      "prompt": "And this?",
+      "code": "set -e\nif false; then echo yes; fi\necho still here",
+      "choices": [
+        "still here",
+        "yes\nstill here",
+        "(nothing)"
+      ],
+      "answer": 0,
+      "explain": "A command that's being *tested* (after `if`, `while`, `&&`, `||`) doesn't trigger `set -e`. This is one of its many traps."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "echo before\nset -u\necho \"$nothere\"\necho after",
+      "choices": [
+        "before",
+        "before\n\nafter",
+        "before\nafter"
+      ],
+      "answer": 0,
+      "explain": "`set -u` makes an unset variable an error, which stops a non-interactive script. Without it, `$nothere` would quietly be empty."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "false | true\necho $?\nset -o pipefail\nfalse | true\necho $?",
+      "choices": [
+        "0\n0",
+        "0\n1",
+        "1\n1"
+      ],
+      "answer": 1,
+      "explain": "A pipeline's status is normally its last command's (`true`: 0). With `pipefail`, it's the last command that failed (`false`: 1)."
+    }
+  ]
+}

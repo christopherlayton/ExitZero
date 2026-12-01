@@ -1,0 +1,68 @@
+{
+  "id": "shebang-springs.exit-status",
+  "title": "Exit Status",
+  "summary": "Predict $?, the number every command leaves behind.",
+  "type": "predict",
+  "miles": 40,
+  "hints": [
+    "`$?` is the exit status of the command just before.",
+    "0 means success; anything else means some kind of failure."
+  ],
+  "quiz": [
+    {
+      "prompt": "What does this print?",
+      "code": "true\necho $?",
+      "choices": [
+        "0",
+        "1",
+        "true"
+      ],
+      "answer": 0,
+      "explain": "`true` always succeeds: exit status 0."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "false\necho $?",
+      "choices": [
+        "0",
+        "1",
+        "false"
+      ],
+      "answer": 1,
+      "explain": "`false` always fails: exit status 1."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "ls nowhere 2> /dev/null\necho $?",
+      "choices": [
+        "0",
+        "1",
+        "2"
+      ],
+      "answer": 1,
+      "explain": "The Mac's `ls` exits 1 when a file doesn't exist. (GNU `ls` on Linux uses 2.) The error message was hidden, but the status still says it failed."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "grep -q Kanab nofile 2> /dev/null\necho $?",
+      "choices": [
+        "0",
+        "1",
+        "2"
+      ],
+      "answer": 2,
+      "explain": "`grep` uses three statuses: 0 found, 1 not found, 2 something went wrong (here, no such file)."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "(exit 3)\necho $?",
+      "choices": [
+        "0",
+        "3",
+        "exit"
+      ],
+      "answer": 1,
+      "explain": "`exit 3` in a subshell (the brackets) ends just that subshell with status 3, and `$?` picks it up."
+    }
+  ]
+}

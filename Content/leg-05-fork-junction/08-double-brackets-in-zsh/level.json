@@ -1,0 +1,44 @@
+{
+  "id": "fork-junction.double-brackets-in-zsh",
+  "title": "[[ ]] in zsh",
+  "summary": "Predict, in zsh this time.",
+  "type": "predict",
+  "shell": "zsh",
+  "miles": 40,
+  "hints": [
+    "`[[ ]]` works the same in zsh and Bash for these.",
+    "In zsh, unquoted variables aren't split, even outside `[[ ]]`."
+  ],
+  "quiz": [
+    {
+      "prompt": "In zsh, what does this print?",
+      "code": "[[ \"Big Sur\" == Big* ]] && echo match || echo no",
+      "choices": [
+        "match",
+        "no"
+      ],
+      "answer": 0,
+      "explain": "As in Bash, the unquoted right side of `==` in `[[ ]]` is a pattern."
+    },
+    {
+      "prompt": "In zsh, what does this print?",
+      "code": "x='a b'\n[[ $x == \"a b\" ]] && echo same || echo different",
+      "choices": [
+        "same",
+        "different"
+      ],
+      "answer": 0,
+      "explain": "Inside `[[ ]]` variables are never split, in either shell."
+    },
+    {
+      "prompt": "In zsh, what does this print?",
+      "code": "x='a   b'\necho $x",
+      "choices": [
+        "a   b",
+        "a b"
+      ],
+      "answer": 0,
+      "explain": "Here zsh and Bash differ: zsh doesn't split an unquoted variable at its spaces, so `a   b` stays one word. Bash prints `a b`."
+    }
+  ]
+}

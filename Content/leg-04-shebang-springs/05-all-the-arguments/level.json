@@ -1,0 +1,18 @@
+{
+  "id": "shebang-springs.all-the-arguments",
+  "title": "All the Arguments",
+  "summary": "\"$@\" passes every argument on, spaces intact.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "args": [
+    "Big Sur",
+    "Death Valley",
+    "Moab"
+  ],
+  "hints": [
+    "`printf '[%s]\\n'` prints each argument it gets in brackets.",
+    "`\"$@\"` gives it every argument, each as one word.",
+    "`printf '[%s]\\n' \"$@\"`"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "quote-canyon.quote-it",
+  "title": "Quote It?",
+  "summary": "Predict what echo prints with and without quotes.",
+  "type": "predict",
+  "miles": 40,
+  "hints": [
+    "An unquoted variable is split at its spaces.",
+    "Single quotes keep `$` as plain text."
+  ],
+  "quiz": [
+    {
+      "prompt": "What does this print?",
+      "code": "x='a   b'\necho $x",
+      "choices": [
+        "a   b",
+        "a b",
+        "$x"
+      ],
+      "answer": 1,
+      "explain": "Unquoted, `$x` is split into two words, `a` and `b`, and `echo` prints them with one space. (zsh would print `a   b`: it doesn't split unquoted variables.)"
+    },
+    {
+      "prompt": "And quoted?",
+      "code": "x='a   b'\necho \"$x\"",
+      "choices": [
+        "a   b",
+        "a b",
+        "\"a   b\""
+      ],
+      "answer": 0,
+      "explain": "In double quotes the value stays one word, spaces and all."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "x='a   b'\necho '$x'",
+      "choices": [
+        "a   b",
+        "$x",
+        "'$x'"
+      ],
+      "answer": 1,
+      "explain": "Single quotes turn `$` into plain text, and the quotes themselves are removed."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "x=5\necho \"\\$x is $x\"",
+      "choices": [
+        "5 is 5",
+        "$x is 5",
+        "\\$x is 5"
+      ],
+      "answer": 1,
+      "explain": "Inside double quotes a backslash before `$` makes it plain text, so the first `$x` is printed as typed."
+    }
+  ]
+}

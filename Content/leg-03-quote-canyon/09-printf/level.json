@@ -1,0 +1,57 @@
+{
+  "id": "quote-canyon.printf",
+  "title": "printf",
+  "summary": "Predict what printf's formats print.",
+  "type": "predict",
+  "miles": 40,
+  "hints": [
+    "`%s` is a string, `%d` a whole number, `%.2f` a number with two decimals.",
+    "If there are more arguments than formats, printf goes round the format again."
+  ],
+  "quiz": [
+    {
+      "prompt": "What does this print?",
+      "code": "printf '%s-%s\\n' a b c d",
+      "choices": [
+        "a-b",
+        "a-b\nc-d",
+        "a-b-c-d"
+      ],
+      "answer": 1,
+      "explain": "With four arguments and two `%s`, `printf` uses the format twice."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "printf '%03d\\n' 7",
+      "choices": [
+        "7",
+        "007",
+        "  7"
+      ],
+      "answer": 1,
+      "explain": "`%03d`: a whole number, at least 3 wide, padded with zeros."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "printf '%.2f\\n' 3.14159",
+      "choices": [
+        "3.14",
+        "3.14159",
+        "3"
+      ],
+      "answer": 0,
+      "explain": "`%.2f`: a decimal number with two places after the point. (printf does decimals even though Bash arithmetic doesn't.)"
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "printf '%5s|\\n' hi",
+      "choices": [
+        "hi|",
+        "   hi|",
+        "hi   |"
+      ],
+      "answer": 1,
+      "explain": "`%5s`: a string, right-aligned in 5 characters. `%-5s` would left-align it."
+    }
+  ]
+}

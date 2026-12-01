@@ -89,7 +89,8 @@ try write("README.txt", """
     """)
 
 try write("scripts/where.sh", """
-    # where.sh - print which trip a folder is from
+    # where.sh - print which trip a folder is from.
+    # Written for the 2011 trip to Death Valley. Run it inside a trip folder.
     # (Mags never got this one working.)
     echo "This trip is: $(basename $PWD)"
 
@@ -196,5 +197,45 @@ for year in years {
     let ending = year == 2016 ? "\r\n" : "\n"   // one file saved on a Windows machine
     try write("receipts/fuel-\(year).csv", lines.joined(separator: ending) + ending)
 }
+
+// MARK: - Step 9: Quote Canyon's awkward names and Fork Junction's campsite ratings
+// Drawn from a second generator with its own seed, so nothing above changes.
+
+var rng2 = SplitMix64(seed: 2009)
+func roll2(_ range: ClosedRange<Int>) -> Int { Int.random(in: range, using: &rng2) }
+
+// Folder and file names that need quoting: spaces, a $, brackets, parentheses and a quote.
+try write("favourites/$ave for later/canyon.txt", """
+    Canyon de Chelly, Arizona.
+    Spider Rock at sunset, from the South Rim overlook.
+    Go back in October.
+
+    """)
+try write("favourites/best of 2019 [final].txt", "Black Hills, then White Sands. Best summer.\n")
+try write("favourites/budget $40 a day.txt", "Fuel first, then food, then everything else.\n")
+try write("favourites/Zion (Mags's pick)/notes.txt", "The Narrows, in September.\n")
+
+// Campsite ratings, written three ways over the years: "N/5", "N/10" and stars ("****").
+// Normalised to 10, Muley Point is the only 10.
+let campsites: [(String, String)] = [
+    ("Alstrom Point", "UT"), ("Kaiser Pass", "CA"), ("Goosenecks", "UT"), ("Valley of the Gods", "UT"),
+    ("Toroweap", "AZ"), ("Alabama Hills", "CA"), ("Sage Creek", "SD"), ("Kirk Creek", "CA"),
+    ("Ruby Beach", "WA"), ("Bowman Lake", "MT"), ("Oregon Inlet", "NC"), ("Buffalo Point", "AR"),
+    ("Mather", "AZ"), ("Mesquite Spring", "NV"), ("Cape Lookout", "OR"), ("Wolf Creek", "SD"),
+    ("Willow Flat", "UT"), ("Slough Creek", "WY"), ("Watchman", "UT"), ("Aguirre Spring", "NM"),
+    ("Cades Cove", "TN"), ("Blackwoods", "ME"), ("Manzanita Lake", "CA"), ("Rock Creek", "CA"),
+]
+var ratingLines = ["# Campsites, and how good they were. (I never could decide how to score them.)"]
+for (index, site) in campsites.enumerated() {
+    let rating: String
+    switch index % 3 {
+    case 0: rating = "\(roll2(2...4))/5"
+    case 1: rating = "\(roll2(3...9))/10"
+    default: rating = String(repeating: "*", count: roll2(2...4))
+    }
+    ratingLines.append("\(site.0), \(site.1) | \(rating)")
+}
+ratingLines.insert("Muley Point, UT | *****", at: 1 + roll2(5...18))
+try write("campsites.txt", ratingLines.joined(separator: "\n") + "\n")
 
 print("Wrote the glovebox drive (seed \(seed), \(years.count) years) to \(output.path)")

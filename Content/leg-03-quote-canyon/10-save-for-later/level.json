@@ -1,0 +1,17 @@
+{
+  "id": "quote-canyon.save-for-later",
+  "title": "Save for Later",
+  "summary": "A folder with a $ in its name. Which quotes open it?",
+  "type": "script",
+  "miles": 100,
+  "par": 3,
+  "files": "glovebox",
+  "hints": [
+    "`ls favourites` shows the folder's real name.",
+    "In double quotes, `$ave` is read as a variable (empty), so the path goes wrong.",
+    "Single quotes keep the `$` as plain text: `cat 'favourites/$ave for later/canyon.txt'`."
+  ],
+  "shellcheck_allow": [
+    "SC2016"
+  ]
+}

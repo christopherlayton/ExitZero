@@ -1,0 +1,16 @@
+{
+  "id": "fork-junction.case",
+  "title": "Three Ways to Rate",
+  "summary": "case matches patterns: turn any rating into a score out of 10.",
+  "type": "script",
+  "miles": 90,
+  "par": 3,
+  "args": [
+    "4/5"
+  ],
+  "hints": [
+    "`case \"$1\" in` then one pattern per branch, each ending `;;`.",
+    "Patterns are globs: `*/5)`, `*/10)`, `\\**)` (a literal star first).",
+    "The number before the slash: `n=$(echo \"$1\" | cut -d/ -f1)`. Stars: count them with `wc -c` (and use `$(( ))`)."
+  ]
+}

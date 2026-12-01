@@ -1,0 +1,12 @@
+{
+  "id": "shebang-springs.your-own-script",
+  "title": "Your Own Script",
+  "summary": "A script that writes a script, makes it executable and runs it.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "hints": [
+    "`printf '#!/usr/bin/env bash\\necho Hello from the van\\n' > hello.sh` writes a two-line file.",
+    "Then `chmod +x hello.sh` and `./hello.sh`."
+  ]
+}

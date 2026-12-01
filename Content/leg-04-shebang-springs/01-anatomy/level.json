@@ -1,0 +1,43 @@
+{
+  "id": "shebang-springs.anatomy",
+  "title": "Anatomy of a Script",
+  "summary": "The shebang, chmod +x, ./ and $PATH.",
+  "type": "briefing",
+  "miles": 30,
+  "hints": [
+    "`#!` must be the very first two characters of the file.",
+    "The shell only looks for bare command names in the folders on `$PATH`."
+  ],
+  "quiz": [
+    {
+      "prompt": "What does the first line `#!/usr/bin/env bash` do?",
+      "choices": [
+        "It's a comment, ignored by everything",
+        "It tells the system which program runs the file when you run it as `./script`",
+        "It makes the file executable"
+      ],
+      "answer": 1,
+      "explain": "The kernel reads `#!` and runs the named program with the script. `/usr/bin/env bash` finds whichever `bash` comes first on `$PATH`, here Homebrew's Bash 5. To Bash itself the line is just a comment."
+    },
+    {
+      "prompt": "`./where.sh` says `Permission denied`. What's missing?",
+      "choices": [
+        "The execute permission: `chmod +x where.sh`",
+        "`sudo`",
+        "A `.sh` ending"
+      ],
+      "answer": 0,
+      "explain": "Running a file needs the execute (`x`) permission. `chmod +x` adds it. (`bash where.sh` runs it without, because then `bash` is the program and the script is only read.)"
+    },
+    {
+      "prompt": "Why `./where.sh` and not just `where.sh`?",
+      "choices": [
+        "`./` makes it run faster",
+        "A bare name is only looked for in the folders listed in `$PATH`, and the current folder isn't one of them",
+        "It's only needed in zsh"
+      ],
+      "answer": 1,
+      "explain": "For safety the current folder isn't on `$PATH`, so you give a path to your own script: `./where.sh` means \"`where.sh`, here\"."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "fork-junction.how-far",
+  "title": "How Far?",
+  "summary": "if, elif, else with (( )) for numbers.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "args": [
+    "1450"
+  ],
+  "hints": [
+    "`(( miles > 1000 ))` is true when miles is over 1000.",
+    "`if …; then …; elif …; then …; else …; fi`"
+  ]
+}

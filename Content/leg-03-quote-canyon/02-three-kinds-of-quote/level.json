@@ -1,0 +1,43 @@
+{
+  "id": "quote-canyon.three-kinds-of-quote",
+  "title": "Three Kinds of Quote",
+  "summary": "Single quotes, double quotes and backslashes.",
+  "type": "briefing",
+  "miles": 30,
+  "hints": [
+    "Single quotes turn everything off, even `$`.",
+    "Double quotes keep spaces but still allow `$`."
+  ],
+  "quiz": [
+    {
+      "prompt": "Which quotes stop `$trip` from being replaced by its value?",
+      "choices": [
+        "Double quotes: `\"$trip\"`",
+        "Single quotes: `'$trip'`",
+        "Neither"
+      ],
+      "answer": 1,
+      "explain": "Inside single quotes nothing is special, not even `$`. Inside double quotes, `$`, backticks and `\\` still work."
+    },
+    {
+      "prompt": "A file is called `my notes.txt`. Which command opens it?",
+      "choices": [
+        "`cat my notes.txt`",
+        "`cat \"my notes.txt\"`",
+        "`cat my\"notes.txt`"
+      ],
+      "answer": 1,
+      "explain": "Without quotes the shell splits at the space and `cat` looks for two files, `my` and `notes.txt`. `cat my\\ notes.txt` (a backslash before the space) also works."
+    },
+    {
+      "prompt": "How do you put a single quote inside single quotes, as in `Mags's van`?",
+      "choices": [
+        "`'Mags\\'s van'`",
+        "`'Mags'\\''s van'` or `\"Mags's van\"`",
+        "You can't use that word"
+      ],
+      "answer": 1,
+      "explain": "A backslash doesn't work inside single quotes. Close the quotes, add `\\'`, and open them again; or just use double quotes."
+    }
+  ]
+}

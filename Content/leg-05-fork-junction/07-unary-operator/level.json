@@ -1,0 +1,13 @@
+{
+  "id": "fork-junction.unary-operator",
+  "title": "Unary Operator Expected",
+  "summary": "Breakdown: a test that breaks when the answer is empty.",
+  "type": "breakdown",
+  "miles": 70,
+  "par": 2,
+  "hints": [
+    "Run it with no arguments and read the error.",
+    "With `$answer` empty and unquoted, the test becomes `[ = yes ]`.",
+    "Quote it: `[ \"$answer\" = yes ]`."
+  ]
+}

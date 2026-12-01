@@ -95,3 +95,32 @@ tail -q -n +2 receipts/*.csv | cut -d, -f2 | sort -u | wc -l                 # 4
 tail -q -n +2 receipts/*.csv | cut -d, -f2 | sort | uniq -c | sort -rn | head -1   # 39 Kanab
 ls -d [0-9][0-9][0-9][0-9]/*/ | wc -l                                         # 39 trips
 ```
+
+### Leg 3, Postcard 4: Spider Rock (checked 2026-12-01)
+In `Content/glovebox`:
+
+```bash
+cat 'favourites/$ave for later/canyon.txt'   # Canyon de Chelly, Arizona. / Spider Rock at sunset, … / Go back in October.
+```
+
+### Leg 4, Postcard 5: This Trip Is (checked 2026-12-01)
+In `Content/glovebox`, with the quoting fix from "where.sh, Fixed":
+
+```bash
+cd "2011/2011 - Death Valley" && echo "This trip is: $(basename "$PWD")"   # This trip is: 2011 - Death Valley
+grep 'Written for' scripts/where.sh                                        # Written for the 2011 trip to Death Valley.
+```
+
+### Leg 5, Postcard 6: Five Stars (checked 2026-12-01)
+In `Content/glovebox` (ratings drawn from the second generator, seed 2009):
+
+```bash
+grep -vc '^#' campsites.txt                        # 25 campsites
+grep -v '^#' campsites.txt | grep -c '/5$'         # 8 rated out of 5
+grep -v '^#' campsites.txt | grep -c '/10$'        # 8 rated out of 10
+grep -v '^#' campsites.txt | grep -c '[*]$'        # 9 rated in stars
+sed -n 2p .campsites.txt                           # - Muley Point, Utah
+```
+The best-campsite script (Fork Junction's last level) scores Muley Point 10, the only 10;
+the next best are 9 (two 9/10s).
+

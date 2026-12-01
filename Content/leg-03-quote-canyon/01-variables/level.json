@@ -1,0 +1,13 @@
+{
+  "id": "quote-canyon.variables",
+  "title": "Variables",
+  "summary": "name=value, then $name.",
+  "type": "script",
+  "miles": 60,
+  "par": 2,
+  "hints": [
+    "No spaces around `=`: `trip=\"Black Hills\"`.",
+    "Quote a value that has a space in it.",
+    "`echo \"In $year Mags went to $trip.\"`"
+  ]
+}

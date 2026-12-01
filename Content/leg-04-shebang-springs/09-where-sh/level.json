@@ -1,0 +1,14 @@
+{
+  "id": "shebang-springs.where-sh",
+  "title": "where.sh, Fixed",
+  "summary": "Breakdown: make Mags's first script work at last.",
+  "type": "breakdown",
+  "miles": 120,
+  "par": 3,
+  "files": "glovebox",
+  "hints": [
+    "Run it and look: the trip name comes out in pieces, one word per line.",
+    "`$PWD` holds a path with spaces; unquoted, `basename` gets four arguments.",
+    "Quote it inside the `$( )`: `$(basename \"$PWD\")`. And give the script a shebang."
+  ]
+}

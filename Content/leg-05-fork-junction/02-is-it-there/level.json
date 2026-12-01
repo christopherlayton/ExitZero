@@ -1,0 +1,16 @@
+{
+  "id": "fork-junction.is-it-there",
+  "title": "Is It There?",
+  "summary": "if [ -f … ]: check before you use a file.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "args": [
+    "README.txt"
+  ],
+  "hints": [
+    "`if [ -f \"$1\" ]; then … else … fi`",
+    "Quote `\"$1\"`: file names can have spaces."
+  ]
+}

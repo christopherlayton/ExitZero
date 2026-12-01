@@ -1,0 +1,77 @@
+{
+  "id": "quote-canyon.expansion-engine",
+  "title": "In the Expansion Engine",
+  "summary": "Watch braces, variables, splitting and globs turn a line into arguments.",
+  "type": "garage",
+  "miles": 90,
+  "par": 2,
+  "garage": {
+    "tool": "expansion_engine",
+    "settings": {
+      "line": "echo day{1..3} $trip *.txt",
+      "variables": {
+        "trip": "Big Sur"
+      },
+      "files": [
+        "notes.txt",
+        "route.txt",
+        "photo 1.jpg",
+        "photo 2.jpg",
+        "2019/"
+      ]
+    },
+    "goals": [
+      {
+        "text": "Make a line that gives `echo` exactly 5 arguments using a brace expansion",
+        "detail": "Try `echo day{1..5}`. Watch stage 1.",
+        "when": [
+          {
+            "reading": "args",
+            "equals": 5
+          },
+          {
+            "reading": "brace_words",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "text": "Make `$trip` reach `echo` as one argument, not two",
+        "detail": "Stage 3 splits unquoted variables at spaces. What stops that?",
+        "when": [
+          {
+            "reading": "split",
+            "equals": 0
+          },
+          {
+            "reading": "args",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "text": "Use a wildcard that matches the two photos",
+        "detail": "Stage 4 matches `*`, `?` and `[…]` against the files on the right.",
+        "when": [
+          {
+            "reading": "globbed",
+            "equals": 1
+          }
+        ]
+      },
+      {
+        "text": "Ask Bash, and see it agree",
+        "when": [
+          {
+            "reading": "bash_agrees",
+            "equals": 1
+          }
+        ]
+      }
+    ]
+  },
+  "hints": [
+    "`mkdir day{1..5}` makes five folders with one command.",
+    "Brace expansion happens first, before the shell looks for files, so the folders don't need to exist."
+  ]
+}

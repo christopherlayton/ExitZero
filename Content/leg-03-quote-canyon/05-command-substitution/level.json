@@ -1,0 +1,17 @@
+{
+  "id": "quote-canyon.command-substitution",
+  "title": "Command Substitution",
+  "summary": "$(…) puts a command's output into a sentence.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`trips=$(ls 2019 | wc -l)` saves the count.",
+    "On a Mac, `wc` pads the number with spaces. `$((trips))` turns it back into a plain number.",
+    "`echo \"Mags took $((trips)) trips in 2019.\"`"
+  ],
+  "shellcheck_allow": [
+    "SC2012"
+  ]
+}

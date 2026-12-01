@@ -1,0 +1,16 @@
+{
+  "id": "shebang-springs.arguments",
+  "title": "Arguments",
+  "summary": "$1, $2 and $#.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "args": [
+    "Moab",
+    "2016"
+  ],
+  "hints": [
+    "`$1` is the first argument, `$2` the second, `$#` how many there are.",
+    "`echo \"Trip: $1, year: $2 ($# arguments)\"`"
+  ]
+}

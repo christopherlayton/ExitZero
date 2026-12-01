@@ -1,0 +1,14 @@
+{
+  "id": "shebang-springs.read-it-raw",
+  "title": "Read It Raw",
+  "summary": "read -r takes a line from stdin, backslashes and all.",
+  "type": "script",
+  "miles": 60,
+  "par": 2,
+  "stdin": "Pump\\2 at Kanab\n",
+  "hints": [
+    "`read -r line` reads one line into `line`.",
+    "Without `-r`, `read` eats backslashes.",
+    "`read -r line` then `echo \"Got: $line\"`"
+  ]
+}

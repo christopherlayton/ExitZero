@@ -1,0 +1,14 @@
+{
+  "id": "quote-canyon.globs",
+  "title": "Globs",
+  "summary": "* matches file names; keep it outside the quotes.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "The path has spaces, so it needs quotes, but `*` only works outside them.",
+    "Quote the folder and leave the `*` bare: `\"2019/2019 - White Sands/photos/\"*`.",
+    "`printf '%s\\n' \"2019/2019 - White Sands/photos/\"*`"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "fork-junction.conditions-are-commands",
+  "title": "Conditions Are Commands",
+  "summary": "if runs a command and looks at its exit status.",
+  "type": "briefing",
+  "miles": 30,
+  "hints": [
+    "`[` is a command, so it needs spaces round it, like any command.",
+    "`if` takes the `then` branch when the status is 0."
+  ],
+  "quiz": [
+    {
+      "prompt": "In `if grep -q Kanab notes.txt; then echo yes; fi`, what decides whether `yes` prints?",
+      "choices": [
+        "grep's output",
+        "grep's exit status: 0 means take the `then` branch",
+        "Whether notes.txt exists"
+      ],
+      "answer": 1,
+      "explain": "`if` runs the command and looks only at its exit status. `-q` makes grep silent; its status says whether it found a match."
+    },
+    {
+      "prompt": "Why does `[ \"$x\" = yes]` fail?",
+      "choices": [
+        "`[` needs its last argument to be `]`, separated by a space",
+        "`=` should be `==`",
+        "yes needs quotes"
+      ],
+      "answer": 0,
+      "explain": "`[` is a command (another name for `test`) and `]` is its last argument, so it needs a space before it: `[ \"$x\" = yes ]`."
+    },
+    {
+      "prompt": "In zsh, what happens with `[ a == a ]`?",
+      "choices": [
+        "It's true",
+        "An error: `= not found`, because zsh expands a word starting with `=`",
+        "It's false"
+      ],
+      "answer": 1,
+      "explain": "In zsh, a word that starts with `=` (like `==`) is replaced by the path of a command, so `==` becomes a search for a command called `=`. Use `=` inside `[ ]`, or use `[[ ]]`, which is fine in both shells."
+    }
+  ]
+}

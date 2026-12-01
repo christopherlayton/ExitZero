@@ -1,0 +1,12 @@
+{
+  "id": "quote-canyon.integer-arithmetic",
+  "title": "Whole Numbers Only",
+  "summary": "$(( )) does arithmetic, in whole numbers.",
+  "type": "script",
+  "miles": 60,
+  "par": 2,
+  "hints": [
+    "`$((miles / days))` divides.",
+    "Bash drops the fraction: 1234 / 9 is 137."
+  ]
+}

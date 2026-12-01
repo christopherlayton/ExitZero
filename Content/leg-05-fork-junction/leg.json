@@ -7,5 +7,10 @@
     "x": 0.396,
     "y": 0.256
   },
-  "briefing": "Her notes rate campsites in three different ways."
+  "briefing": "Her notes rate campsites in three different ways.",
+  "postcard": {
+    "title": "Postcard 6: Five Stars",
+    "place": "Muley Point, Utah",
+    "text": "25 campsites, scored three different ways. Put on one scale, only one scores 10 out of 10: Muley Point, Utah, the first name on her secret list."
+  }
 }
