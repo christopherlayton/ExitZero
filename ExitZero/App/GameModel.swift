@@ -102,7 +102,8 @@ final class GameModel {
     /// your hint count. Code drafts are also saved to disk.
     func session(for level: Level) -> LevelSession {
         if let existing = sessions[level.id] { return existing }
-        let session = LevelSession(level: level, draft: progress.drafts[level.id])
+        let session = LevelSession(level: level, engine: engine, engineError: engineError,
+                                   draft: progress.drafts[level.id])
         session.model = self
         sessions[level.id] = session
         return session
@@ -137,7 +138,8 @@ final class GameModel {
         return true
     }
 
-    func recordClear(level: Level, score: StarScore) -> ClearOutcome {
+    /// `code` and `hadErrorThisAttempt` are for the run-based badges (Step 5).
+    func recordClear(level: Level, score: StarScore, code: String = "", hadErrorThisAttempt: Bool = false) -> ClearOutcome {
         let date = now()
         let oldMiles = miles
         let oldRank = rank
@@ -208,6 +210,23 @@ final class GameModel {
     func open(_ level: Level) {
         guard isOpen(level) else { return }
         path.append(level.id)
+    }
+
+    /// Replaces the current level with another, so Back still goes to the atlas.
+    func replaceTop(with level: Level) {
+        if path.isEmpty { path = [level.id] } else { path[path.count - 1] = level.id }
+    }
+
+    /// The level after this one in play order, if it's open.
+    func nextLevel(after level: Level) -> Level? {
+        let next: Level?
+        if let id = level.unlocks?.first {
+            next = self.level(id: id)
+        } else {
+            let all = allLevels
+            next = all.firstIndex(of: level).flatMap { all.indices.contains($0 + 1) ? all[$0 + 1] : nil }
+        }
+        return next.flatMap { isOpen($0) ? $0 : nil }
     }
 
     // MARK: Saving

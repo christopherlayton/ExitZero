@@ -1,9 +1,9 @@
 import Foundation
 import Observation
 
-/// One check's result, as the level screen shows it. Step 2's `checks.zsh` reports these
-/// (label, pass/fail, an optional message, the Long Haul step, and whether the check itself
-/// broke, which means a broken level rather than a learner mistake).
+/// One check's result, as `Shell/checks.zsh` reports it: a label, pass or fail, an optional
+/// message, the Long Haul step, and whether the check itself broke (a broken level rather than
+/// a learner mistake).
 struct CheckResult: Hashable, Sendable, Decodable {
     var label: String
     var passed: Bool
@@ -12,14 +12,19 @@ struct CheckResult: Hashable, Sendable, Decodable {
     var `internal`: Bool? = nil
 }
 
-/// The working state of one level: the learner's code and the attempt counters that decide the
-/// stars, plus quiz answers (Briefing, Predict) and Long Haul steps.
-///
-/// Ported from Sample Space with the R engine taken out: running code arrives with the shell
-/// engine (Step 2) and the level screen (Step 4), which will call `recordCheck(_:)` with each
-/// Check's results. Everything here is plain state, so it can be tested without a shell.
+/// The working state of one level: the learner's code, the last run and its output, and the
+/// attempt counters that decide the stars. For quiz levels (Briefing, Predict) it holds the
+/// answers so far and what the shell really printed; for Long Haul levels, the steps passed.
+/// (Ported from Sample Space; the R engine became `ShellEngine`.)
 @MainActor @Observable
 final class LevelSession {
+    enum OutputTab: String, CaseIterable, Identifiable {
+        case terminal, files, trace, checks
+        var id: Self { self }
+    }
+
+    enum Activity: Equatable { case idle, running, checking }
+
     /// What the completion card shows.
     struct Completion: Equatable {
         var score: StarScore
@@ -33,10 +38,20 @@ final class LevelSession {
     /// Receives practice, clears and drafts. Set by `GameModel.session(for:)`.
     @ObservationIgnored weak var model: GameModel?
 
-    // Last Check
+    // Last run
+    private(set) var result: ShellRunResult?
+    /// Why the last run couldn't happen at all (no engine, the runner failed).
+    private(set) var runError: String?
+    private(set) var lastRunWasCheck = false
     private(set) var checks: [CheckResult] = []
     /// Bumped each time a Check's results arrive (for sounds and VoiceOver announcements).
     private(set) var checkResultsVersion = 0
+    private(set) var activity: Activity = .idle
+    var outputTab: OutputTab = .terminal
+    /// Record an xtrace on Run (shown in the Trace tab).
+    var traceOn = false
+    /// The file open in the Files tab's viewer.
+    var selectedFile: String?
 
     // Attempt
     private(set) var hintsShown = 0
@@ -57,13 +72,28 @@ final class LevelSession {
 
     // Quiz
     private(set) var quiz: QuizProgress
+    /// What the shell printed for each Predict question, once its answer was locked in.
+    private(set) var quizOutputs: [Int: ShellRunResult] = [:]
+    private(set) var quizErrors: [Int: String] = [:]
+    /// The Predict question whose code is running now.
+    private(set) var quizRunning: Int?
+    private var quizTask: Task<Void, Never>?
 
-    init(level: Level, draft: String? = nil) {
+    private let engine: ShellEngine?
+    let engineError: String?
+    private var task: Task<Void, Never>?
+    /// Bumped for every run, so a cancelled run that finishes late can't overwrite a newer one.
+    private var generation = 0
+
+    init(level: Level, engine: ShellEngine? = nil, engineError: String? = nil, draft: String? = nil) {
         self.level = level
         self.code = draft ?? level.starterCode
+        self.engine = engine
+        self.engineError = engineError
         quiz = QuizProgress(questions: level.quiz ?? [])
     }
 
+    var isBusy: Bool { activity != .idle }
     var allHintsShown: Bool { hintsShown >= level.hints.count }
     var isStarterCode: Bool { code == level.starterCode }
     var isQuiz: Bool { level.type.isQuiz }
@@ -89,7 +119,68 @@ final class LevelSession {
                   attemptNoun: isQuiz ? "answer" : "check")
     }
 
-    // MARK: Runs and Checks
+    /// The run failed: it timed out, was killed, or exited non-zero.
+    static func failed(_ result: ShellRunResult) -> Bool {
+        result.status != .ok || result.exitCode != 0
+    }
+
+    // MARK: Run and Check
+
+    func run() { start(check: false) }
+    func check() { start(check: true) }
+
+    private func start(check: Bool) {
+        task?.cancel()
+        task = Task { await perform(check: check) }
+    }
+
+    /// Runs the code in the sandbox (and, for Check, the level's checks) and updates the output.
+    func perform(check: Bool) async {
+        guard let engine else {
+            runError = engineError ?? "The shell engine isn't available."
+            result = nil
+            outputTab = .terminal
+            return
+        }
+        generation += 1
+        let thisRun = generation
+        activity = check ? .checking : .running
+        defer { if generation == thisRun { activity = .idle } }
+
+        var job = level.job(code: code, check: check)
+        job.captureFiles = true
+        job.trace = traceOn && !check
+        let result: ShellRunResult
+        do {
+            result = try await engine.run(job)
+        } catch is CancellationError {
+            return
+        } catch {
+            guard generation == thisRun else { return }
+            runError = error.localizedDescription
+            self.result = nil
+            outputTab = .terminal
+            return
+        }
+        guard !Task.isCancelled, generation == thisRun else { return }
+        apply(result, check: check)
+    }
+
+    /// Shows a run's result and, for a Check, scores it. (Separate from `perform` so tests
+    /// can feed results in.)
+    func apply(_ result: ShellRunResult, check: Bool) {
+        self.result = result
+        runError = result.status == .sandboxUnavailable || result.status == .runnerError ? result.message : nil
+        lastRunWasCheck = check
+        if let selected = selectedFile, !result.treeAfter.contains(where: { $0.path == selected }) { selectedFile = nil }
+        if check {
+            recordCheck(result.checks, runFailed: Self.failed(result))
+            outputTab = .checks
+        } else {
+            recordRun(failed: Self.failed(result))
+            outputTab = .terminal
+        }
+    }
 
     /// Notes a Run (free; it never costs a star).
     func recordRun(failed: Bool) {
@@ -101,7 +192,6 @@ final class LevelSession {
     func recordCheck(_ results: [CheckResult], runFailed: Bool = false) {
         checkAttempts += 1
         model?.recordCheck()
-        if runFailed { hadErrorThisAttempt = true }
         checks = results
         defer { checkResultsVersion += 1 }
         if isLongHaul {
@@ -109,12 +199,23 @@ final class LevelSession {
             stepsPassed = Self.stepsPassed(results, stepCount: steps.count)
             stepJustCleared = stepsPassed > before && stepsPassed < steps.count ? stepsPassed : nil
         }
-        let passed = !results.isEmpty && results.allSatisfy(\.passed)
+        let passed = !results.isEmpty && results.allSatisfy { $0.passed && $0.internal != true }
         if passed, let model {
             let score = self.score
-            let outcome = model.recordClear(level: level, score: score)
+            let outcome = model.recordClear(level: level, score: score, code: code,
+                                            hadErrorThisAttempt: hadErrorThisAttempt || runFailed)
             completion = Completion(score: score, outcome: outcome)
         }
+    }
+
+    /// Stops a run in progress (the engine kills the shell and everything it started).
+    func cancel() {
+        task?.cancel()
+        task = nil
+        quizTask?.cancel()
+        quizRunning = nil
+        generation += 1
+        activity = .idle
     }
 
     // MARK: Quiz
@@ -125,12 +226,14 @@ final class LevelSession {
         quiz.selection = choice
     }
 
-    /// Locks in the selected choice. (From Step 8, a right answer to a Predict question also
-    /// runs its code in the sandboxed shell so the real output appears next to the prediction.)
+    /// Locks in the selected choice. A right answer to a Predict question runs its code in the
+    /// level's shell, in the sandbox, so the real output appears next to the prediction.
     func lockInAnswer() {
-        let result = quiz.lockIn()
-        guard result != .ignored else { return }
+        let question = quiz.index
+        let outcome = quiz.lockIn()
+        guard outcome != .ignored else { return }
         model?.recordCheck()
+        if outcome == .right { runQuizCode(question) }
     }
 
     func nextQuestion() { quiz.next() }
@@ -140,9 +243,36 @@ final class LevelSession {
     func finishQuiz() {
         guard quiz.finished, completion == nil, let model else { return }
         let score = self.score
-        let outcome = model.recordClear(level: level, score: score)
+        let outcome = model.recordClear(level: level, score: score, code: "", hadErrorThisAttempt: false)
         completion = Completion(score: score, outcome: outcome)
     }
+
+    private func runQuizCode(_ question: Int) {
+        let q = quiz.questions[question]
+        guard q.runsCode, let code = q.code, quizOutputs[question] == nil else { return }
+        guard let engine else {
+            quizErrors[question] = engineError ?? "The shell engine isn't available."
+            return
+        }
+        quizRunning = question
+        let job = level.job(code: code, check: false)
+        quizTask = Task {
+            do {
+                let result = try await engine.run(job)
+                guard !Task.isCancelled else { return }
+                quizOutputs[question] = result
+            } catch {
+                guard !Task.isCancelled else { return }
+                quizErrors[question] = error.localizedDescription
+            }
+            if quizRunning == question { quizRunning = nil }
+        }
+    }
+
+    /// Waits for a Predict question's run (for tests).
+    func waitForQuizRun() async { await quizTask?.value }
+    /// Waits for the current Run or Check (for tests).
+    func waitForRun() async { await task?.value }
 
     // MARK: Help
 
@@ -151,6 +281,7 @@ final class LevelSession {
         hintsShown += 1
     }
 
+    /// Shows the solution (or, on a quiz, marks the right answers). Caps this attempt at one star.
     func showSolution() {
         hintsShown = level.hints.count
         solutionShown = true
@@ -163,7 +294,10 @@ final class LevelSession {
 
     /// Starts the level over for a better score: starter code, no hints, no checks used.
     func replay() {
+        cancel()
         code = level.starterCode
+        result = nil
+        runError = nil
         checks = []
         stepsPassed = 0
         stepJustCleared = nil
@@ -173,6 +307,9 @@ final class LevelSession {
         runCount = 0
         hadErrorThisAttempt = false
         completion = nil
+        outputTab = .terminal
         quiz = QuizProgress(questions: level.quiz ?? [])
+        quizOutputs = [:]
+        quizErrors = [:]
     }
 }

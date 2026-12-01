@@ -6,7 +6,7 @@ import SwiftUI
 /// automatic indentation. Smart quotes, smart dashes and other text substitutions are off,
 /// because a curly quote or an en dash breaks a shell command.
 ///
-/// Syntax colouring arrives with the level screen in Step 4; for now the text is one colour.
+/// Colouring comes from `ShellSyntax` (the same for Bash and zsh).
 struct CodeEditor: NSViewRepresentable {
     @Binding var text: String
     var shell: ShellKind = .bash
@@ -128,7 +128,9 @@ struct CodeEditor: NSViewRepresentable {
             let all = NSRange(location: 0, length: storage.length)
             storage.beginEditing()
             storage.setAttributes([.font: font, .foregroundColor: NSColor(Theme.codeText)], range: all)
-            // Step 4: colour Bash/zsh tokens here (keywords, strings, $variables, comments).
+            for token in ShellSyntax.tokens(in: storage.string) where NSMaxRange(token.range) <= storage.length {
+                storage.addAttribute(.foregroundColor, value: token.kind.nsColor, range: token.range)
+            }
             storage.endEditing()
             textView.typingAttributes = [.font: font, .foregroundColor: NSColor(Theme.codeText)]
             (ruler as? LineNumberRuler)?.font = NSFont.monospacedDigitSystemFont(ofSize: fontSize - 2, weight: .regular)

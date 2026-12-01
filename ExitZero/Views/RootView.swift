@@ -56,10 +56,12 @@ struct RootView: View {
                 NavigationStack(path: $model.path) {
                     RoadAtlasView()
                         .navigationDestination(for: String.self) { id in
-                            // Level screens arrive in Step 4.
-                            ContentUnavailableView(model.level(id: id)?.title ?? "Level not found",
-                                                   systemImage: "hammer",
-                                                   description: Text("This level can't be played yet."))
+                            if let level = model.level(id: id) {
+                                LevelView(level: level)
+                            } else {
+                                ContentUnavailableView("Level not found", systemImage: "questionmark.circle",
+                                                       description: Text(id))
+                            }
                         }
                 }
             case .campfire:

@@ -20,10 +20,13 @@ struct ShellJob: Encodable, Sendable {
     var outputLimit = 262_144
     /// Keep the run folder (for debugging).
     var keep = false
+    /// Return the text of small files in the work folder (the Files tab's viewer).
+    var captureFiles = false
 
     enum CodingKeys: String, CodingKey {
         case shell, shellPath = "shell_path", code, args, stdin, setup, files, checks
         case timeLimit = "time_limit", trace, outputLimit = "output_limit", keep
+        case captureFiles = "capture_files"
     }
 
     func encode(to encoder: Encoder) throws {
@@ -40,6 +43,7 @@ struct ShellJob: Encodable, Sendable {
         try c.encode(trace, forKey: .trace)
         try c.encode(outputLimit, forKey: .outputLimit)
         try c.encode(keep, forKey: .keep)
+        try c.encode(captureFiles, forKey: .captureFiles)
     }
 }
 
@@ -103,6 +107,8 @@ struct ShellRunResult: Decodable, Sendable {
     let state: FinalState
     let treeBefore: [TreeEntry]
     let treeAfter: [TreeEntry]
+    /// Text of small files after the run, by path (when the job asked for it).
+    let files: [String: String]
     let mocks: [MockCall]
     let checks: [CheckResult]
     /// There were checks and every one passed, none of them internal.
@@ -113,7 +119,7 @@ struct ShellRunResult: Decodable, Sendable {
         case status, message, exitCode = "exit_code", signal, duration, stdout, stderr
         case stdoutBytes = "stdout_bytes", stderrBytes = "stderr_bytes"
         case stdoutTruncated = "stdout_truncated", stderrTruncated = "stderr_truncated"
-        case interleaved, trace, state, treeBefore = "tree_before", treeAfter = "tree_after"
+        case interleaved, trace, state, treeBefore = "tree_before", treeAfter = "tree_after", files
         case mocks, checks, passed, runFolder = "run_folder"
     }
 

@@ -21,6 +21,8 @@
 #   output_limit  bytes kept of stdout and of stderr (the rest is drained and counted)  default 262144
 #   work_root     folder to make the run folder in                             default $TMPDIR
 #   keep          true to keep the run folder afterwards (for debugging)       default false
+#   capture_files true to return the text of small files in the work folder after the run
+#                 (the app's file viewer)                                      default false
 #
 # ── result.json ────────────────────────────────────────────────────────────────────────────
 #   status        "ok" (the shell exited by itself; see exit_code) | "timeout" | "killed"
@@ -35,6 +37,8 @@
 #   trace         xtrace lines, if asked for
 #   state         {vars, functions, aliases, options, pwd} as the shell printed them at exit, or
 #                 {skipped: true, reason} if the script replaced the EXIT trap or was killed
+#   files         {path: text} for text files up to 64 KB after the run (when capture_files;
+#                 at most 1 MB in all; files containing NUL bytes are left out)
 #   tree_before, tree_after   [{path, type: file|dir|link, size, mode, hash, target}] of the
 #                 work folder before the code ran (after setup) and after
 #   mocks         [{cmd, args}] calls to the stand-in commands in mocks/
@@ -80,7 +84,7 @@ fail_early() {   # status message
   $JQ -n --arg s $1 --arg m $2 '{status: $s, message: $m, exit_code: null, signal: null, duration: 0,
       stdout: "", stderr: "", stdout_bytes: 0, stderr_bytes: 0, stdout_truncated: false,
       stderr_truncated: false, interleaved: [], trace: [], state: {skipped: true, reason: $m},
-      tree_before: [], tree_after: [], mocks: [], checks: [], passed: false}' > $result
+      tree_before: [], tree_after: [], files: {}, mocks: [], checks: [], passed: false}' > $result
   exit 0
 }
 
@@ -156,6 +160,7 @@ time_limit=$(jfield '.time_limit // 10')
 output_limit=$(jfield '.output_limit // 262144')
 want_trace=$(jfield '.trace // false')
 keep=$(jfield '.keep // false')
+capture_files=$(jfield '.capture_files // false')
 fixtures=$(jfield '.files // ""')
 work_root=$(jfield '.work_root // ""')
 [[ -n $work_root ]] || work_root=${TMPDIR:-/tmp}
@@ -337,6 +342,28 @@ main_out_bytes=$r_out_bytes main_err_bytes=$r_err_bytes
 
 snapshot $run/work > $run/meta/tree_after.json
 
+# The text of small files, for the file viewer: one jq call over a NUL-separated stream of
+# path, text, path, text…
+: > $run/meta/files.bin
+if [[ $capture_files == true ]]; then
+  () {
+    setopt localoptions nomultibyte
+    local f rel body
+    local -i total=0 size
+    for f in $run/work/**/*(D.N); do
+      size=$(zstat +size $f 2>/dev/null) || continue
+      (( size <= 65536 && total + size <= 1048576 )) || continue
+      body=$(<$f; print -n x) 2>/dev/null || continue
+      body=${body%x}
+      [[ $body == *$'\0'* ]] && continue
+      total+=size
+      printf '%s\0%s\0' ${f#$run/work/} $body >> $run/meta/files.bin
+    done
+  }
+fi
+$JQ -Rs 'split("\u0000") | .[:-1] | [range(0; length; 2) as $i | {key: .[$i], value: .[$i+1]}] | from_entries' \
+  $run/meta/files.bin > $run/meta/files.json
+
 # ── Checks ────────────────────────────────────────────────────────────────────────────────
 : > $run/meta/checks.jsonl
 has_checks=false
@@ -405,6 +432,7 @@ $JQ -n \
   --rawfile out $run/meta/main.out --rawfile err $run/meta/main.err --rawfile log $run/meta/main.log \
   --argjson out_bytes $main_out_bytes --argjson err_bytes $main_err_bytes --argjson limit $output_limit \
   --slurpfile before $run/meta/tree_before.json --slurpfile after $run/meta/tree_after.json \
+  --slurpfile files $run/meta/files.json \
   --slurpfile state $run/meta/state.json --slurpfile mocks $run/meta/mocks.json \
   --rawfile checks $run/meta/checks.jsonl --argjson has_checks $has_checks \
   --arg run_folder "$([[ $keep == true ]] && print -r -- $run)" \
@@ -433,7 +461,7 @@ $JQ -n \
                    | map(select(.text != ""))),
       trace: ($err_lines | map(select(is_trace) | rtrimstr("\n") | untrace)),
       state: $state[0],
-      tree_before: $before[0], tree_after: $after[0],
+      tree_before: $before[0], tree_after: $after[0], files: $files[0],
       mocks: $mocks[0],
       checks: $check_list,
       passed: ($has_checks and ($check_list | length > 0) and ($check_list | all(.passed and (.internal | not)))),
