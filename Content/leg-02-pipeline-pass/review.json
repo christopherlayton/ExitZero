@@ -1,0 +1,118 @@
+{
+  "cards": [
+    {
+      "id": "pipeline/three-streams",
+      "level": "pipeline-pass.three-streams",
+      "type": "concept",
+      "prompt": "Which stream do error messages normally go to?",
+      "choices": [
+        "Standard error (2)",
+        "Standard output (1)",
+        "Standard input (0)",
+        "A log file"
+      ],
+      "answer": 0,
+      "explain": "Errors go to stderr, so a pipe or > sends on only the real output while the errors still show on screen."
+    },
+    {
+      "id": "pipeline/wc-l",
+      "level": "pipeline-pass.count-the-stops",
+      "type": "fill",
+      "prompt": "Count the lines in campsites.txt.",
+      "code": "wc ___ campsites.txt",
+      "answers": [
+        "-l"
+      ],
+      "explain": "wc -l counts newline characters, so a last line without one isn't counted."
+    },
+    {
+      "id": "pipeline/tail",
+      "level": "pipeline-pass.head-and-tail",
+      "type": "fill",
+      "prompt": "Show the last 5 lines of fuel-2024.csv.",
+      "code": "___ -n 5 fuel-2024.csv",
+      "answers": [
+        "tail"
+      ],
+      "explain": "head shows the start of a file and tail the end. Both take -n."
+    },
+    {
+      "id": "pipeline/cut",
+      "level": "pipeline-pass.cut-a-column",
+      "type": "which_tool",
+      "prompt": "From comma-separated lines, keep only the second field.",
+      "answer": "cut",
+      "explain": "`cut -d, -f2` splits on commas and keeps field 2. It doesn't understand quoted commas, so it suits simple CSV only."
+    },
+    {
+      "id": "pipeline/uniq-sorted",
+      "level": "pipeline-pass.sort-and-uniq",
+      "type": "concept",
+      "prompt": "Why does `uniq` usually come after `sort`?",
+      "choices": [
+        "uniq only removes repeats that sit next to each other",
+        "uniq sorts its output backwards otherwise",
+        "sort counts the lines for uniq",
+        "uniq only reads sorted files and fails on others"
+      ],
+      "answer": 0,
+      "explain": "uniq compares each line with the one before it, so repeats scattered through a file survive unless sort brings them together."
+    },
+    {
+      "id": "pipeline/uniq-c",
+      "level": "pipeline-pass.sort-and-uniq",
+      "type": "fill",
+      "prompt": "Count how many times each town appears.",
+      "code": "cut -d, -f2 fuel-2024.csv | sort | uniq ___",
+      "answers": [
+        "-c"
+      ],
+      "explain": "uniq -c puts a count in front of each distinct line."
+    },
+    {
+      "id": "pipeline/append",
+      "level": "pipeline-pass.into-a-file",
+      "type": "fill",
+      "prompt": "Add a line to the end of log.txt without wiping what's there.",
+      "code": "echo 'Fuelled up' ___ log.txt",
+      "answers": [
+        ">>"
+      ],
+      "explain": "> replaces the file's contents; >> appends to them."
+    },
+    {
+      "id": "pipeline/stderr-null",
+      "level": "pipeline-pass.errors-elsewhere",
+      "type": "fill",
+      "prompt": "Run ls on a missing folder but throw its error message away.",
+      "code": "ls missing ___",
+      "answers": [
+        "2>/dev/null",
+        "2> /dev/null"
+      ],
+      "explain": "2> redirects stream 2 (stderr). /dev/null discards whatever is written to it."
+    },
+    {
+      "id": "pipeline/both-to-file",
+      "level": "pipeline-pass.where-does-it-go",
+      "type": "concept",
+      "prompt": "Which sends both stdout and stderr into out.txt?",
+      "choices": [
+        "cmd > out.txt 2>&1",
+        "cmd 2>&1 > out.txt",
+        "cmd > out.txt 2>out.txt",
+        "cmd | out.txt"
+      ],
+      "answer": 0,
+      "explain": "Redirections are read left to right: > out.txt points stdout at the file, then 2>&1 points stderr at wherever stdout now goes. The other way round, stderr is copied while stdout still goes to the screen."
+    },
+    {
+      "id": "pipeline/sort-n",
+      "level": "pipeline-pass.price-peak",
+      "type": "which_tool",
+      "prompt": "Put a list of prices in numeric order, so 10 comes after 9.",
+      "answer": "sort",
+      "explain": "sort -n compares numbers; plain sort compares text, where \"10\" comes before \"9\"."
+    }
+  ]
+}

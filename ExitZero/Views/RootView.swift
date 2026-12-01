@@ -46,6 +46,7 @@ struct RootView: View {
         NavigationSplitView {
             List(Destination.allCases, selection: $destination) { item in
                 Label(item.title, systemImage: item.symbol)
+                    .badge(item == .campfire ? model.reviewQueue().count : 0)
                     .help(item.help)
                     .tag(item)
             }

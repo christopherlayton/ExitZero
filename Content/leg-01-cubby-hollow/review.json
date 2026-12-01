@@ -1,0 +1,111 @@
+{
+  "cards": [
+    {
+      "id": "cubby/absolute",
+      "level": "cubby-hollow.paths",
+      "type": "concept",
+      "prompt": "Which of these is an absolute path?",
+      "choices": [
+        "/Users/mags/Desktop",
+        "Desktop/notes.txt",
+        "./notes.txt",
+        "../receipts"
+      ],
+      "answer": 0,
+      "explain": "An absolute path starts with / and means the same thing from anywhere. The others are relative: they start from the working directory."
+    },
+    {
+      "id": "cubby/cd-up",
+      "level": "cubby-hollow.up-and-down",
+      "type": "fill",
+      "prompt": "Go up one folder.",
+      "code": "cd ___",
+      "answers": [
+        "..",
+        "../"
+      ],
+      "explain": ".. is the folder above this one. `cd` on its own goes to your home folder, and `cd -` goes back to the last folder you were in."
+    },
+    {
+      "id": "cubby/mkdir-p",
+      "level": "cubby-hollow.make-a-home",
+      "type": "fill",
+      "prompt": "Make trips/2025/june, along with any folders on the way that don't exist yet.",
+      "code": "mkdir ___ trips/2025/june",
+      "answers": [
+        "-p"
+      ],
+      "explain": "-p makes the parent folders too, and doesn't complain if the folder is already there."
+    },
+    {
+      "id": "cubby/mv-rename",
+      "level": "cubby-hollow.copy-and-move",
+      "type": "concept",
+      "prompt": "How do you rename notes.txt to trip-notes.txt?",
+      "choices": [
+        "mv notes.txt trip-notes.txt",
+        "cp notes.txt trip-notes.txt",
+        "rename notes.txt trip-notes.txt",
+        "ren notes.txt trip-notes.txt"
+      ],
+      "answer": 0,
+      "explain": "The shell has no separate rename: mv moves a file to a new name. cp would leave the old one too, and there's no `rename` or `ren` command on macOS by default."
+    },
+    {
+      "id": "cubby/rm-trash",
+      "level": "cubby-hollow.rm-safely",
+      "type": "concept",
+      "prompt": "Where does a file go after `rm notes.txt`?",
+      "choices": [
+        "It's gone: rm doesn't use the Trash",
+        "To the Trash, like in Finder",
+        "To a hidden .trash folder in the same place",
+        "Nowhere until you empty the Trash"
+      ],
+      "answer": 0,
+      "explain": "rm unlinks the file straight away. `rm -i` asks first, and `ls` the same pattern beforehand shows what would go."
+    },
+    {
+      "id": "cubby/find-name",
+      "level": "cubby-hollow.find-it",
+      "type": "which_tool",
+      "prompt": "List every .csv file anywhere under this folder, however deep.",
+      "answer": "find",
+      "explain": "`find . -name '*.csv'` walks the whole tree. Quote the pattern so the shell doesn't expand it first."
+    },
+    {
+      "id": "cubby/find-type",
+      "level": "cubby-hollow.find-it",
+      "type": "fill",
+      "prompt": "Find only the folders under here, not the files.",
+      "code": "find . -type ___",
+      "answers": [
+        "d"
+      ],
+      "explain": "-type d matches directories and -type f regular files."
+    },
+    {
+      "id": "cubby/ls-a",
+      "level": "cubby-hollow.hidden-files",
+      "type": "fill",
+      "prompt": "Show the hidden files here as well.",
+      "code": "ls ___",
+      "answers": [
+        "-a",
+        "-A"
+      ],
+      "explain": "Names starting with a dot are hidden from ls. -a shows them (with . and ..); -A shows them without . and .."
+    },
+    {
+      "id": "cubby/file",
+      "level": "cubby-hollow.what-is-it",
+      "type": "fill",
+      "prompt": "Ask what kind of file notes.txt really is, whatever its name says.",
+      "code": "___ notes.txt",
+      "answers": [
+        "file"
+      ],
+      "explain": "file looks inside the file (its first bytes), not at the extension."
+    }
+  ]
+}

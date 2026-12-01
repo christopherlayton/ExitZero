@@ -1,0 +1,79 @@
+{
+  "cards": [
+    {
+      "id": "falls/define",
+      "level": "function-falls.first-function",
+      "type": "fill",
+      "prompt": "Define a function called greet.",
+      "code": "___ {\n  echo \"Hi, $1\"\n}",
+      "answers": [
+        "greet()",
+        "function greet",
+        "function greet()"
+      ],
+      "explain": "name() { … } works in Bash, zsh and sh. `function name { … }` is Bash and zsh only."
+    },
+    {
+      "id": "falls/local",
+      "level": "function-falls.scope",
+      "type": "fill",
+      "prompt": "Make total belong to this function only.",
+      "code": "add() {\n  ___ total=0\n}",
+      "answers": [
+        "local"
+      ],
+      "explain": "Without local, a variable set in a function changes the caller's variable of the same name."
+    },
+    {
+      "id": "falls/return",
+      "level": "function-falls.yes-or-no",
+      "type": "concept",
+      "prompt": "How does a function hand back a yes or no?",
+      "choices": [
+        "With its exit status: return 0 for yes, non-zero for no",
+        "With return true or return false",
+        "By setting $?",
+        "By printing yes or no, which if reads"
+      ],
+      "answer": 0,
+      "explain": "return sets the function's exit status (0 to 255), so `if is_open; then` works. To hand back text, print it and capture with $(…)."
+    },
+    {
+      "id": "falls/source",
+      "level": "function-falls.a-library",
+      "type": "fill",
+      "prompt": "Load the functions from lib.sh into this script.",
+      "code": "___ ./lib.sh",
+      "answers": [
+        "source",
+        ". "
+      ],
+      "explain": "source (or .) runs the file in the current shell, so its functions and variables stay. Running ./lib.sh would use a new shell that then ends."
+    },
+    {
+      "id": "falls/trap",
+      "level": "function-falls.clean-up",
+      "type": "fill",
+      "prompt": "Remove the temporary folder whenever the script exits.",
+      "code": "tmp=$(mktemp -d)\ntrap 'rm -rf \"$tmp\"' ___",
+      "answers": [
+        "EXIT"
+      ],
+      "explain": "A trap on EXIT runs when the script ends, whether it finished or stopped on an error."
+    },
+    {
+      "id": "falls/args",
+      "level": "function-falls.arguments-in-functions",
+      "type": "concept",
+      "prompt": "Inside a function, what is $1?",
+      "choices": [
+        "The function's first argument",
+        "The script's first argument",
+        "The function's name",
+        "The last command's status"
+      ],
+      "answer": 0,
+      "explain": "A function gets its own $1, $2, … and $#. To use the script's arguments, pass them in: myfunc \"$@\"."
+    }
+  ]
+}

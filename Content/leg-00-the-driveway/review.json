@@ -1,0 +1,94 @@
+{
+  "cards": [
+    {
+      "id": "driveway/terminal-vs-shell",
+      "level": "driveway.shell-and-terminal",
+      "type": "concept",
+      "prompt": "What's the difference between the terminal and the shell?",
+      "choices": [
+        "The terminal is the window; the shell is the program that reads and runs what you type",
+        "They're two names for the same program",
+        "The shell is the window; the terminal runs the commands",
+        "The terminal is Bash and the shell is zsh"
+      ],
+      "answer": 0,
+      "explain": "Terminal.app only draws text and passes on your keys. The shell (zsh by default on macOS, or Bash) reads each line and runs it."
+    },
+    {
+      "id": "driveway/pwd",
+      "level": "driveway.where-am-i",
+      "type": "fill",
+      "prompt": "Print the folder you're in.",
+      "code": "___",
+      "answers": [
+        "pwd"
+      ],
+      "explain": "pwd prints the working directory: the folder that relative paths start from."
+    },
+    {
+      "id": "driveway/ls-la",
+      "level": "driveway.options-and-arguments",
+      "type": "fill",
+      "prompt": "List everything here, hidden files too, in the long format.",
+      "code": "ls ___",
+      "answers": [
+        "-la",
+        "-al",
+        "-l -a",
+        "-a -l"
+      ],
+      "explain": "-l is the long format and -a shows names that start with a dot. Short options can be joined, so -la is the same as -l -a."
+    },
+    {
+      "id": "driveway/option-or-argument",
+      "level": "driveway.options-and-arguments",
+      "type": "concept",
+      "prompt": "In `ls -l receipts`, what is `receipts`?",
+      "choices": [
+        "An argument: what the command works on",
+        "An option: how the command behaves",
+        "A second command",
+        "A variable"
+      ],
+      "answer": 0,
+      "explain": "Options (usually starting with -) change how a command behaves; arguments are what it acts on. Here ls lists the receipts folder in the long format."
+    },
+    {
+      "id": "driveway/manual",
+      "level": "driveway.help-yourself",
+      "type": "concept",
+      "prompt": "On macOS, how do you read the full manual for ls?",
+      "choices": [
+        "man ls",
+        "ls --help",
+        "help ls",
+        "ls -h"
+      ],
+      "answer": 0,
+      "explain": "macOS's ls is the BSD version: `ls --help` only says \"unrecognized option\" and prints a one-line usage. `help` covers shell builtins only, and -h means human-readable sizes."
+    },
+    {
+      "id": "driveway/cat",
+      "level": "driveway.read-the-readme",
+      "type": "fill",
+      "prompt": "Show the whole of README.txt.",
+      "code": "___ README.txt",
+      "answers": [
+        "cat"
+      ],
+      "explain": "cat prints files one after another. For a long file, less lets you scroll (q quits)."
+    },
+    {
+      "id": "driveway/echo",
+      "level": "driveway.echo-echo",
+      "type": "fill",
+      "prompt": "Print the words Hello, road on one line.",
+      "code": "___ 'Hello, road'",
+      "answers": [
+        "echo",
+        "printf '%s\\n'"
+      ],
+      "explain": "echo prints its arguments separated by spaces and ends with a newline."
+    }
+  ]
+}

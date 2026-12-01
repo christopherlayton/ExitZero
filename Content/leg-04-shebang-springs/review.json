@@ -1,0 +1,94 @@
+{
+  "cards": [
+    {
+      "id": "shebang/shebang",
+      "level": "shebang-springs.anatomy",
+      "type": "concept",
+      "prompt": "What does the first line `#!/usr/bin/env bash` do?",
+      "choices": [
+        "Tells the system which program should run the script, found on the PATH",
+        "Is a comment the system ignores",
+        "Makes the script executable",
+        "Loads your .bashrc"
+      ],
+      "answer": 0,
+      "explain": "#! (the shebang) names the interpreter. /usr/bin/env bash runs the first bash on your PATH, so Homebrew's Bash 5 is used ahead of /bin/bash 3.2."
+    },
+    {
+      "id": "shebang/chmod",
+      "level": "shebang-springs.permission-denied",
+      "type": "fill",
+      "prompt": "Let yourself run deploy.sh as ./deploy.sh.",
+      "code": "chmod ___ deploy.sh",
+      "answers": [
+        "+x",
+        "u+x",
+        "755",
+        "a+x"
+      ],
+      "explain": "\"Permission denied\" on ./script means it lacks the execute bit. chmod +x adds it."
+    },
+    {
+      "id": "shebang/arg1",
+      "level": "shebang-springs.arguments",
+      "type": "fill",
+      "prompt": "Print the script's first argument.",
+      "code": "echo \"___\"",
+      "answers": [
+        "$1",
+        "${1}"
+      ],
+      "explain": "$1, $2 … are the arguments; $0 is the script's own name and $# the count."
+    },
+    {
+      "id": "shebang/all-args",
+      "level": "shebang-springs.all-the-arguments",
+      "type": "fill",
+      "prompt": "Loop over every argument, keeping each one whole even if it has spaces.",
+      "code": "for arg in ___; do echo \"$arg\"; done",
+      "answers": [
+        "\"$@\""
+      ],
+      "explain": "\"$@\" gives each argument as its own word. \"$*\" joins them all into one, and unquoted $@ splits them at spaces."
+    },
+    {
+      "id": "shebang/exit-status",
+      "level": "shebang-springs.exit-status",
+      "type": "concept",
+      "prompt": "What does an exit status of 0 mean?",
+      "choices": [
+        "Success",
+        "Failure",
+        "False",
+        "The script was killed"
+      ],
+      "answer": 0,
+      "explain": "0 is success and 1 to 255 are kinds of failure. $? holds the last command's status."
+    },
+    {
+      "id": "shebang/read-r",
+      "level": "shebang-springs.read-it-raw",
+      "type": "fill",
+      "prompt": "Read a line into the variable line without treating backslashes as escapes.",
+      "code": "read ___ line",
+      "answers": [
+        "-r"
+      ],
+      "explain": "Without -r, read removes backslashes. `IFS= read -r line` also keeps spaces at the start and end."
+    },
+    {
+      "id": "shebang/set-e",
+      "level": "shebang-springs.strict-mode",
+      "type": "concept",
+      "prompt": "What does `set -u` do?",
+      "choices": [
+        "Stops the script when it uses a variable that was never set",
+        "Stops the script when any command fails",
+        "Prints each command before running it",
+        "Makes a pipeline fail if any part fails"
+      ],
+      "answer": 0,
+      "explain": "-u catches typos in variable names. -e stops on a failing command, -o pipefail makes a pipeline's status reflect any failure, and -x traces."
+    }
+  ]
+}

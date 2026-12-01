@@ -1,0 +1,93 @@
+{
+  "cards": [
+    {
+      "id": "fork/if-command",
+      "level": "fork-junction.conditions-are-commands",
+      "type": "concept",
+      "prompt": "What does `if` actually test?",
+      "choices": [
+        "A command's exit status",
+        "Whether a string is true or false",
+        "Whether a number is above zero",
+        "Only [ ] expressions"
+      ],
+      "answer": 0,
+      "explain": "if runs the command and takes the branch when it exits 0. `[` is itself a command (also called test)."
+    },
+    {
+      "id": "fork/file-exists",
+      "level": "fork-junction.is-it-there",
+      "type": "fill",
+      "prompt": "Do something only if notes.txt exists and is a regular file.",
+      "code": "if [ ___ notes.txt ]; then echo found; fi",
+      "answers": [
+        "-f"
+      ],
+      "explain": "-f is true for a regular file, -d for a directory and -e for anything that exists."
+    },
+    {
+      "id": "fork/numbers-strings",
+      "level": "fork-junction.tests",
+      "type": "concept",
+      "prompt": "Inside [ ], which compares two numbers?",
+      "choices": [
+        "[ \"$a\" -lt \"$b\" ]",
+        "[ \"$a\" < \"$b\" ]",
+        "[ $a less $b ]",
+        "[ \"$a\" = \"$b\" ]"
+      ],
+      "answer": 0,
+      "explain": "-lt, -gt, -eq and friends compare integers. Inside [ ], < is a redirection; = compares strings."
+    },
+    {
+      "id": "fork/and",
+      "level": "fork-junction.and-or",
+      "type": "fill",
+      "prompt": "Make the folder, and only if that worked, go into it.",
+      "code": "mkdir camp ___ cd camp",
+      "answers": [
+        "&&"
+      ],
+      "explain": "&& runs the next command only if the last one succeeded; || only if it failed."
+    },
+    {
+      "id": "fork/case",
+      "level": "fork-junction.case",
+      "type": "fill",
+      "prompt": "End each branch of a case statement.",
+      "code": "case $rating in\n  5) echo great ___\n  *) echo fine ;;\nesac",
+      "answers": [
+        ";;"
+      ],
+      "explain": ";; ends a case branch. Bash also has ;& (fall through) and ;;& (keep testing)."
+    },
+    {
+      "id": "fork/unary",
+      "level": "fork-junction.unary-operator",
+      "type": "concept",
+      "prompt": "Why can `[ $answer = yes ]` fail with \"unary operator expected\"?",
+      "choices": [
+        "$answer is empty and unquoted, so it disappears and [ sees `= yes`",
+        "= isn't allowed inside [ ]",
+        "yes is a reserved word",
+        "[ ] needs a semicolon"
+      ],
+      "answer": 0,
+      "explain": "An empty, unquoted variable vanishes from the command. Quote it: [ \"$answer\" = yes ]."
+    },
+    {
+      "id": "fork/zsh-equals",
+      "level": "fork-junction.double-brackets-in-zsh",
+      "type": "concept",
+      "prompt": "In a zsh script, what happens with `[ a == a ]`?",
+      "choices": [
+        "zsh stops with \"= not found\"",
+        "It's true, as in Bash",
+        "It's false",
+        "It compares numbers"
+      ],
+      "answer": 0,
+      "explain": "In zsh, a word starting with = is expanded to a command's path (=ls → /bin/ls), so == becomes a search for a command called =. Use = inside [ ], or [[ a == a ]]."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "cards": [
+    {
+      "id": "quote/assign",
+      "level": "quote-canyon.variables",
+      "type": "fill",
+      "prompt": "Set the variable town to Moab.",
+      "code": "___",
+      "answers": [
+        "town=Moab",
+        "town='Moab'",
+        "town=\"Moab\""
+      ],
+      "explain": "No spaces around =. `town = Moab` would run a command called town with the arguments = and Moab."
+    },
+    {
+      "id": "quote/single-double",
+      "level": "quote-canyon.three-kinds-of-quote",
+      "type": "concept",
+      "prompt": "What does `echo '$HOME'` print?",
+      "choices": [
+        "$HOME, exactly",
+        "Your home folder's path",
+        "Nothing",
+        "An error"
+      ],
+      "answer": 0,
+      "explain": "Single quotes keep everything literally. Double quotes still expand $variables, $(…) and backquotes."
+    },
+    {
+      "id": "quote/quote-var",
+      "level": "quote-canyon.spaces-break-things",
+      "type": "fill",
+      "prompt": "Copy the file whose name is in $f, even if the name has spaces.",
+      "code": "cp ___ backup/",
+      "answers": [
+        "\"$f\"",
+        "\"${f}\""
+      ],
+      "explain": "Unquoted, Bash splits $f at spaces into separate arguments (zsh doesn't, but quoting is right in both)."
+    },
+    {
+      "id": "quote/subst",
+      "level": "quote-canyon.command-substitution",
+      "type": "fill",
+      "prompt": "Store today's date (from the date command) in the variable today.",
+      "code": "today=___",
+      "answers": [
+        "$(date)",
+        "\"$(date)\""
+      ],
+      "explain": "$(command) is replaced by the command's output, with trailing newlines removed. Backquotes do the same but nest badly."
+    },
+    {
+      "id": "quote/integer",
+      "level": "quote-canyon.integer-arithmetic",
+      "type": "concept",
+      "prompt": "What does `echo $(( 7 / 2 ))` print in Bash?",
+      "choices": [
+        "3",
+        "3.5",
+        "4",
+        "An error"
+      ],
+      "answer": 0,
+      "explain": "Bash arithmetic uses whole numbers only and drops the remainder. For decimals use awk or bc. (zsh can do floating point if a number has a decimal point, as in 7.0 / 2.)"
+    },
+    {
+      "id": "quote/glob",
+      "level": "quote-canyon.globs",
+      "type": "fill",
+      "prompt": "List every file ending in .csv in this folder.",
+      "code": "ls ___",
+      "answers": [
+        "*.csv"
+      ],
+      "explain": "The shell expands *.csv into the matching names before ls runs. * matches any run of characters, ? exactly one."
+    },
+    {
+      "id": "quote/printf",
+      "level": "quote-canyon.printf",
+      "type": "fill",
+      "prompt": "Print the number in $price with exactly two decimal places.",
+      "code": "printf '___\\n' \"$price\"",
+      "answers": [
+        "%.2f"
+      ],
+      "explain": "printf's %.2f rounds to two decimal places. Unlike echo, printf adds no newline unless you ask for one with \\n."
+    },
+    {
+      "id": "quote/glob-no-match",
+      "level": "quote-canyon.glob-garden",
+      "type": "concept",
+      "prompt": "In Bash, with the default settings, what does `echo *.xyz` print when no file matches?",
+      "choices": [
+        "*.xyz",
+        "Nothing (an empty line)",
+        "An error, and the command doesn't run",
+        "The names of all files"
+      ],
+      "answer": 0,
+      "explain": "Bash leaves an unmatched pattern as it is (unless nullglob or failglob is set). zsh stops with \"no matches found\" instead."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "cards": [
+    {
+      "id": "ridge/for-glob",
+      "level": "switchback-ridge.year-by-year",
+      "type": "fill",
+      "prompt": "Loop over the folders 2005 to 2024 with a brace range.",
+      "code": "for year in ___; do echo \"$year\"; done",
+      "answers": [
+        "{2005..2024}"
+      ],
+      "explain": "{2005..2024} is brace expansion: it makes every number in the range before the loop starts. It works in Bash and zsh, but not in sh."
+    },
+    {
+      "id": "ridge/while-read",
+      "level": "switchback-ridge.line-by-line",
+      "type": "fill",
+      "prompt": "Read campsites.txt one line at a time.",
+      "code": "while IFS= read -r line; do echo \"$line\"; done ___ campsites.txt",
+      "answers": [
+        "<"
+      ],
+      "explain": "Redirecting into the loop with < keeps it in the current shell, so variables set inside survive. Piping cat into it runs the loop in a subshell in Bash."
+    },
+    {
+      "id": "ridge/for-cat",
+      "level": "switchback-ridge.spaces-and-loops",
+      "type": "concept",
+      "prompt": "Why is `for line in $(cat file)` a poor way to read lines?",
+      "choices": [
+        "It splits on every space, not just at line ends",
+        "It only reads the first line",
+        "It can't read files over 1 KB",
+        "It runs the file as code"
+      ],
+      "answer": 0,
+      "explain": "Unquoted $(…) is split at spaces, tabs and newlines (and globbed), so \"Grand Canyon\" becomes two words. Use while IFS= read -r."
+    },
+    {
+      "id": "ridge/break",
+      "level": "switchback-ridge.first-busy-year",
+      "type": "fill",
+      "prompt": "Leave the loop as soon as you've found what you want.",
+      "code": "for y in *; do\n  if [ -d \"$y\" ]; then echo \"$y\"; ___; fi\ndone",
+      "answers": [
+        "break"
+      ],
+      "explain": "break leaves the loop; continue skips to the next turn."
+    },
+    {
+      "id": "ridge/print0",
+      "level": "switchback-ridge.print0",
+      "type": "fill",
+      "prompt": "Pass find's results to xargs safely, even with spaces or newlines in names.",
+      "code": "find . -name '*.jpg' -print0 | xargs ___ ls -l",
+      "answers": [
+        "-0"
+      ],
+      "explain": "-print0 ends each name with a NUL byte, which can't appear in a file name, and xargs -0 splits on it."
+    },
+    {
+      "id": "ridge/counting",
+      "level": "switchback-ridge.counting",
+      "type": "concept",
+      "prompt": "What does this print?",
+      "choices": [
+        "1 2 3",
+        "0 1 2",
+        "1 2 3 4",
+        "3"
+      ],
+      "answer": 0,
+      "explain": "The loop starts at 1 and stops when i reaches 4, so the body runs for 1, 2 and 3. echo -n leaves out the newline.",
+      "code": "for (( i = 1; i < 4; i++ )); do echo -n \"$i \"; done; echo"
+    }
+  ]
+}

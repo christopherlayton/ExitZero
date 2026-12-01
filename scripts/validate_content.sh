@@ -252,7 +252,8 @@ for leg in $content/leg-*(N/); do
     rj=$leg/review.json
     $JQ -e '.cards | type == "array"' $rj >/dev/null 2>&1 || { problem "review.json needs a \"cards\" list"; continue }
     ids=( ${(f)"$($JQ -r '.cards[].id' $rj)"} )
-    (( $#ids == ${#${(u)ids}} )) || problem "review.json has repeated card ids"
+    unique_ids=( ${(u)ids} )
+    (( $#ids == $#unique_ids )) || problem "review.json has repeated card ids"
     count=$($JQ '.cards | length' $rj)
     for (( c = 0; c < count; c++ )); do
       cid=$($JQ -r --argjson c $c '.cards[$c].id' $rj)

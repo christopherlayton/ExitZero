@@ -26,7 +26,7 @@ struct ContentLibraryTests {
         #expect(script.filesFolder?.lastPathComponent == "glovebox")   // "files": "glovebox"
         #expect(!script.checkCode.isEmpty)
         #expect(driveway.levels[2].par == 3)   // quiz par defaults to one answer per question
-        #expect(library.reviewCards.count == 78)   // every quiz question becomes a Campfire card
+        #expect(library.reviewCards.count == 78 + 68)   // 78 quiz questions plus 68 review.json cards
         let postcards = library.legs.prefix(9).allSatisfy { $0.postcard != nil }
         #expect(postcards)
     }

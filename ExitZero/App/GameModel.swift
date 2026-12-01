@@ -206,6 +206,57 @@ final class GameModel {
         save()
     }
 
+    // MARK: Campfire
+
+    /// Every card the content holds, in curriculum order: each level's quiz questions, then
+    /// the hand-written cards tied to it.
+    var allReviewCards: [ReviewCard] {
+        content.flatMap { leg in
+            leg.levels.flatMap { level in ReviewCard.fromQuiz(level) + leg.reviewCards.filter { $0.levelID == level.id } }
+        }
+    }
+
+    /// Cards collected so far: those whose level has been cleared.
+    var reviewCards: [ReviewCard] {
+        let cleared = progress.levels
+        return allReviewCards.filter { cleared[$0.levelID] != nil }
+    }
+
+    var allReviewCardCount: Int { allReviewCards.count }
+
+    /// Today's queue: cards due, then today's new cards.
+    func reviewQueue() -> [ReviewCard] {
+        ReviewScheduler.queue(cards: reviewCards, record: progress.review, today: now())
+    }
+
+    /// Cards not due yet, soonest first.
+    func reviewAhead(limit: Int = ReviewScheduler.dailyGoal) -> [ReviewCard] {
+        ReviewScheduler.ahead(cards: reviewCards, record: progress.review, today: now(), limit: limit)
+    }
+
+    var reviewedToday: Int { progress.review.answered[DayKey.key(for: now())] ?? 0 }
+
+    func cardState(_ card: ReviewCard) -> CardState? { progress.review.cards[card.id] }
+
+    /// Records an answer: reschedules the card, counts it toward today's goal, counts as
+    /// practice for the battery and streak, and awards any badge that earns (as a toast).
+    @discardableResult
+    func recordReview(_ card: ReviewCard, correct: Bool) -> CardState {
+        let date = now()
+        let key = DayKey.key(for: date)
+        let state = ReviewScheduler.answer(progress.review.cards[card.id], correct: correct, today: date)
+        progress.review.cards[card.id] = state
+        progress.review.answered[key, default: 0] += 1
+        if correct { progress.review.correct[key, default: 0] += 1 }
+        _ = markPractisedToday()
+        let earned = Badge.earned(by: progress, legs: content, clearedAt: nil)
+        for badge in Badge.all where earned.contains(badge.id) {
+            if let new = award(badge.id) { toasts.append(new) }
+        }
+        save()
+        return state
+    }
+
     // MARK: Opening levels
 
     func open(_ level: Level) {

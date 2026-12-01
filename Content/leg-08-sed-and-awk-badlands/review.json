@@ -1,0 +1,89 @@
+{
+  "cards": [
+    {
+      "id": "badlands/grep-E",
+      "level": "sed-and-awk-badlands.grep-e",
+      "type": "fill",
+      "prompt": "Keep lines that mention Utah or Arizona (UT or AZ).",
+      "code": "grep ___ ',(UT|AZ),' fuel-2024.csv",
+      "answers": [
+        "-E"
+      ],
+      "explain": "-E uses extended regular expressions, where | and + work without backslashes."
+    },
+    {
+      "id": "badlands/sed-sub",
+      "level": "sed-and-awk-badlands.in-place",
+      "type": "which_tool",
+      "prompt": "Replace every \"Hwy\" with \"Highway\" on each line.",
+      "answer": "sed",
+      "explain": "`sed 's/Hwy/Highway/g'`: s for substitute, g for every match on the line, not just the first."
+    },
+    {
+      "id": "badlands/sed-i",
+      "level": "sed-and-awk-badlands.in-place",
+      "type": "fill",
+      "prompt": "Edit notes.txt in place with macOS's sed, keeping no backup.",
+      "code": "sed ___ 's/Hwy/Highway/g' notes.txt",
+      "answers": [
+        "-i ''"
+      ],
+      "explain": "BSD sed's -i needs an argument (the backup suffix); '' means none. GNU sed takes plain -i."
+    },
+    {
+      "id": "badlands/tr-cr",
+      "level": "sed-and-awk-badlands.line-endings",
+      "type": "which_tool",
+      "prompt": "Delete the carriage returns (\\r) from Windows line endings.",
+      "answer": "tr",
+      "explain": "`tr -d '\\r'` deletes every carriage return. macOS's sed doesn't understand \\r in a pattern."
+    },
+    {
+      "id": "badlands/awk-field",
+      "level": "sed-and-awk-badlands.awk-fields",
+      "type": "fill",
+      "prompt": "Print the town, the second comma-separated field.",
+      "code": "awk ___ '{ print $2 }' fuel-2024.csv",
+      "answers": [
+        "-F,",
+        "-F ','",
+        "-F','",
+        "-F ,"
+      ],
+      "explain": "-F sets awk's field separator; by default it splits on runs of spaces and tabs."
+    },
+    {
+      "id": "badlands/awk-sum",
+      "level": "sed-and-awk-badlands.awk-sums",
+      "type": "fill",
+      "prompt": "Add up the totals in field 6 and print the sum at the end.",
+      "code": "awk -F, 'NR > 1 { sum += $6 } ___ { print sum }' fuel-2024.csv",
+      "answers": [
+        "END"
+      ],
+      "explain": "END runs after the last line. NR > 1 skips the header line."
+    },
+    {
+      "id": "badlands/awk-group",
+      "level": "sed-and-awk-badlands.awk-groups",
+      "type": "which_tool",
+      "prompt": "Total the gallons for each state in one pass.",
+      "answer": "awk",
+      "explain": "awk's arrays can be keyed by text: `{ g[$3] += $4 } END { for (s in g) print s, g[s] }`."
+    },
+    {
+      "id": "badlands/sort-key",
+      "level": "sed-and-awk-badlands.sort-keys",
+      "type": "fill",
+      "prompt": "Sort comma-separated lines by the fifth field, as numbers.",
+      "code": "sort -t, ___ fuel-2024.csv",
+      "answers": [
+        "-k5,5n",
+        "-k5n",
+        "-k 5,5n",
+        "-n -k5,5"
+      ],
+      "explain": "-t, sets the separator and -k5,5 starts and ends the key at field 5. Without the ,5, the key runs to the end of the line."
+    }
+  ]
+}
