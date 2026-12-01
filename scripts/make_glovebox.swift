@@ -238,4 +238,63 @@ for (index, site) in campsites.enumerated() {
 ratingLines.insert("Muley Point, UT | *****", at: 1 + roll2(5...18))
 try write("campsites.txt", ratingLines.joined(separator: "\n") + "\n")
 
+// MARK: - Step 11: photo dates (and more photos) for Switchback Ridge
+// A third generator with its own seed. Every photo gets a "Taken:" date inside its trip, and
+// each trip gets more photos, bringing the drive to about four hundred. One day is made the
+// clear busiest (Leg 6's postcard).
+
+var rng3 = SplitMix64(seed: 2015)
+func roll3(_ range: ClosedRange<Int>) -> Int { Int.random(in: range, using: &rng3) }
+func dateString(_ year: Int, _ month: Int, _ day: Int) -> String { String(format: "%04d-%02d-%02d", year, month, day) }
+let daysInMonth = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+
+var photoCounter = 1000
+var perDay: [String: Int] = [:]
+var tripDays: [(folder: String, place: String, year: Int, dates: [String])] = []
+for year in years {
+    for folder in try fm.contentsOfDirectory(atPath: output.appendingPathComponent("\(year)").path).sorted() {
+        let trip = "\(year)/\(folder)"
+        let place = String(folder.dropFirst("\(year) - ".count))
+        let notes = try String(contentsOf: output.appendingPathComponent("\(trip)/notes.txt"), encoding: .utf8)
+        let nights = Int(notes.split(separator: "\n").first { $0.hasPrefix("Nights:") }?.split(separator: " ").last ?? "3") ?? 3
+        // The trip's days, from a start date (kept inside one month for simplicity).
+        let month = roll3(4...10)
+        let days = min(nights + 1, daysInMonth[month - 1])
+        let first = roll3(1...(daysInMonth[month - 1] - days + 1))
+        let dates = (0..<days).map { dateString(year, month, first + $0) }
+        tripDays.append((trip, place, year, dates))
+        // The photos already on the drive, then more.
+        let photoFolder = output.appendingPathComponent("\(trip)/photos")
+        var names = try fm.contentsOfDirectory(atPath: photoFolder.path).sorted()
+        for _ in 0..<roll3(4...9) {
+            let n = photoCounter
+            photoCounter += roll3(1...4)
+            let name: String = switch roll3(0...3) {
+            case 0: String(format: "IMG_%04d.JPG", n)
+            case 1: "img_\(n).jpeg"
+            case 2: "photo \(n).jpg"
+            default: String(format: "DSC%05d.JPG", n)
+            }
+            names.append(name)
+            try write("\(trip)/photos/\(name)", "not really a photo: \(place) \(year) #\(n)\n")
+        }
+        for name in names {
+            let url = photoFolder.appendingPathComponent(name)
+            let firstLine = (try String(contentsOf: url, encoding: .utf8)).split(separator: "\n").first.map(String.init) ?? ""
+            let date = dates[roll3(0...(dates.count - 1))]
+            perDay[date, default: 0] += 1
+            try write("\(trip)/photos/\(name)", firstLine + "\nTaken: \(date)\n")
+        }
+    }
+}
+// The busiest day: one day of one trip gets enough extra photos to be the clear winner.
+let busiestTrip = tripDays[roll3(0...(tripDays.count - 1))]
+let busiestDate = busiestTrip.dates[roll3(0...(busiestTrip.dates.count - 1))]
+let needed = (perDay.values.max() ?? 0) - (perDay[busiestDate] ?? 0) + 6
+for _ in 0..<needed {
+    let n = photoCounter
+    photoCounter += 1
+    try write("\(busiestTrip.folder)/photos/IMG_\(n).JPG", "not really a photo: \(busiestTrip.place) \(busiestTrip.year) #\(n)\nTaken: \(busiestDate)\n")
+}
+
 print("Wrote the glovebox drive (seed \(seed), \(years.count) years) to \(output.path)")

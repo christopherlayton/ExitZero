@@ -1,0 +1,13 @@
+{
+  "id": "switchback-ridge.loop-at-the-prompt",
+  "title": "A Loop at the Prompt",
+  "summary": "Terminal: one line, one loop, three folders.",
+  "type": "terminal",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "A loop fits on one line with `;`: `for y in 2019 2021 2022; do mkdir -p \"sorted/$y\"; done`",
+    "Then `ls sorted`."
+  ]
+}

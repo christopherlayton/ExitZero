@@ -1,0 +1,43 @@
+{
+  "id": "switchback-ridge.loops",
+  "title": "Loops",
+  "summary": "for, while and until.",
+  "type": "briefing",
+  "miles": 30,
+  "hints": [
+    "`for` walks a list; `while` repeats as long as a command succeeds.",
+    "`while IFS= read -r line` is the safe way to read lines."
+  ],
+  "quiz": [
+    {
+      "prompt": "What does `for f in *.jpg; do …; done` loop over?",
+      "choices": [
+        "The output of `ls`",
+        "Each file name the glob matches, one per turn, spaces and all",
+        "Each word in the file names"
+      ],
+      "answer": 1,
+      "explain": "The glob is expanded into a list of names, and each name, spaces included, becomes `$f` for one turn. That's why globs beat `$(ls)`."
+    },
+    {
+      "prompt": "Why `while IFS= read -r line` and not just `while read line`?",
+      "choices": [
+        "It's faster",
+        "`IFS=` keeps leading and trailing spaces, and `-r` keeps backslashes, so each line arrives exactly as it is",
+        "It's needed in zsh only"
+      ],
+      "answer": 1,
+      "explain": "Plain `read` trims spaces at the ends and treats backslashes as escapes. The full form reads a line exactly."
+    },
+    {
+      "prompt": "What do `break` and `continue` do inside a loop?",
+      "choices": [
+        "`break` leaves the loop; `continue` skips to the next turn",
+        "Both stop the script",
+        "`continue` leaves the loop"
+      ],
+      "answer": 0,
+      "explain": "`break` jumps out of the loop altogether; `continue` abandons this turn and starts the next."
+    }
+  ]
+}

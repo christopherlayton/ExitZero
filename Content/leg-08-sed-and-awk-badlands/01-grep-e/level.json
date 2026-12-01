@@ -1,0 +1,17 @@
+{
+  "id": "sed-and-awk-badlands.grep-e",
+  "title": "grep -E",
+  "summary": "Count Utah and Arizona fuel stops with one pattern.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`grep -h` leaves off the file names when searching several files.",
+    "`,(UT|AZ),` matches either state between commas in extended regex.",
+    "`n=$(grep -hE ',(UT|AZ),' receipts/*.csv | wc -l)`, then `echo $((n))`."
+  ],
+  "shellcheck_allow": [
+    "SC2126"
+  ]
+}

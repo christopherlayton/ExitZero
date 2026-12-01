@@ -7,5 +7,10 @@
     "x": 0.465,
     "y": 0.311
   },
-  "briefing": "Four hundred photos, one at a time."
+  "briefing": "Four hundred photos, one at a time.",
+  "postcard": {
+    "title": "Postcard 7: Twelve Frames",
+    "place": "White Sands, New Mexico",
+    "text": "429 photos, one at a time. The busiest day on the drive is 24 June 2023, at White Sands: 12 photos in a single day, twice as many as any other."
+  }
 }

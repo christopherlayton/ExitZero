@@ -1,0 +1,13 @@
+{
+  "id": "function-falls.a-library",
+  "title": "A Library",
+  "summary": "source loads functions from another file.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`source triplib.sh` (or `. triplib.sh`) runs the file in your shell, so its functions exist.",
+    "`echo \"Black Hills: $(miles \"$t\") miles in $(nights \"$t\") nights\"`"
+  ]
+}

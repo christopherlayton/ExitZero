@@ -124,3 +124,31 @@ sed -n 2p .campsites.txt                           # - Muley Point, Utah
 The best-campsite script (Fork Junction's last level) scores Muley Point 10, the only 10;
 the next best are 9 (two 9/10s).
 
+### Leg 6, Postcard 7: Twelve Frames (checked 2026-12-01)
+In `Content/glovebox` (photo dates from the third generator, seed 2015):
+
+```bash
+ls 20*/*/photos/* | wc -l                                                   # 429 photos
+cat 20*/*/photos/* | grep '^Taken:' | sort | uniq -c | sort -rn | head -2   # 12 on 2023-06-24, then 6
+grep -l 'Taken: 2023-06-24' 20*/*/photos/* | cut -d/ -f2 | sort -u          # 2023 - White Sands
+```
+
+### Leg 7, Postcard 8: The Long Haul (checked 2026-12-01)
+In `Content/glovebox` (miles and nights from each trip's notes.txt):
+
+```bash
+for t in 20*/*/; do m=$(grep '^Miles:' "$t/notes.txt" | cut -d' ' -f2); n=$(grep '^Nights:' "$t/notes.txt" | cut -d' ' -f2); echo "$(( m / n )) $m $n $(basename "$t")"; done | sort -rn | head -2
+# 437 1750 4 2024 - Moab
+# 250 1750 7 2023 - White Sands
+```
+
+### Leg 8, Postcard 9: What a Gallon Cost (checked 2026-12-01)
+In `Content/glovebox`:
+
+```bash
+tail -q -n +2 receipts/*.csv | awk -F, 'match($1, /[0-9][0-9][0-9][0-9]/) { y = substr($1, RSTART, 4); s[y] += $5; c[y]++ } END { for (y in s) printf "%s %.2f\n", y, s[y] / c[y] }' | sort -k2 -n | sed -n '1p;$p'
+# 2005 2.02
+# 2024 3.59
+```
+(The receipts are fiction; the prices are made up to rise over the years.)
+

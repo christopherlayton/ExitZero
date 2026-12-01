@@ -1,0 +1,14 @@
+{
+  "id": "switchback-ridge.line-by-line",
+  "title": "Line by Line",
+  "summary": "while IFS=, read -r: one receipt at a time, field by field.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`IFS=,` splits each line at commas into the variables you name.",
+    "`while IFS=, read -r date town state gallons price total; do … done < <(tail -n +2 FILE)`",
+    "`< <(command)` feeds a command's output to the loop."
+  ]
+}

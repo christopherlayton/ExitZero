@@ -1,0 +1,14 @@
+{
+  "id": "switchback-ridge.print0",
+  "title": "Safely, with -print0",
+  "summary": "find -print0 | xargs -0: delete every .tmp file, spaces and all.",
+  "type": "script",
+  "miles": 80,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`find . -name '*.tmp' -print0` lists them separated by a NUL byte, which can't appear in a name.",
+    "`xargs -0 rm` reads NUL-separated names and runs `rm` on them.",
+    "`find . -name '*.tmp' -print0 | xargs -0 rm`"
+  ]
+}

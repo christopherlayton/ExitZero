@@ -1,0 +1,54 @@
+{
+  "id": "sed-and-awk-badlands.flavours",
+  "title": "Basic or Extended?",
+  "summary": "Predict what grep matches in each flavour.",
+  "type": "predict",
+  "miles": 40,
+  "hints": [
+    "In basic regex, `+` is just a plus sign.",
+    "`grep -o` prints only the matched part."
+  ],
+  "quiz": [
+    {
+      "prompt": "What does this print?",
+      "code": "echo aaa | grep -c 'a+'",
+      "choices": [
+        "1",
+        "0"
+      ],
+      "answer": 1,
+      "explain": "Plain `grep` uses basic regex, where `+` is an ordinary character: it looks for `a` followed by `+`. Nothing matches, so the count is 0."
+    },
+    {
+      "prompt": "And with -E?",
+      "code": "echo aaa | grep -Ec 'a+'",
+      "choices": [
+        "1",
+        "0"
+      ],
+      "answer": 0,
+      "explain": "In extended regex `a+` means one or more `a`s."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "echo 'a+b' | grep -c 'a+'",
+      "choices": [
+        "1",
+        "0"
+      ],
+      "answer": 0,
+      "explain": "Here the line really contains `a+`, which is what basic regex looks for."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "echo 2019-07-04 | grep -Eo '[0-9]{4}'",
+      "choices": [
+        "2019",
+        "2019-07-04",
+        "2019\n0704"
+      ],
+      "answer": 0,
+      "explain": "`-o` prints just the matched part: the first run of four digits. (`07` and `04` are too short.)"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "function-falls.scope",
+  "title": "Inside and Out",
+  "summary": "Predict: local, return and output.",
+  "type": "predict",
+  "miles": 40,
+  "hints": [
+    "Without `local`, a function changes the variable outside.",
+    "`return` sets `$?`; `echo` is the output."
+  ],
+  "quiz": [
+    {
+      "prompt": "What does this print?",
+      "code": "x=1\nf() { x=2; }\nf\necho $x",
+      "choices": [
+        "1",
+        "2"
+      ],
+      "answer": 1,
+      "explain": "Without `local`, `x=2` changes the script's own `x`."
+    },
+    {
+      "prompt": "And with local?",
+      "code": "x=1\nf() { local x=2; }\nf\necho $x",
+      "choices": [
+        "1",
+        "2"
+      ],
+      "answer": 0,
+      "explain": "`local x` is a separate variable that exists only while `f` runs."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "f() { echo hi; return 3; }\nout=$(f)\necho \"$out $?\"",
+      "choices": [
+        "hi 3",
+        "hi 0",
+        "3 hi"
+      ],
+      "answer": 0,
+      "explain": "The output (`hi`) is captured in `out`; the return status (3) is in `$?` right after."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "total() { return $(( $1 + $2 )); }\ntotal 200 100\necho $?",
+      "choices": [
+        "300",
+        "44",
+        "0"
+      ],
+      "answer": 1,
+      "explain": "An exit status is a number from 0 to 255, so 300 wraps round to 300 - 256 = 44. Use `echo` for results."
+    }
+  ]
+}

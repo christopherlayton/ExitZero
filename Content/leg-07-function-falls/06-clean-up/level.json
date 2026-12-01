@@ -1,0 +1,14 @@
+{
+  "id": "function-falls.clean-up",
+  "title": "Clean Up After Yourself",
+  "summary": "mktemp makes a scratch folder; trap … EXIT removes it.",
+  "type": "script",
+  "miles": 80,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`tmp=$(mktemp -d)` makes a new, empty folder and prints its name.",
+    "`trap 'rm -rf \"$tmp\"' EXIT` removes it whenever the script ends.",
+    "Sort into `\"$tmp/towns\"`, then count it."
+  ]
+}

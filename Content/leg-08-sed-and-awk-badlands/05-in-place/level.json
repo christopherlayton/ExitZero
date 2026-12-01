@@ -1,0 +1,13 @@
+{
+  "id": "sed-and-awk-badlands.in-place",
+  "title": "Editing in Place",
+  "summary": "BSD sed -i '' changes a file where it is.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "On a Mac, `-i` needs a backup suffix after it; `''` means none.",
+    "`sed -i '' 's/,UT,/,Utah,/g' utah.csv`"
+  ]
+}

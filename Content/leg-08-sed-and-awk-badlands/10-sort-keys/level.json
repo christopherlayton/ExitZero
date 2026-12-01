@@ -1,0 +1,35 @@
+{
+  "id": "sed-and-awk-badlands.sort-keys",
+  "title": "Sort Keys",
+  "summary": "Predict what sort -t -k does, with and without -n.",
+  "type": "predict",
+  "miles": 40,
+  "hints": [
+    "Without `-n`, sort compares text: `10` comes before `2`.",
+    "`-k2` means from field 2 to the end of the line."
+  ],
+  "quiz": [
+    {
+      "prompt": "What does this print?",
+      "code": "printf 'b,2\\na,10\\nc,1\\n' | sort -t, -k2 -n",
+      "choices": [
+        "c,1\nb,2\na,10",
+        "c,1\na,10\nb,2",
+        "a,10\nb,2\nc,1"
+      ],
+      "answer": 0,
+      "explain": "`-n` compares field 2 as numbers: 1, 2, 10."
+    },
+    {
+      "prompt": "And without -n?",
+      "code": "printf 'b,2\\na,10\\nc,1\\n' | sort -t, -k2",
+      "choices": [
+        "c,1\nb,2\na,10",
+        "c,1\na,10\nb,2",
+        "a,10\nb,2\nc,1"
+      ],
+      "answer": 1,
+      "explain": "As text, `1` < `10` < `2`, character by character."
+    }
+  ]
+}

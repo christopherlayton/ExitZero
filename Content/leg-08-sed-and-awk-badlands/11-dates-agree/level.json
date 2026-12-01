@@ -1,0 +1,14 @@
+{
+  "id": "sed-and-awk-badlands.dates-agree",
+  "title": "When the Dates Agree",
+  "summary": "Three date formats, Windows endings: the average price a gallon, year by year.",
+  "type": "script",
+  "miles": 130,
+  "par": 3,
+  "files": "glovebox",
+  "hints": [
+    "Every date format has the year as its only run of four digits: `match($1, /[0-9][0-9][0-9][0-9]/)`.",
+    "`year = substr($1, RSTART, 4)`; keep `sum[year] += $5` and `n[year]++`.",
+    "`END { for (y in sum) printf \"%s %.2f\\n\", y, sum[y] / n[y] }`, then `sort`."
+  ]
+}

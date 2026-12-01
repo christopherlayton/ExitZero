@@ -1,0 +1,43 @@
+{
+  "id": "function-falls.functions",
+  "title": "Functions",
+  "summary": "Name a few commands and reuse them.",
+  "type": "briefing",
+  "miles": 30,
+  "hints": [
+    "A function's arguments are `$1`, `$2`… inside it, just like a script's.",
+    "`return` sets an exit status (0–255); `echo` produces output."
+  ],
+  "quiz": [
+    {
+      "prompt": "Inside `nights() { … }`, what is `$1` when you call `nights \"2019/2019 - Moab\"`?",
+      "choices": [
+        "The script's first argument",
+        "`2019/2019 - Moab`, the function's own first argument",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explain": "A function gets its own positional parameters while it runs."
+    },
+    {
+      "prompt": "A function needs to hand back a number like 1450. How?",
+      "choices": [
+        "`return 1450`",
+        "`echo 1450`, and the caller uses `$(nights …)`",
+        "Set `$?` to 1450"
+      ],
+      "answer": 1,
+      "explain": "`return` only sets an exit status, 0–255, meant for success or failure. Results come back as output, captured with `$( )`."
+    },
+    {
+      "prompt": "What does `local` do?",
+      "choices": [
+        "Makes the variable belong to this function, so it doesn't change one with the same name outside",
+        "Makes the function faster",
+        "Exports the variable"
+      ],
+      "answer": 0,
+      "explain": "Without `local`, a function's variables are global and can trample the script's own."
+    }
+  ]
+}

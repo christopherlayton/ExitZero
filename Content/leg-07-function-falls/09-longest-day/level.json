@@ -1,0 +1,14 @@
+{
+  "id": "function-falls.longest-day",
+  "title": "The Longest Drive Day",
+  "summary": "Use a small library of trip functions to find the hardest driving.",
+  "type": "script",
+  "miles": 120,
+  "par": 3,
+  "files": "glovebox",
+  "hints": [
+    "Add a function `per_night TRIP` that prints `$(( $(miles \"$1\") / $(nights \"$1\") ))`.",
+    "Loop over `20*/*/` and print `N TRIPNAME` for each, then `sort -rn | head -n 1`.",
+    "`basename \"$t\"` gives the trip folder's name."
+  ]
+}

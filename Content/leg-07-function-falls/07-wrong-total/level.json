@@ -1,0 +1,13 @@
+{
+  "id": "function-falls.wrong-total",
+  "title": "The Wrong Total",
+  "summary": "Breakdown: a function that returns its answer instead of printing it.",
+  "type": "breakdown",
+  "miles": 70,
+  "par": 2,
+  "hints": [
+    "Run it: 200 + 100 comes out as 44.",
+    "`return` can only carry 0–255. Print the result with `echo` instead.",
+    "Then capture it: `echo \"Total: $(total 200 100)\"`."
+  ]
+}

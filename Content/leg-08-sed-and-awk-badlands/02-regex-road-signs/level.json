@@ -1,0 +1,83 @@
+{
+  "id": "sed-and-awk-badlands.regex-road-signs",
+  "title": "Regex Road Signs",
+  "summary": "Three date formats, three patterns.",
+  "type": "garage",
+  "miles": 90,
+  "par": 2,
+  "files": "glovebox",
+  "garage": {
+    "tool": "regex_road_signs",
+    "settings": {
+      "line": "^[0-9]{4}-",
+      "files": [
+        "2019-07-04,Kanab,UT",
+        "07/04/2019,Moab,UT",
+        "4 Jul 2019,Wall,SD",
+        "date,town,state",
+        "2021-06-15,Bishop,CA",
+        "12/31/2008,Beatty,NV",
+        "15 Jun 2023,Custer,SD"
+      ],
+      "regexMode": "ere"
+    },
+    "goals": [
+      {
+        "text": "Match only the dates written like `2019-07-04` (two lines)",
+        "when": [
+          {
+            "reading": "matched",
+            "equals": 2
+          },
+          {
+            "reading": "ere",
+            "equals": 1
+          }
+        ]
+      },
+      {
+        "text": "Match only the US-style dates like `07/04/2019` (two lines)",
+        "detail": "`^[0-9]{2}/` is a good start.",
+        "when": [
+          {
+            "reading": "matched",
+            "equals": 2
+          }
+        ]
+      },
+      {
+        "text": "Try the same idea in basic grep, where `{2}` must be written `\\{2\\}`",
+        "when": [
+          {
+            "reading": "bre",
+            "equals": 1
+          },
+          {
+            "reading": "matched",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "text": "Match the dates like `4 Jul 2019` with a zsh pattern",
+        "detail": "zsh patterns match the whole line: `<1-31> [A-Z]*` is a start.",
+        "when": [
+          {
+            "reading": "zsh",
+            "equals": 1
+          },
+          {
+            "reading": "matched",
+            "equals": 2
+          }
+        ]
+      }
+    ]
+  },
+  "hints": [
+    "`grep -hcE '^[0-9]{2}/' receipts/*.csv` counts per file; without -c, pipe to wc -l."
+  ],
+  "shellcheck_allow": [
+    "SC2126"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "switchback-ridge.first-busy-year",
+  "title": "First Busy Year",
+  "summary": "if inside a loop, and break when you've found it.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "Count each year's trips as in Year by Year.",
+    "`if (( n == 3 )); then …; break; fi`"
+  ],
+  "shellcheck_allow": [
+    "SC2012"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "switchback-ridge.busiest-day",
+  "title": "The Busiest Day",
+  "summary": "Four hundred photos: which day did Mags take the most?",
+  "type": "script",
+  "miles": 120,
+  "par": 3,
+  "files": "glovebox",
+  "hints": [
+    "Each photo file has a line like `Taken: 2019-06-11`.",
+    "Loop over `20*/*/photos/*` and `grep '^Taken:'` each file; pipe the loop's output on.",
+    "`… | sort | uniq -c | sort -rn | head -n 1`"
+  ]
+}

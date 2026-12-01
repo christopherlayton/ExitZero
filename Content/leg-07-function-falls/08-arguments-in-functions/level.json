@@ -1,0 +1,35 @@
+{
+  "id": "function-falls.arguments-in-functions",
+  "title": "Arguments in Functions",
+  "summary": "Predict: $#, $1 and shift inside a function.",
+  "type": "predict",
+  "miles": 40,
+  "hints": [
+    "A quoted argument with a space is one argument.",
+    "`shift` drops `$1` and moves the rest down."
+  ],
+  "quiz": [
+    {
+      "prompt": "What does this print?",
+      "code": "f() { echo \"$#: $1\"; }\nf \"a b\" c",
+      "choices": [
+        "2: a b",
+        "3: a",
+        "2: a"
+      ],
+      "answer": 0,
+      "explain": "Two arguments, the first being `a b`."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "f() { shift; echo \"$@\"; }\nf a b c",
+      "choices": [
+        "b c",
+        "a b c",
+        "a b"
+      ],
+      "answer": 0,
+      "explain": "`shift` drops the first argument, so `\"$@\"` is `b c`."
+    }
+  ]
+}

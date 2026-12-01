@@ -1,0 +1,17 @@
+{
+  "id": "switchback-ridge.year-by-year",
+  "title": "Year by Year",
+  "summary": "for over a glob: how many trips each year?",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`for year in 20*/; do … done` loops over the year folders (the `/` keeps only folders).",
+    "Inside: `n=$(ls \"$year\" | wc -l)`.",
+    "Print `${year%/}`? That's Parameter Plains. `basename \"$year\"` works now."
+  ],
+  "shellcheck_allow": [
+    "SC2012"
+  ]
+}

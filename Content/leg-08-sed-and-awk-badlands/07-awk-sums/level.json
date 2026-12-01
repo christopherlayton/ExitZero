@@ -1,0 +1,13 @@
+{
+  "id": "sed-and-awk-badlands.awk-sums",
+  "title": "awk Sums",
+  "summary": "Add up a column with awk, and print it to the cent.",
+  "type": "script",
+  "miles": 80,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`{ sum += $6 }` adds each total; `END { … }` runs after the last line.",
+    "`printf \"%.2f\\n\", sum` prints two decimals."
+  ]
+}

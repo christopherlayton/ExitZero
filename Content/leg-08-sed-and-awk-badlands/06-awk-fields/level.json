@@ -1,0 +1,13 @@
+{
+  "id": "sed-and-awk-badlands.awk-fields",
+  "title": "awk Fields",
+  "summary": "awk -F, splits lines into $1, $2, … and prints what you ask.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`awk -F, 'NR > 1 { print $2 \": $\" $6 }' FILE`",
+    "`NR > 1` skips the first line; `$6` is the sixth field."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "function-falls.yes-or-no",
+  "title": "Yes or No",
+  "summary": "A function whose exit status answers a question.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`visited() { grep -q \",$1,\" receipts/fuel-\"$2\".csv; }`: grep -q's status becomes the function's.",
+    "`if visited Moab 2016; then … fi`"
+  ]
+}

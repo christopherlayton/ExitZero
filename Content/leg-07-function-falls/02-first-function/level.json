@@ -1,0 +1,13 @@
+{
+  "id": "function-falls.first-function",
+  "title": "Your First Function",
+  "summary": "nights TRIP prints a trip's number of nights.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`nights() { grep '^Nights:' \"$1/notes.txt\" | cut -d' ' -f2; }`",
+    "Call it at the end: `nights \"2019/2019 - Black Hills\"`."
+  ]
+}

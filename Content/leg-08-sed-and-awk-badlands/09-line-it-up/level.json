@@ -1,0 +1,13 @@
+{
+  "id": "sed-and-awk-badlands.line-it-up",
+  "title": "Line It Up",
+  "summary": "sort -t -k, paste and column -t.",
+  "type": "script",
+  "miles": 80,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`sort -t, -k5 -n` sorts by the fifth comma-separated field, as numbers.",
+    "`column -t -s,` lines the fields up in columns."
+  ]
+}

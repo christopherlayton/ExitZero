@@ -1,0 +1,14 @@
+{
+  "id": "sed-and-awk-badlands.awk-groups",
+  "title": "awk Groups",
+  "summary": "Gallons per state, with an awk array.",
+  "type": "script",
+  "miles": 90,
+  "par": 3,
+  "files": "glovebox",
+  "hints": [
+    "`{ g[$3] += $4 }` keeps a running total per state.",
+    "`END { for (s in g) printf \"%s %.1f\\n\", s, g[s] }`",
+    "awk's `for (s in g)` order is unpredictable, so pipe the result to `sort`."
+  ]
+}

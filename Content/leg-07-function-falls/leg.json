@@ -7,5 +7,10 @@
     "x": 0.535,
     "y": 0.525
   },
-  "briefing": "Her scripts repeat themselves; give them a toolbox."
+  "briefing": "Her scripts repeat themselves; give them a toolbox.",
+  "postcard": {
+    "title": "Postcard 8: The Long Haul",
+    "place": "Moab, Utah",
+    "text": "The hardest driving on the drive: the 2024 trip to Moab, 1,750 miles in 4 nights, about 437 miles a night. The next hardest, 2023's White Sands trip, managed 250."
+  }
 }

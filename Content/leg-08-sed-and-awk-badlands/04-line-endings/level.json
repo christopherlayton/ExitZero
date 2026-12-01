@@ -1,0 +1,14 @@
+{
+  "id": "sed-and-awk-badlands.line-endings",
+  "title": "Windows Line Endings",
+  "summary": "sed 's/…/…/': strip the \\r from a Windows file.",
+  "type": "script",
+  "miles": 80,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`cat -v receipts/fuel-2016.csv | head -2` shows each `\\r` as `^M`.",
+    "BSD sed doesn't understand `\\r` in a pattern, but Bash's `$'…'` quoting turns `\\r` into the real character.",
+    "`sed $'s/\\r$//' receipts/fuel-2016.csv > fuel-2016-unix.csv` (or `tr -d '\\r'`)."
+  ]
+}

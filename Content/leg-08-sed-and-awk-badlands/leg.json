@@ -7,5 +7,10 @@
     "x": 0.604,
     "y": 0.734
   },
-  "briefing": "Three date formats and Windows line endings in one file."
+  "briefing": "Three date formats and Windows line endings in one file.",
+  "postcard": {
+    "title": "Postcard 9: What a Gallon Cost",
+    "place": "Kanab, Utah",
+    "text": "Once the three date formats agree, the receipts tell the story of the pump: an average of $2.02 a gallon in 2005, and $3.59 by 2024."
+  }
 }

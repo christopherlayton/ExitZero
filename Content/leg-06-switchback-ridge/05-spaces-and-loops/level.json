@@ -1,0 +1,14 @@
+{
+  "id": "switchback-ridge.spaces-and-loops",
+  "title": "Spaces and Loops",
+  "summary": "Breakdown: a loop over $(ls) that chops names in half.",
+  "type": "breakdown",
+  "miles": 80,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "Look at `photo 575.jpg`: it comes out as two lines.",
+    "`$(ls …)` is split at spaces. Loop over a glob instead.",
+    "`for f in \"2019/2019 - White Sands/photos/\"*; do basename \"$f\"; done`"
+  ]
+}
