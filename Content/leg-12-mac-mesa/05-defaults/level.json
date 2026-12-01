@@ -1,0 +1,12 @@
+{
+  "id": "mac-mesa.defaults",
+  "title": "Defaults",
+  "summary": "App preferences with defaults write and read.",
+  "type": "script",
+  "miles": 60,
+  "par": 2,
+  "hints": [
+    "`defaults write app.exitzero.van name Shebang`",
+    "`defaults read app.exitzero.van name`"
+  ]
+}

@@ -169,8 +169,9 @@ ls -d 20*/*/ | sed 's|^[0-9]*/[0-9]* - ||; s|/$||' | sort | uniq -c | awk '$1 > 
 source laptop/.zshrc; alias home
 # home='cd "$DRIVE/2024/2024 - Big Sur"'
 ```
-2024 - Big Sur is the last trip on the drive (`ls -d 2024/*/`), and Big Sur ties with White
-Sands for the most visits (Postcard 10).
+2024 - Big Sur is the latest of her five Big Sur trips (`ls -d 20*/*Big\ Sur*/`), and Big Sur ties
+with White Sands for the most visits (Postcard 10). (Step 13 first called it the last trip on the
+drive; it isn't: 2024 - Moab came after it, in August.)
 
 ### Leg 11, Postcard 12: Three Good Years (checked 2026-12-01)
 In `Content/glovebox`:
@@ -183,3 +184,29 @@ for y in 20*/; do printf '%s %s\n' "$(find "$y" -path '*/photos/*' -type f | wc 
 # 31 2009
 ```
 The tie wasn't planned: it is what the generator produced, and the postcard tells it as it is.
+
+### Leg 12, Postcard 13: Come Back Here (checked 2026-12-01)
+`favourites/come back here.tiff` is a real 160×120 TIFF written by `scripts/make_glovebox.swift`
+(Step 14), with its date in the TIFF DateTime tag. In `Content/glovebox`:
+
+```bash
+sips -g pixelWidth -g pixelHeight -g creation "favourites/come back here.tiff"
+#   pixelWidth: 160
+#   pixelHeight: 120
+#   creation: 2011:10:27 06:58:12
+grep -rl "Taken: 2011-10-27" 20*/
+# 2011/2011 - Acadia/photos/photo 1248.jpg
+# 2011/2011 - Acadia/photos/photo 1257.jpg
+```
+Acadia is one of the four places she visited only once (Postcard 10's command lists the rest).
+
+### Leg 13, Postcard 14: The Whole Shebang (checked 2026-12-01)
+In `Content/glovebox`:
+
+```bash
+for f in 20*/*/notes.txt; do awk -F': ' '/^Nights/ {n=$2} /^Miles/ {m=$2} END {print n, m}' "$f"; done | awk '{n+=$1; m+=$2; c++} END {print c, n, m}'
+# 39 511 42450
+ls -d 20*/*/ | sed -n '1p;$p'
+# 2005/2005 - Badlands/
+# 2024/2024 - Moab/
+```

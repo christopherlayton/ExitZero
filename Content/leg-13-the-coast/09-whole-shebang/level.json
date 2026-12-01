@@ -1,0 +1,42 @@
+{
+  "id": "the-coast.whole-shebang",
+  "title": "The Whole Shebang",
+  "summary": "The finale: one script that rebuilds Mags's whole route.",
+  "type": "long_haul",
+  "miles": 300,
+  "par": 5,
+  "files": "glovebox",
+  "args": [],
+  "steps": [
+    {
+      "title": "Usage",
+      "summary": "-h prints the usage line and exits 0; an unknown option exits 2."
+    },
+    {
+      "title": "The route",
+      "summary": "One line per trip, in order: YEAR - PLACE: N nights, M miles."
+    },
+    {
+      "title": "Totals",
+      "summary": "Then: T trips, N nights, M miles."
+    },
+    {
+      "title": "Come back here",
+      "summary": "Last: the place in her favourite shot, as Come back here: PLACE (YEAR)."
+    },
+    {
+      "title": "Write it down",
+      "summary": "-o FILE writes it all to FILE; with -n, say what would be written and write nothing."
+    },
+    {
+      "title": "Logging and polish",
+      "summary": "-v logs [info] lines on stderr; otherwise stderr is empty; ShellCheck-clean."
+    }
+  ],
+  "hints": [
+    "Each trip's `notes.txt` has `Nights: N` and `Miles: M`: `awk -F': ' '/^Nights:/ { print $2 }'`.",
+    "Loop over `20*/*/notes.txt`; the trip name is the middle of the path.",
+    "Come back here: `sips -g creation` on the favourite shot gives the day; the trip is the one with a photo `Taken:` that day (Mac Mesa).",
+    "Put the report in a function, so `report > \"$out\"` and plain `report` share it."
+  ]
+}

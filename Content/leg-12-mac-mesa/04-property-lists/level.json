@@ -1,0 +1,12 @@
+{
+  "id": "mac-mesa.property-lists",
+  "title": "Property Lists",
+  "summary": "Read and change a .plist with plutil.",
+  "type": "script",
+  "miles": 80,
+  "par": 2,
+  "hints": [
+    "`plutil -extract odometer raw van.plist` prints one value.",
+    "`plutil -replace owner -string \"You\" van.plist` changes one."
+  ]
+}

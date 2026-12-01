@@ -1,0 +1,14 @@
+{
+  "id": "mac-mesa.launch-agent",
+  "title": "A Launch Agent",
+  "summary": "Build a launchd plist with plutil, and load it.",
+  "type": "script",
+  "miles": 110,
+  "par": 3,
+  "hints": [
+    "`plutil -create xml1 FILE` makes an empty plist.",
+    "`plutil -insert ProgramArguments -json '[\"/usr/local/bin/backup.sh\"]' FILE` adds an array.",
+    "`plutil -insert StartCalendarInterval -json '{\"Hour\":6,\"Minute\":45}' FILE`, then `plutil -lint FILE`.",
+    "`launchctl bootstrap gui/$(id -u) FILE` loads it."
+  ]
+}

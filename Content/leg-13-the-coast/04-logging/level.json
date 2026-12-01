@@ -1,0 +1,17 @@
+{
+  "id": "the-coast.logging",
+  "title": "Logging",
+  "summary": "A log function on stderr, quiet unless -v.",
+  "type": "script",
+  "miles": 80,
+  "par": 2,
+  "files": "glovebox",
+  "args": [
+    "-v",
+    "2019"
+  ],
+  "hints": [
+    "`log() { if (( verbose )); then echo \"[info] $*\" >&2; fi; }`",
+    "The count is the only thing on stdout."
+  ]
+}

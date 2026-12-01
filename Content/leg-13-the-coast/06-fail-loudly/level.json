@@ -1,0 +1,16 @@
+{
+  "id": "the-coast.fail-loudly",
+  "title": "Fail Loudly",
+  "summary": "A die function: message on stderr, exit 1.",
+  "type": "script",
+  "miles": 80,
+  "par": 2,
+  "files": "glovebox",
+  "args": [
+    "2019"
+  ],
+  "hints": [
+    "`die() { echo \"trips: $*\" >&2; exit 1; }`",
+    "`[[ -d $1 ]] || die \"no trips in $1\"`"
+  ]
+}

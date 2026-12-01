@@ -134,6 +134,10 @@ struct LevelView: View {
                 Divider()
                 if level.type == .breakdown { bugReport }
                 if level.type == .finderTranslate { finderBar }
+                if session.isLongHaul {
+                    LongHaulStepBar(session: session)
+                    Divider()
+                }
                 CodeEditor(text: Bindable(session).code, shell: level.shell, fontSize: codeFontSize)
             }
             .frame(minHeight: 200, idealHeight: 360)

@@ -36,6 +36,9 @@ final class TerminalSession {
     private(set) var state: State = .starting
     /// The folder the shell is in, as the prompt shows it.
     private(set) var promptFolder = "glovebox"
+    /// What the prompt calls the starting folder (the drive for levels; the folder's own name
+    /// at the Scratch Camp).
+    var rootName = "glovebox" { didSet { if promptFolder == oldValue { promptFolder = rootName } } }
     /// The draft at the prompt, and where ↑/↓ are in the history.
     var input = ""
     private var historyCursor: Int?
@@ -79,7 +82,7 @@ final class TerminalSession {
         entries = []
         outBuffer = Data(); errBuffer = Data()
         workFolder = nil
-        promptFolder = "glovebox"
+        promptFolder = rootName
         guard let runnerURL else {
             state = .failed("Exit Zero's shell runner is missing.")
             return
@@ -317,8 +320,8 @@ final class TerminalSession {
     private func updateFolder(_ pwd: String) {
         if workFolder == nil { workFolder = pwd }
         guard let work = workFolder else { return }
-        if pwd == work { promptFolder = "glovebox" }
-        else if pwd.hasPrefix(work + "/") { promptFolder = "glovebox/" + pwd.dropFirst(work.count + 1) }
+        if pwd == work { promptFolder = rootName }
+        else if pwd.hasPrefix(work + "/") { promptFolder = rootName + "/" + pwd.dropFirst(work.count + 1) }
         else { promptFolder = pwd }
     }
 

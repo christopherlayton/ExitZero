@@ -1,0 +1,74 @@
+{
+  "cards": [
+    {
+      "id": "mesa/pbcopy",
+      "level": "mac-mesa.clipboard",
+      "type": "fill",
+      "prompt": "Put the current folder's path on the clipboard.",
+      "code": "pwd | ___",
+      "answers": [
+        "pbcopy"
+      ],
+      "explain": "pbcopy copies its standard input; pbpaste prints the clipboard."
+    },
+    {
+      "id": "mesa/open-app",
+      "level": "mac-mesa.open-it",
+      "type": "fill",
+      "prompt": "Open map.png in Preview.",
+      "code": "open ___ Preview map.png",
+      "answers": [
+        "-a"
+      ],
+      "explain": "-a picks the app. Without it, open uses the file's default app, as a double-click would."
+    },
+    {
+      "id": "mesa/plutil-extract",
+      "level": "mac-mesa.property-lists",
+      "type": "fill",
+      "prompt": "Print just the odometer value from van.plist.",
+      "code": "plutil -extract odometer ___ van.plist",
+      "answers": [
+        "raw"
+      ],
+      "explain": "raw prints the bare value; xml1 or json would print it as a little property list."
+    },
+    {
+      "id": "mesa/sips-size",
+      "level": "mac-mesa.favourite-shot",
+      "type": "fill",
+      "prompt": "Ask sips for an image's width.",
+      "code": "sips ___ pixelWidth photo.tiff",
+      "answers": [
+        "-g"
+      ],
+      "explain": "-g reads a property (pixelWidth, pixelHeight, creation, format…); the first line of output is always the file's path."
+    },
+    {
+      "id": "mesa/cron-weekdays",
+      "level": "mac-mesa.cron-clock",
+      "type": "concept",
+      "prompt": "Which cron line runs at 6:45 on weekdays?",
+      "choices": [
+        "45 6 * * 1-5",
+        "6 45 * * 1-5",
+        "45 6 1-5 * *"
+      ],
+      "answer": 0,
+      "explain": "The fields are minute, hour, day of month, month, weekday. 1-5 in the last field is Monday to Friday."
+    },
+    {
+      "id": "mesa/launchd-sleep",
+      "level": "mac-mesa.launch-agent",
+      "type": "concept",
+      "prompt": "The Mac was asleep at 6:45. What happens to the job?",
+      "choices": [
+        "launchd runs it when the Mac wakes; cron would skip it",
+        "Both skip it",
+        "Both run it at wake"
+      ],
+      "answer": 0,
+      "explain": "That's one reason Apple prefers launchd: missed calendar jobs run on wake (several missed runs become one)."
+    }
+  ]
+}

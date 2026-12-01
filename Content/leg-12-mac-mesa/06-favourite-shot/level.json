@@ -1,0 +1,14 @@
+{
+  "id": "mac-mesa.favourite-shot",
+  "title": "Her Favourite Shot",
+  "summary": "sips -g: size and date taken, then the trip it belongs to.",
+  "type": "script",
+  "miles": 120,
+  "par": 3,
+  "files": "glovebox",
+  "hints": [
+    "`sips -g pixelWidth FILE` prints the file name, then `  pixelWidth: 160`. awk picks out the number.",
+    "`sips -g creation FILE` gives `2011:10:27 06:58:12`: turn the date's colons into dashes with `${day//:/-}`.",
+    "The trip is the one with a photo `Taken:` that day: `grep -rl \"Taken: $day\" 20*/`."
+  ]
+}

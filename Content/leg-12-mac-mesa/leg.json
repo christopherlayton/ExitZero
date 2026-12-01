@@ -7,5 +7,10 @@
     "x": 0.881,
     "y": 0.255
   },
-  "briefing": "The laptop is a Mac; use what's built in."
+  "briefing": "The laptop is a Mac; use what's built in.",
+  "postcard": {
+    "title": "Postcard 13: Come Back Here",
+    "place": "Acadia National Park, Maine",
+    "text": "Her favourite shot is a sunrise, taken at 06:58 on 27 October 2011, on the Acadia trip. She saved it as \"come back here\", and she never went back."
+  }
 }

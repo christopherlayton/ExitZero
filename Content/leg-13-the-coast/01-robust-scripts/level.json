@@ -1,0 +1,53 @@
+{
+  "id": "the-coast.robust-scripts",
+  "title": "Robust Scripts",
+  "summary": "Usage, exit codes, stderr, and failing early.",
+  "type": "briefing",
+  "miles": 30,
+  "hints": [
+    "Errors go to stderr; output to stdout.",
+    "0 is success, 1 a general error, 2 is the usual \"you called me wrong\"."
+  ],
+  "quiz": [
+    {
+      "prompt": "Where should a script print its error messages?",
+      "choices": [
+        "Standard error, with >&2",
+        "Standard output",
+        "A file called errors"
+      ],
+      "answer": 0,
+      "explain": "Then `script > report.txt` still shows the errors on screen, and the report holds only the report."
+    },
+    {
+      "prompt": "A script is run with the wrong arguments. What should it do?",
+      "choices": [
+        "Print a usage line to stderr and exit with 2",
+        "Guess what was meant",
+        "Print nothing and exit 0"
+      ],
+      "answer": 0,
+      "explain": "Exit status 2 for misuse is a long Unix habit (grep, ls and Bash's builtins use it). Exit 0 would tell the caller it worked."
+    },
+    {
+      "prompt": "What does `set -euo pipefail` at the top buy you?",
+      "choices": [
+        "The script stops at the first failed command, unset variable or failed pipeline part",
+        "Faster scripts",
+        "Automatic error messages for everything"
+      ],
+      "answer": 0,
+      "explain": "It turns silent failures into stops. It has gaps (failures inside `if` tests and `&&` lists don't stop it), so it's a safety net, not a substitute for checking."
+    },
+    {
+      "prompt": "Why give a destructive script a `-n` (dry run) option?",
+      "choices": [
+        "To see exactly what it would do before it does it",
+        "To make it run faster",
+        "Because getopts needs one"
+      ],
+      "answer": 0,
+      "explain": "A dry run prints the plan and changes nothing, so mistakes cost nothing."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "the-coast.photo-renamer",
+  "title": "The Photo Renamer",
+  "summary": "Long Haul: rename a trip's photos by the date they were taken, with a dry run.",
+  "type": "long_haul",
+  "miles": 200,
+  "par": 4,
+  "files": "glovebox",
+  "args": [
+    "-n",
+    "2011/2011 - Acadia/photos"
+  ],
+  "steps": [
+    {
+      "title": "Arguments",
+      "summary": "No folder: usage on stderr, exit 2. A folder that doesn't exist: an error, exit 1."
+    },
+    {
+      "title": "Dry run",
+      "summary": "-n prints OLD -> NEW for every photo and renames nothing."
+    },
+    {
+      "title": "Rename",
+      "summary": "Without -n, rename every photo to DATE_NNN.jpg."
+    },
+    {
+      "title": "Report",
+      "summary": "End with \"Would rename N photos\" or \"Renamed N photos\"."
+    },
+    {
+      "title": "Clean",
+      "summary": "ShellCheck-clean, and nothing on stderr when all goes well."
+    }
+  ],
+  "hints": [
+    "getopts for -n, then `shift $(( OPTIND - 1 ))`; exactly one folder must be left.",
+    "The date: `awk '/^Taken:/ { print $2 }' \"$photo\"`.",
+    "Count per day in an associative array: `seen[$day]=$(( ${seen[$day]:-0} + 1 ))`, then `printf '%s_%03d.jpg' \"$day\" \"${seen[$day]}\"`.",
+    "`mv -- \"$photo\" \"$folder/$new\"`."
+  ]
+}

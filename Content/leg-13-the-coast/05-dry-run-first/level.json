@@ -1,0 +1,15 @@
+{
+  "id": "the-coast.dry-run-first",
+  "title": "Dry Run First",
+  "summary": "A clean-up script whose -n shows the plan and touches nothing.",
+  "type": "script",
+  "miles": 100,
+  "par": 3,
+  "args": [
+    "-n"
+  ],
+  "hints": [
+    "Loop over `*.tmp`; in a dry run, `echo \"would remove $f\"`; otherwise `rm -- \"$f\"` and `echo \"removed $f\"`.",
+    "`-n` is the only option, so `[[ ${1-} == -n ]]` is enough."
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "cards": [
+    {
+      "id": "coast/stderr",
+      "level": "the-coast.robust-scripts",
+      "type": "fill",
+      "prompt": "Send the usage line to standard error.",
+      "code": "usage ___",
+      "answers": [
+        ">&2",
+        "1>&2"
+      ],
+      "explain": ">&2 points standard output at wherever standard error goes."
+    },
+    {
+      "id": "coast/exit2",
+      "level": "the-coast.usage",
+      "type": "fill",
+      "prompt": "Called wrongly: say so and exit with the usual status for misuse.",
+      "code": "usage >&2\nexit ___",
+      "answers": [
+        "2"
+      ],
+      "explain": "0 is success, 1 a general error, 2 the long-standing habit for wrong usage."
+    },
+    {
+      "id": "coast/getopts",
+      "level": "the-coast.getopts",
+      "type": "fill",
+      "prompt": "Read options -n, -v and -o FILE.",
+      "code": "while getopts \":___\" opt; do :; done",
+      "answers": [
+        "nvo:"
+      ],
+      "explain": "A colon after a letter means it takes a value (in $OPTARG); the leading colon makes getopts report errors quietly, as ?."
+    },
+    {
+      "id": "coast/shift",
+      "level": "the-coast.getopts",
+      "type": "fill",
+      "prompt": "After the getopts loop, drop the options so \"$@\" holds the rest.",
+      "code": "shift ___",
+      "answers": [
+        "$(( OPTIND - 1 ))",
+        "$((OPTIND - 1))",
+        "$((OPTIND-1))"
+      ],
+      "explain": "OPTIND is the index of the next argument to read, so OPTIND - 1 arguments were options."
+    },
+    {
+      "id": "coast/dry-run",
+      "level": "the-coast.dry-run-first",
+      "type": "concept",
+      "prompt": "What should a dry run (-n) of a clean-up script do?",
+      "choices": [
+        "Print what it would remove, and remove nothing",
+        "Remove things more slowly",
+        "Remove only the first file"
+      ],
+      "answer": 0,
+      "explain": "It shows the plan at no cost. Check it before the real run."
+    },
+    {
+      "id": "coast/die",
+      "level": "the-coast.fail-loudly",
+      "type": "fill",
+      "prompt": "Stop with a message on stderr if $year isn't a folder.",
+      "code": "[[ -d $year ]] ___ die \"no trips in $year\"",
+      "answers": [
+        "||"
+      ],
+      "explain": "|| runs die only when the test fails."
+    }
+  ]
+}

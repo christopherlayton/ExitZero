@@ -1,0 +1,13 @@
+{
+  "id": "mac-mesa.clipboard",
+  "title": "The Clipboard",
+  "summary": "Pipe into pbcopy; read it back with pbpaste.",
+  "type": "script",
+  "miles": 60,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`trips=( 20*/*/ )` collects the trip folders; `echo \"${#trips[@]}\" | pbcopy` copies the count.",
+    "Then `pbpaste` prints it."
+  ]
+}

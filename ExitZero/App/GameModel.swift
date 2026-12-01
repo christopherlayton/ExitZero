@@ -14,6 +14,8 @@ final class GameModel {
     private(set) var loadError: String?
     /// Runs code in the sandbox (nil, with `engineError` saying why, if the runner is missing).
     let engine: ShellEngine?
+    /// The Scratch Camp keeps its shell and script while the app runs.
+    @ObservationIgnored private(set) lazy var scratchCamp = ScratchCamp(engine: engine)
     let engineError: String?
     /// Level ids pushed on top of the Road Atlas (level screens arrive in Step 4).
     var path: [String] = []

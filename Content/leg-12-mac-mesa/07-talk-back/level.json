@@ -1,0 +1,12 @@
+{
+  "id": "mac-mesa.talk-back",
+  "title": "Talk Back",
+  "summary": "say and an osascript notification.",
+  "type": "script",
+  "miles": 60,
+  "par": 2,
+  "hints": [
+    "`say \"We made it\"`",
+    "`osascript -e 'display notification \"We made it\" with title \"Shebang\"'`: AppleScript in single quotes, its strings in double."
+  ]
+}

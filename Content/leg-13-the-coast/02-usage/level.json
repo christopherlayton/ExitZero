@@ -1,0 +1,17 @@
+{
+  "id": "the-coast.usage",
+  "title": "Usage",
+  "summary": "Wrong arguments: a usage line on stderr and exit 2.",
+  "type": "script",
+  "miles": 80,
+  "par": 3,
+  "files": "glovebox",
+  "args": [
+    "2019"
+  ],
+  "hints": [
+    "`usage() { echo \"Usage: trips YEAR\"; }`",
+    "No argument: `usage >&2; exit 2`. With `-h`: `usage; exit 0`.",
+    "Otherwise list `\"$1\"/*/` as before."
+  ]
+}

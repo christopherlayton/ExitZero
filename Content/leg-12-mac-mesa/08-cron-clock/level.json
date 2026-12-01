@@ -1,0 +1,70 @@
+{
+  "id": "mac-mesa.cron-clock",
+  "title": "In the Cron Clock",
+  "summary": "Schedules as cron lines and as launchd calendar intervals.",
+  "type": "garage",
+  "miles": 90,
+  "par": 2,
+  "garage": {
+    "tool": "cron_clock",
+    "settings": {
+      "line": "30 7 * * *"
+    },
+    "goals": [
+      {
+        "text": "Run it at 6:45 every weekday morning",
+        "detail": "Monday to Friday is `1-5` in the weekday field.",
+        "when": [
+          {
+            "reading": "hour",
+            "equals": 6
+          },
+          {
+            "reading": "minute",
+            "equals": 45
+          },
+          {
+            "reading": "weekdays",
+            "equals": 5
+          },
+          {
+            "reading": "runs_per_week",
+            "equals": 5
+          }
+        ]
+      },
+      {
+        "text": "Run it every 15 minutes",
+        "detail": "A step: `*/15` in the minute field.",
+        "when": [
+          {
+            "reading": "uses_step",
+            "equals": 1
+          },
+          {
+            "reading": "runs_per_week",
+            "equals": 672
+          }
+        ]
+      },
+      {
+        "text": "Make a schedule launchd needs several dictionaries for",
+        "detail": "launchd has no ranges or steps, so `1-5` becomes five dictionaries.",
+        "when": [
+          {
+            "reading": "valid",
+            "equals": 1
+          },
+          {
+            "reading": "launchd_entries",
+            "min": 2
+          }
+        ]
+      }
+    ]
+  },
+  "hints": [
+    "`echo \"45 6 * * 1-5 /usr/local/bin/backup.sh\" | crontab -` installs a crontab.",
+    "`crontab -l` lists it."
+  ]
+}

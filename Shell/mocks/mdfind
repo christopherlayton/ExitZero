@@ -1,0 +1,18 @@
+#!/bin/zsh -f
+# Exit Zero stand-in for `mdfind` (Shell/mocks/). Spotlight can't be reached from the sandbox, so
+# this knows only `mdfind [-onlyin DIR] -name TEXT` (names containing TEXT, any case), answered
+# with find. Other queries are refused with a note.
+source ${0:h}/_log.zsh
+__mock_log mdfind "$@"
+dir=. name=
+while (( $# )); do
+  case $1 in
+    -onlyin) dir=$2; shift 2 ;;
+    -name) name=$2; shift 2 ;;
+    -count|-0|-live) print -u2 "mdfind: Exit Zero's stand-in doesn't know $1"; exit 1 ;;
+    *) print -u2 "mdfind: Exit Zero's stand-in only knows -name (Spotlight isn't reachable from the sandbox)"; exit 1 ;;
+  esac
+done
+[[ -n $name ]] || { print -u2 "mdfind: Exit Zero's stand-in needs -name TEXT"; exit 1 }
+find ${dir:a} -iname "*${name}*" 2>/dev/null | sort
+exit 0

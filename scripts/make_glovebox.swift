@@ -19,7 +19,8 @@
 //
 // History: Step 3 wrote the year, trip, README and scripts parts; Step 6 added receipts and
 // .campsites.txt (drawn after everything else, so the earlier parts didn't change); Step 9 added
-// favourites/ and campsites.txt, Step 11 photo dates, Step 13 laptop/ (Mags's dotfiles).
+// favourites/ and campsites.txt, Step 11 photo dates, Step 13 laptop/ (Mags's dotfiles), Step 14
+// favourites/come back here.tiff (a real image).
 //
 // Only Foundation is used. Places are real; Mags and her trips are made up.
 import Foundation
@@ -333,5 +334,59 @@ try write("laptop/.bash_profile", """
     alias ll='ls -lh'
 
     """)
+
+// MARK: - Step 14: Mags's favourite shot, for Mac Mesa and the finale
+// A real (small, uncompressed) TIFF image, so macOS's sips can read its size and the date it was
+// taken (the TIFF DateTime tag). Drawn from fixed numbers, no randomness, so nothing above changes.
+// The date falls on the 2011 Acadia trip (photos there are "Taken: 2011-10-27"); the finale
+// matches the two up to find the place she marked "come back here".
+func tiff(width: Int, height: Int, dateTime: String, pixel: (Int, Int) -> (UInt8, UInt8, UInt8)) -> Data {
+    var pixels = Data(capacity: width * height * 3)
+    for y in 0..<height { for x in 0..<width { let p = pixel(x, y); pixels.append(contentsOf: [p.0, p.1, p.2]) } }
+    let date = Array(dateTime.utf8) + [0]
+    // Header, then one IFD, then the bits-per-sample values, the date, and the pixels.
+    let entries: [(tag: UInt16, type: UInt16, count: UInt32, value: UInt32)] = [
+        (256, 3, 1, UInt32(width)), (257, 3, 1, UInt32(height)), (258, 3, 3, 0), (259, 3, 1, 1),
+        (262, 3, 1, 2), (273, 4, 1, 0), (277, 3, 1, 3), (278, 3, 1, UInt32(height)),
+        (279, 4, 1, UInt32(pixels.count)), (306, 2, UInt32(date.count), 0),
+    ]
+    let ifd = 8
+    let bitsAt = ifd + 2 + 12 * entries.count + 4
+    let dateAt = bitsAt + 6
+    let pixelsAt = dateAt + date.count
+    var out = Data()
+    func u16(_ v: UInt16) { out.append(contentsOf: [UInt8(v & 0xff), UInt8(v >> 8)]) }
+    func u32(_ v: UInt32) { for shift in stride(from: 0, to: 32, by: 8) { out.append(UInt8((v >> UInt32(shift)) & 0xff)) } }
+    out.append(contentsOf: Array("II".utf8)); u16(42); u32(UInt32(ifd))
+    u16(UInt16(entries.count))
+    for e in entries {
+        u16(e.tag); u16(e.type); u32(e.count)
+        switch e.tag {
+        case 258: u32(UInt32(bitsAt))
+        case 273: u32(UInt32(pixelsAt))
+        case 306: u32(UInt32(dateAt))
+        default: if e.type == 3 { u16(UInt16(e.value)); u16(0) } else { u32(e.value) }
+        }
+    }
+    u32(0)
+    u16(8); u16(8); u16(8)
+    out.append(contentsOf: date)
+    out.append(pixels)
+    return out
+}
+// Sunrise over the sea from a mountain top: sky graded from deep blue to orange, a low sun, a
+// dark ridge in front, the sea below.
+let shot = tiff(width: 160, height: 120, dateTime: "2011:10:27 06:58:12") { x, y in
+    let ridge = 92 - Int(14 * sin(Double(x) / 23.0)) - (x > 100 ? (x - 100) / 3 : 0)
+    if y >= ridge { return (24, 22, 30) }
+    if y > 70 { return (UInt8(40 + (y - 70)), UInt8(70 + (y - 70)), 110) }   // sea
+    let dx = Double(x - 112), dy = Double(y - 64)
+    if dx * dx + dy * dy < 81 { return (255, 214, 120) }                     // sun
+    let t = Double(y) / 70
+    return (UInt8(40 + 210 * t), UInt8(50 + 110 * t), UInt8(120 - 40 * t))
+}
+let shotURL = output.appendingPathComponent("favourites/come back here.tiff")
+try fm.createDirectory(at: shotURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+try shot.write(to: shotURL)
 
 print("Wrote the glovebox drive (seed \(seed), \(years.count) years) to \(output.path)")

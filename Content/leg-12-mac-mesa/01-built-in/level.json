@@ -1,0 +1,53 @@
+{
+  "id": "mac-mesa.built-in",
+  "title": "Built Into the Mac",
+  "summary": "open, pbcopy, say, sips, plutil and friends.",
+  "type": "briefing",
+  "miles": 30,
+  "hints": [
+    "pbcopy reads standard input; pbpaste writes standard output.",
+    "In Exit Zero, commands that would reach outside the sandbox are stand-ins."
+  ],
+  "quiz": [
+    {
+      "prompt": "How do you put a command's output on the clipboard?",
+      "choices": [
+        "command | pbcopy",
+        "pbcopy command",
+        "command > pbcopy"
+      ],
+      "answer": 0,
+      "explain": "pbcopy copies whatever arrives on its standard input; pbpaste prints the clipboard. (`> pbcopy` would make a file called pbcopy.)"
+    },
+    {
+      "prompt": "What does `open -a Preview map.png` do?",
+      "choices": [
+        "Opens map.png in the Preview app",
+        "Prints map.png",
+        "Makes Preview the default app for PNGs"
+      ],
+      "answer": 0,
+      "explain": "`open FILE` opens it as a double-click would; `-a APP` picks the app. `open .` opens the current folder in Finder, and `open URL` opens a web page."
+    },
+    {
+      "prompt": "Which tool reads and changes images: size, format, rotation?",
+      "choices": [
+        "sips",
+        "plutil",
+        "mdfind"
+      ],
+      "answer": 0,
+      "explain": "sips (scriptable image processing system) reads properties with `-g` and changes images with `-Z`, `-r`, `-s format`. plutil is for property lists and mdfind searches with Spotlight."
+    },
+    {
+      "prompt": "Why are `open`, `say` and `osascript` stand-ins inside Exit Zero?",
+      "choices": [
+        "They reach outside the sandbox, to apps and speakers; the stand-ins record what was asked instead",
+        "They don't exist on macOS",
+        "They need the internet"
+      ],
+      "answer": 0,
+      "explain": "The sandbox blocks talking to other apps. The stand-ins in Shell/mocks/ record each call, so a level can check you made it. At your own prompt they work for real."
+    }
+  ]
+}

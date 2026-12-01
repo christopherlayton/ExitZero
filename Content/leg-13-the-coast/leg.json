@@ -7,5 +7,10 @@
     "x": 0.95,
     "y": 0.314
   },
-  "briefing": "Put it all together."
+  "briefing": "Put it all together.",
+  "postcard": {
+    "title": "Postcard 14: The Whole Shebang",
+    "place": "The road, 2005 to 2024",
+    "text": "Thirty-nine trips, 511 nights and 42,450 miles, from the Badlands in 2005 to Moab in 2024, rebuilt by one script. And at the end of it, the place she meant to go back to: Acadia. The van is yours now. Come back here."
+  }
 }

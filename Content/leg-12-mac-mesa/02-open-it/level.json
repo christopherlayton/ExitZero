@@ -1,0 +1,13 @@
+{
+  "id": "mac-mesa.open-it",
+  "title": "Open It",
+  "summary": "open a file in an app, and a web page.",
+  "type": "script",
+  "miles": 60,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`open -a TextEdit README.txt`",
+    "`open https://…` opens a web page in your browser."
+  ]
+}

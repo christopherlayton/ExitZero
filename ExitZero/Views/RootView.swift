@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The sidebar's sections.
 enum Destination: String, CaseIterable, Identifiable {
-    case atlas, campfire, garage, logbook
+    case atlas, campfire, garage, scratchCamp, logbook
 
     var id: Self { self }
 
@@ -11,6 +11,7 @@ enum Destination: String, CaseIterable, Identifiable {
         case .atlas: "Road Atlas"
         case .campfire: "Campfire"
         case .garage: "Garage"
+        case .scratchCamp: "Scratch Camp"
         case .logbook: "Logbook"
         }
     }
@@ -20,6 +21,7 @@ enum Destination: String, CaseIterable, Identifiable {
         case .atlas: "map"
         case .campfire: "flame"
         case .garage: "wrench.and.screwdriver"
+        case .scratchCamp: "tent"
         case .logbook: "book.closed"
         }
     }
@@ -30,6 +32,7 @@ enum Destination: String, CaseIterable, Identifiable {
         case .atlas: "The route: every stop is a shell skill."
         case .campfire: "Quick review cards for skills you've cleared."
         case .garage: "Interactive tools that make the shell's invisible steps visible."
+        case .scratchCamp: "A free shell and editor, in the sandbox, on a copy of a folder of your own. Unscored."
         case .logbook: "Your rank, miles, badges and Postcards."
         }
     }
@@ -69,6 +72,8 @@ struct RootView: View {
                 CampfireView()
             case .garage:
                 GarageView()
+            case .scratchCamp:
+                ScratchCampView()
             case .logbook:
                 LogbookView()
             }

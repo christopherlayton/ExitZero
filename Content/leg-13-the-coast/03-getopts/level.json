@@ -1,0 +1,20 @@
+{
+  "id": "the-coast.getopts",
+  "title": "getopts",
+  "summary": "Options -n, -v and -o FILE, then the rest.",
+  "type": "script",
+  "miles": 100,
+  "par": 3,
+  "args": [
+    "-n",
+    "-o",
+    "report.txt",
+    "a",
+    "b"
+  ],
+  "hints": [
+    "`while getopts \":nvo:\" opt; do case $opt in … esac; done`: the colon after o means it takes a value, in `$OPTARG`.",
+    "A leading `:` makes getopts quiet; an unknown option arrives as `?`.",
+    "After the loop, `shift $(( OPTIND - 1 ))` leaves only the other arguments."
+  ]
+}

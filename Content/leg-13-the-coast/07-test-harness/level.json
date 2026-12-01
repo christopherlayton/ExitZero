@@ -1,0 +1,13 @@
+{
+  "id": "the-coast.test-harness",
+  "title": "A Tiny Test Harness",
+  "summary": "assert_eq, a few tests, and an exit status that counts failures.",
+  "type": "script",
+  "miles": 100,
+  "par": 3,
+  "hints": [
+    "`assert_eq() { if [[ $2 == \"$1\" ]]; then echo \"ok $3\"; passed=$((passed + 1)); else echo \"FAIL $3: expected $1, got $2\"; failed=$((failed + 1)); fi; }`",
+    "`assert_eq 2 \"$(weeks 14)\" \"14 nights\"`",
+    "End with `echo \"$passed passed, $failed failed\"` and `exit \"$failed\"`."
+  ]
+}
