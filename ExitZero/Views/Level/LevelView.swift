@@ -22,6 +22,18 @@ struct LevelView: View {
                 Group {
                     if session.isQuiz {
                         QuizView(session: session, onShowSolution: { confirmSolution = true })
+                    } else if let terminal = session.terminal {
+                        terminalWorkspace(session, terminal: terminal)
+                    } else if session.isGarage {
+                        VStack(spacing: 0) {
+                            GarageStageBar(session: session)
+                            Divider()
+                            if session.garageStage == .tool {
+                                GarageToolStage(session: session)
+                            } else {
+                                codeWorkspace(session)
+                            }
+                        }
                     } else {
                         codeWorkspace(session)
                     }
@@ -46,16 +58,24 @@ struct LevelView: View {
         .animation(.spring(duration: 0.35), value: session.completion)
         .navigationTitle(level.title)
         .navigationSubtitle(model.leg(containing: level)?.name ?? "")
-        .onDisappear { session.cancel() }
+        .onAppear { if let terminal = session.terminal, terminal.state == .starting || terminal.state == .exited { terminal.start() } }
+        .onDisappear {
+            session.cancel()
+            session.terminal?.stop()
+        }
         .onChange(of: session.checkResultsVersion) { _, _ in checkFeedback(session) }
         .onChange(of: session.completion) { _, completion in
             guard let completion else { return }
             SoundEffects.play(completion.outcome.rankUp != nil ? .promotion : .levelCleared)
         }
-        .confirmationDialog("Put the starter code back?", isPresented: $confirmReset) {
-            Button("Reset Code", role: .destructive) { session.reset() }
+        .confirmationDialog(session.isTerminal ? "Start the shell again?" : "Put the starter code back?",
+                            isPresented: $confirmReset) {
+            Button(session.isTerminal ? "Reset Shell" : "Reset Code", role: .destructive) {
+                if let terminal = session.terminal { terminal.reset() } else { session.reset() }
+            }
         } message: {
-            Text("Your code in the editor will be replaced. You can undo with ⌘Z.")
+            Text(session.isTerminal ? "A fresh shell in a fresh copy of the files. Your command history is cleared."
+                 : "Your code in the editor will be replaced. You can undo with ⌘Z.")
         }
         .confirmationDialog(session.isQuiz ? "Mark the right answers?" : "Show the solution?",
                             isPresented: $confirmSolution) {
@@ -108,9 +128,35 @@ struct LevelView: View {
         }
     }
 
+    private func terminalWorkspace(_ session: LevelSession, terminal: TerminalSession) -> some View {
+        VSplitView {
+            VStack(spacing: 0) {
+                actionBar(session)
+                Divider()
+                TerminalPane(terminal: terminal)
+                    .onKeyPress(keys: ["c"]) { press in
+                        guard press.modifiers.contains(.control) else { return .ignored }
+                        terminal.interrupt()
+                        return .handled
+                    }
+            }
+            .frame(minHeight: 220, idealHeight: 420)
+
+            OutputPanel(session: session)
+                .frame(minHeight: 140, idealHeight: 220)
+        }
+    }
+
     private func actionBar(_ session: LevelSession) -> some View {
         HStack(spacing: 8) {
-            if session.isBusy {
+            if let terminal = session.terminal {
+                Button { terminal.interrupt() } label: {
+                    Label("Ctrl-C", systemImage: "stop.fill")
+                }
+                .keyboardShortcut(".", modifiers: .command)
+                .disabled(terminal.state != .running)
+                .help("Stop the command that's running (Ctrl-C or ⌘.)")
+            } else if session.isBusy {
                 Button { session.cancel() } label: {
                     Label("Stop", systemImage: "stop.fill")
                 }
@@ -129,8 +175,10 @@ struct LevelView: View {
             }
             .buttonStyle(.borderedProminent)
             .keyboardShortcut(.return, modifiers: [.command, .shift])
-            .disabled(session.isBusy)
-            .help("Run your script and check it (⇧⌘↩). Each Check counts toward par.")
+            .disabled(session.isBusy || session.terminal?.state == .running || !session.garageReady)
+            .help(session.isTerminal
+                  ? "Check what you've done (⇧⌘↩): your commands are replayed in a fresh copy and checked. Each Check counts toward par."
+                  : "Run your script and check it (⇧⌘↩). Each Check counts toward par.")
 
             Divider().frame(height: 18)
 
@@ -150,7 +198,7 @@ struct LevelView: View {
             Button { confirmReset = true } label: {
                 Label("Reset", systemImage: "arrow.counterclockwise")
             }
-            .disabled(session.isStarterCode)
+            .disabled(session.isTerminal ? false : session.isStarterCode)
             .help(level.type == .breakdown ? "Put the broken script back" : "Put the starter code back")
 
             Spacer()

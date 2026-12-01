@@ -1,0 +1,32 @@
+{
+  "id": "pipeline-pass.pipeline-garage",
+  "title": "In the Pipeline Garage",
+  "summary": "Build a counting pipeline stage by stage, and watch the text change.",
+  "type": "garage",
+  "miles": 90,
+  "par": 2,
+  "files": "glovebox",
+  "garage": {
+    "tool": "pipeline_garage",
+    "settings": {
+      "stages": ["cat receipts/fuel-2019.csv"],
+      "target": "tail -n +2 receipts/fuel-2019.csv | cut -d, -f2 | sort | uniq -c | sort -rn"
+    },
+    "goals": [
+      {
+        "text": "Build a pipeline of at least three stages that runs without errors",
+        "detail": "Add stages from the menu or type your own, then press Run. Each stage shows what it printed.",
+        "when": [{"reading": "stages", "min": 3}, {"reading": "errors", "equals": 0}, {"reading": "lines", "min": 1}]
+      },
+      {
+        "text": "Make the last stage print every 2019 town with how many stops it had, the most visited first",
+        "detail": "Skip the header, cut out the town, then count with `sort | uniq -c` and sort the counts with `sort -rn`.",
+        "when": [{"reading": "matches_target", "equals": 1}]
+      }
+    ]
+  },
+  "hints": [
+    "Stage by stage: `tail -n +2 receipts/fuel-2019.csv`, `cut -d, -f2`, `sort`, `uniq -c`, `sort -rn`.",
+    "In the shell, join the same stages with `|` on one line."
+  ]
+}

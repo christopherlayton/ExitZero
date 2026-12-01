@@ -79,6 +79,20 @@ final class LevelSession {
     private(set) var quizRunning: Int?
     private var quizTask: Task<Void, Never>?
 
+    /// The live shell, for Terminal levels.
+    let terminal: TerminalSession?
+
+    // Garage
+    enum GarageStage: Hashable { case tool, shell }
+    /// Which stage of a Garage level is showing: the tool, or "now do it in the shell".
+    var garageStage: GarageStage = .tool
+    private(set) var garageGoals: GarageGoalTracker
+    @ObservationIgnored private(set) lazy var expansionEngine: ExpansionEngineModel? =
+        level.garage?.tool == .expansionEngine ? ExpansionEngineModel(settings: level.garage!.settings, engine: engine) : nil
+    @ObservationIgnored private(set) lazy var pipelineGarage: PipelineGarageModel? =
+        level.garage?.tool == .pipelineGarage
+            ? PipelineGarageModel(settings: level.garage!.settings, engine: engine, files: level.filesFolder) : nil
+
     private let engine: ShellEngine?
     let engineError: String?
     private var task: Task<Void, Never>?
@@ -91,6 +105,36 @@ final class LevelSession {
         self.engine = engine
         self.engineError = engineError
         quiz = QuizProgress(questions: level.quiz ?? [])
+        garageGoals = GarageGoalTracker(goals: level.garage?.goals ?? [])
+        if level.type == .terminal {
+            terminal = TerminalSession(shell: level.shell, commandLimit: max(level.timeLimit, 10) * 3,
+                                       runnerURL: engine?.runnerURL) {
+                var job = level.job(code: "", check: false)
+                job.args = []
+                return job
+            }
+        } else {
+            terminal = nil
+        }
+    }
+
+    var isTerminal: Bool { terminal != nil }
+    var isGarage: Bool { level.garage != nil }
+
+    /// The shell stage (and Check) is open: always for other levels; for Garage levels once
+    /// every goal is reached, or the level was cleared before.
+    var garageReady: Bool {
+        !isGarage || garageGoals.allReached || model?.bestStars(level.id) != nil
+    }
+
+    /// Feeds fresh tool readings to the goals. Returns the goals reached just now.
+    @discardableResult
+    func updateGarage(readings: [String: Double]) -> [Int] {
+        guard isGarage else { return [] }
+        var goals = garageGoals
+        let newly = goals.update(readings)
+        if !newly.isEmpty { garageGoals = goals }
+        return newly
     }
 
     var isBusy: Bool { activity != .idle }
@@ -127,7 +171,10 @@ final class LevelSession {
     // MARK: Run and Check
 
     func run() { start(check: false) }
-    func check() { start(check: true) }
+    func check() {
+        guard garageReady else { return }
+        start(check: true)
+    }
 
     private func start(check: Bool) {
         task?.cancel()
@@ -150,6 +197,13 @@ final class LevelSession {
         var job = level.job(code: code, check: check)
         job.captureFiles = true
         job.trace = traceOn && !check
+        if let terminal {
+            // A terminal level's Check replays the commands that finished, in a fresh sandbox,
+            // and gives the checks the whole history.
+            job.code = TerminalSession.replayScript(terminal.completedCommands)
+            job.args = []
+            job.history = terminal.history.map(\.command)
+        }
         let result: ShellRunResult
         do {
             result = try await engine.run(job)
@@ -209,6 +263,7 @@ final class LevelSession {
 
     /// Stops a run in progress (the engine kills the shell and everything it started).
     func cancel() {
+        terminal?.interrupt()
         task?.cancel()
         task = nil
         quizTask?.cancel()
@@ -310,5 +365,6 @@ final class LevelSession {
         quiz = QuizProgress(questions: level.quiz ?? [])
         quizOutputs = [:]
         quizErrors = [:]
+        terminal?.reset()
     }
 }

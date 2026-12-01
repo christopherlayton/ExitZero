@@ -135,8 +135,11 @@ private struct TerminalView: View {
             }
             .defaultScrollAnchor(.bottom)
         } else {
-            placeholder("Press **Run** (⌘↩) to run your script in a sandboxed \(session.level.shell.displayName). "
-                        + "What it prints appears here.", symbol: "terminal")
+            placeholder(session.isTerminal
+                        ? "Press **Check** when you're done: your commands are replayed in a fresh copy of the files, "
+                            + "and what they printed then appears here."
+                        : "Press **Run** (⌘↩) to run your script in a sandboxed \(session.level.shell.displayName). "
+                            + "What it prints appears here.", symbol: "terminal")
         }
     }
 }

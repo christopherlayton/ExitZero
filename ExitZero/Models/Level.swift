@@ -105,6 +105,8 @@ struct LongHaulStep: Hashable, Sendable, Decodable {
 /// - `"data_bank": ["x.csv"]` lists data-bank files the level keeps a copy of in `files/`; the
 ///   validator and a test check the copies match `Content/data-bank/`.
 /// - Briefing and Predict levels have a `quiz` list instead of script files.
+/// - Garage levels have a `garage` object (tool, settings, goals); their script files are the
+///   "now do it in the shell" hand-off.
 struct Level: Identifiable, Hashable, Sendable {
     let id: String
     let title: String
@@ -123,6 +125,8 @@ struct Level: Identifiable, Hashable, Sendable {
     var quiz: [QuizQuestion]? = nil
     /// The steps, for Long Haul levels.
     var steps: [LongHaulStep]? = nil
+    /// The tool and goals, for Garage levels.
+    var garage: GarageSpec? = nil
     var args: [String] = []
     var stdin = ""
     var portable = false
@@ -143,8 +147,14 @@ struct Level: Identifiable, Hashable, Sendable {
 
     /// A job that runs `code` the way this level does: its shell, arguments, stdin, setup,
     /// fixture files and time limit, with or without its checks.
+    /// For a Terminal level, `code` is the commands typed, one per line, and they also become
+    /// the history `expect_history` reads.
     func job(code: String, check: Bool = true, shell: ShellKind? = nil) -> ShellJob {
-        ShellJob(shell: shell ?? self.shell, code: code, args: args, stdin: stdin, setup: setupCode,
-                 files: filesFolder, checks: check && !checkCode.isEmpty ? checkCode : nil, timeLimit: timeLimit)
+        var job = ShellJob(shell: shell ?? self.shell, code: code, args: args, stdin: stdin, setup: setupCode,
+                           files: filesFolder, checks: check && !checkCode.isEmpty ? checkCode : nil, timeLimit: timeLimit)
+        if type == .terminal {
+            job.history = code.split(separator: "\n").map(String.init).filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+        }
+        return job
     }
 }

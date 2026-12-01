@@ -1,0 +1,14 @@
+{
+  "id": "cubby-hollow.at-the-prompt",
+  "title": "At the Prompt",
+  "summary": "No script this time: type commands one at a time, like in Terminal.",
+  "type": "terminal",
+  "miles": 80,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "Start with `mkdir favourites`.",
+    "The source path has spaces, so quote it: `cp \"2019/2019 - Black Hills/notes.txt\" favourites/black-hills.txt`.",
+    "Finish by looking: `ls favourites`."
+  ]
+}

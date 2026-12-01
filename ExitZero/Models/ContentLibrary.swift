@@ -101,6 +101,16 @@ struct ContentLibrary: Sendable {
         if file.type == .predict, file.quiz?.contains(where: { $0.code == nil }) == true {
             throw ContentError.badJSON(json.path, "every Predict question needs \"code\"")
         }
+        if file.type == .garage {
+            guard let garage = file.garage else {
+                throw ContentError.badJSON(json.path, "a garage level needs a \"garage\" object")
+            }
+            for goal in garage.goals {
+                for condition in goal.when where garage.tool.readings[condition.reading] == nil {
+                    throw ContentError.badJSON(json.path, "\(garage.tool.title) has no reading \"\(condition.reading)\"")
+                }
+            }
+        }
         if file.type == .longHaul, (file.steps ?? []).count < 2 {
             throw ContentError.badJSON(json.path, "a long_haul level needs a \"steps\" list with at least two steps")
         }
@@ -120,7 +130,7 @@ struct ContentLibrary: Sendable {
         return Level(
             id: file.id, title: file.title, summary: file.summary ?? "", type: file.type, shell: shell,
             miles: file.miles, par: par, hints: file.hints ?? [], unlocks: file.unlocks,
-            timeLimit: file.timeLimit ?? 10, quiz: file.quiz, steps: file.steps,
+            timeLimit: file.timeLimit ?? 10, quiz: file.quiz, steps: file.steps, garage: file.garage,
             args: file.args ?? [], stdin: file.stdin ?? "", portable: file.portable ?? false,
             shellcheckAllow: file.shellcheckAllow ?? [], usesGlovebox: file.glovebox ?? false,
             dataBankFiles: file.dataBank ?? [],
@@ -209,6 +219,7 @@ private struct LevelFile: Decodable {
     let timeLimit: Double?
     let quiz: [QuizQuestion]?
     let steps: [LongHaulStep]?
+    let garage: GarageSpec?
     let args: [String]?
     let stdin: String?
     let portable: Bool?

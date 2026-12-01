@@ -132,7 +132,7 @@ __ez_fresh_run() {   # name stdin-text -- cmd…
   if [[ -f $EXITZERO_SYS/setup.sh ]]; then
     ( cd $d/work && /usr/bin/env -i $envs /opt/homebrew/bin/bash $EXITZERO_SYS/setup.sh ) </dev/null >/dev/null 2>&1 3>&-
   fi
-  ( cd $d/work && exec /usr/bin/perl -e 'setpgrp(0, 0); exec @ARGV or die "exec: $!\n"' /usr/bin/env -i $envs "$@" ) \
+  ( cd $d/work && exec /usr/bin/perl -e 'setpgrp(0, 0); $SIG{INT} = $SIG{QUIT} = "DEFAULT"; exec @ARGV or die "exec: $!\n"' /usr/bin/env -i $envs "$@" ) \
     < $d/stdin > $d/out 2> $d/err 3>&- &
   local pid=$! deadline=$(( EPOCHREALTIME + ${EXITZERO_TIME_LIMIT:-10} )) timed_out=0
   while kill -0 $pid 2>/dev/null; do

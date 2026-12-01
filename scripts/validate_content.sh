@@ -12,6 +12,8 @@
 #            starter does NOT pass (otherwise the level is free) and has no internal checks.
 #            `"portable": true`: the solution also passes under Bash 3.2.
 #            Bash solutions are ShellCheck-clean, except codes listed in `shellcheck_allow`.
+#            Terminal levels: solution.sh is the commands to type, one per line (run as a script,
+#            and given to the checks as the history); starter.sh is usually empty.
 #            Long Haul: two or more steps, and check.zsh has a `step N` for each.
 #            Quiz levels: every question has a prompt, two or more choices and a valid answer;
 #            Predict questions have code, which is run in the level's shell, and what it prints
@@ -154,6 +156,11 @@ for leg in $content/leg-*(N/); do
       continue
     fi
 
+    if [[ $type == garage ]]; then
+      $JQ -e '.garage | (.tool | type == "string") and ((.goals // []) | length > 0)' $lj >/dev/null 2>&1 \
+        || problem "a garage level needs a \"garage\" object with a tool and goals"
+    fi
+
     # Script-type levels.
     missing=0
     for f in starter.$ext solution.$ext check.zsh; do
@@ -181,6 +188,7 @@ for leg in $content/leg-*(N/); do
         --arg setup "$([[ -f $folder/setup.sh ]] && cat $folder/setup.sh)" \
         --slurpfile l $lj '{shell: $s, code: $c, checks: $k, args: ($l[0].args // []), stdin: ($l[0].stdin // ""),
           time_limit: ($l[0].time_limit // 10)}
+          + (if $l[0].type == "terminal" then {history: ($c | split("\n") | map(select(test("\\S"))))} else {} end)
           + (if $f == "" then {} else {files: $f} end) + (if $setup == "" then {} else {setup: $setup} end)'
     }
     describe_fails() {   # result

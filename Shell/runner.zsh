@@ -21,6 +21,14 @@
 #   output_limit  bytes kept of stdout and of stderr (the rest is drained and counted)  default 262144
 #   work_root     folder to make the run folder in                             default $TMPDIR
 #   keep          true to keep the run folder afterwards (for debugging)       default false
+#   mode          "script" (default): run `code` as a file and report, as described here.
+#                 "terminal": start a live shell (`<shell> -s`) in the sandbox that reads commands
+#                 from the runner's own stdin and writes straight to its stdout and stderr, until it
+#                 exits or the runner is stopped. SIGUSR1 to the runner sends SIGINT to everything
+#                 the shell has started, but not to the shell itself (Ctrl-C). No result.json. `code` and `args` are
+#                 ignored; there's no wall-clock limit (the app stops long commands itself), only
+#                 the process, file-size and a 10-minute CPU limit.
+#   history       terminal levels' Check: the commands typed, for expect_history (one per line)
 #   capture_files true to return the text of small files in the work folder after the run
 #                 (the app's file viewer)                                      default false
 #
@@ -163,6 +171,8 @@ output_limit=$(jfield '.output_limit // 262144')
 want_trace=$(jfield '.trace // false')
 keep=$(jfield '.keep // false')
 capture_files=$(jfield '.capture_files // false')
+mode=$(jfield '.mode // "script"')
+[[ $mode == (script|terminal) ]] || fail_early runner_error "Unknown mode \"$mode\" (use script or terminal)."
 fixtures=$(jfield '.files // ""')
 work_root=$(jfield '.work_root // ""')
 [[ -n $work_root ]] || work_root=${TMPDIR:-/tmp}
@@ -197,6 +207,7 @@ setup_text=$($JQ -r '.setup // empty' $job)
 check_text=$($JQ -r '.checks // empty' $job)
 [[ -n $check_text ]] && $JQ -j '.checks' $job > $run/sys/check.zsh
 cp $HERE/checks.zsh $run/sys/checks.zsh 2>/dev/null
+$JQ -e 'has("history")' $job >/dev/null 2>&1 && $JQ -r '.history[]' $job > $run/sys/history
 args=( "${(@f)$($JQ -r '(.args // [])[] | @json' $job)}" )
 args=( ${args:#} )
 typeset -a argv_list
@@ -250,7 +261,7 @@ run_sandboxed() {   # out-prefix stdin-file limit-seconds profile cwd [env…] -
     ulimit -u $process_limit 2>/dev/null
     ulimit -f $(( FILE_SIZE_LIMIT / 512 )) 2>/dev/null
     cd $cwd || exit 71
-    exec $PERL -e 'setpgrp(0, 0); exec @ARGV or die "exec: $!\n"' \
+    exec $PERL -e 'setpgrp(0, 0); $SIG{INT} = $SIG{QUIT} = "DEFAULT"; exec @ARGV or die "exec: $!\n"' \
       /usr/bin/env -i $base_env $envs $SANDBOX_EXEC -f $prof "$@" < $stdin_file > $fifo_o 2> $fifo_e
   ) &
   local pid=$!
@@ -337,6 +348,29 @@ case $shell_kind in
   bash|bash3) run_env+=( BASH_ENV=$run/sys/prelude.bash ) ;;
   zsh) run_env+=( ZDOTDIR=$run/sys/zdot ) ;;
 esac
+
+# A terminal level's live shell: commands arrive on our stdin; output goes straight back.
+if [[ $mode == terminal ]]; then
+  exec {term_in}<&0
+  (
+    ulimit -t 600 2>/dev/null
+    ulimit -u $process_limit 2>/dev/null
+    ulimit -f $(( FILE_SIZE_LIMIT / 512 )) 2>/dev/null
+    cd $run/work || exit 71
+    exec $PERL -e 'setpgrp(0, 0); $SIG{INT} = $SIG{QUIT} = "DEFAULT"; exec @ARGV or die "exec: $!\n"' \
+      /usr/bin/env -i $base_env $run_env $SANDBOX_EXEC -f $profile $shell_path -s
+  ) <&$term_in &
+  pid=$!
+  pgid=$pid
+  # Ctrl-C: SIGINT to everything the shell started, but not the shell itself (a shell reading
+  # commands from a pipe would quit on SIGINT, losing its variables and folder).
+  trap 'for p in $(/usr/bin/pgrep -g $pgid); do (( p != pgid )) && kill -INT $p 2>/dev/null; done' USR1
+  while kill -0 $pid 2>/dev/null && [[ ${$(/bin/ps -o stat= -p $pid 2>/dev/null)// /} != Z* ]]; do
+    wait $pid 2>/dev/null
+  done
+  exit 0
+fi
+
 run_sandboxed $run/meta/main $run/sys/stdin $time_limit $profile $run/work $run_env -- \
   $shell_path $run/sys/script.$ext "${argv_list[@]}"
 main_status=$r_status main_exit=$r_exit main_signal=$r_signal main_duration=$r_duration

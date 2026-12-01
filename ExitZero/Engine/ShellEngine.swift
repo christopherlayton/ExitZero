@@ -22,11 +22,15 @@ struct ShellJob: Encodable, Sendable {
     var keep = false
     /// Return the text of small files in the work folder (the Files tab's viewer).
     var captureFiles = false
+    /// "script" (the default) or "terminal" (a live shell; see `TerminalSession`).
+    var mode = "script"
+    /// Terminal levels' Check: the commands typed, for `expect_history`.
+    var history: [String]? = nil
 
     enum CodingKeys: String, CodingKey {
         case shell, shellPath = "shell_path", code, args, stdin, setup, files, checks
         case timeLimit = "time_limit", trace, outputLimit = "output_limit", keep
-        case captureFiles = "capture_files"
+        case captureFiles = "capture_files", mode, history
     }
 
     func encode(to encoder: Encoder) throws {
@@ -44,6 +48,8 @@ struct ShellJob: Encodable, Sendable {
         try c.encode(outputLimit, forKey: .outputLimit)
         try c.encode(keep, forKey: .keep)
         try c.encode(captureFiles, forKey: .captureFiles)
+        try c.encode(mode, forKey: .mode)
+        try c.encodeIfPresent(history, forKey: .history)
     }
 }
 
@@ -162,7 +168,7 @@ actor ShellEngine {
         }
     }
 
-    let runnerURL: URL
+    nonisolated let runnerURL: URL
 
     init(runnerURL: URL) throws {
         guard FileManager.default.isReadableFile(atPath: runnerURL.path) else {
