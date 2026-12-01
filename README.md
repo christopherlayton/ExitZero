@@ -95,9 +95,22 @@ When you first open the app, a short welcome tour checks that everything is in p
 to fix anything that's missing. If your shells live somewhere else, you can point Exit Zero at
 them in Settings.
 
+## Download
+
+The installer for the latest version is on the [Releases page](https://github.com/christopherlayton/ExitZero/releases/latest).
+
+The installer isn't signed or notarized by Apple, so macOS blocks it the first time. To install it:
+
+1. Double-click `ExitZero-<version>.pkg`. macOS says it can't verify it. Click **Done**.
+2. Open **System Settings ▸ Privacy & Security**, scroll down, and click **Open Anyway** next to
+   the message about ExitZero.
+3. Follow the installer. Exit Zero goes into your Applications folder.
+
+If you'd rather not do that, build it yourself instead.
+
 ## Build it
 
-There's no download yet, so you build Exit Zero yourself. You need Xcode with Swift 6 and
+You need Xcode with Swift 6 and
 [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`). The scripts expect
 Xcode at `/Applications/Xcode-beta.app`; change `DEVELOPER_DIR` in them if yours is elsewhere.
 
