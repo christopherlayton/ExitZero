@@ -49,6 +49,35 @@ struct Badge: Identifiable, Hashable, Sendable {
     static let quoteCanyonLegID = 3
     static let dotfileHarborLegID = 10
 
+    /// The run-based badges a clearing Check earned, from the code and what its run did.
+    ///
+    /// - First Pipe: the code joins commands with `|` (a real pipe, not `||`, not in a string or
+    ///   comment).
+    /// - Exit Zero: the script exited 0, and so did every run the checks did with other
+    ///   arguments (there must be at least one).
+    /// - Spaces in Filenames Survivor: one of those runs had an argument with a space in it, and
+    ///   all of them passed.
+    /// - Clean Inspection: a Long Haul cleared with a passing ShellCheck check.
+    /// - Any badge the level's checks asked for with `badge ID` (e.g. Safe Hands).
+    static func earnedFromRun(level: Level, code: String, result: ShellRunResult?) -> Set<String> {
+        var ids = Set<String>()
+        let ns = code as NSString
+        if ShellSyntax.tokens(in: code).contains(where: { $0.kind == .operator && ns.substring(with: $0.range) == "|" }) {
+            ids.insert("first-pipe")
+        }
+        guard let result else { return ids }
+        let rerunsOK = !result.reruns.isEmpty && result.reruns.allSatisfy { $0.status == "ok" && $0.exit == 0 }
+        if result.exitCode == 0, result.status == .ok, rerunsOK { ids.insert("exit-zero") }
+        if rerunsOK, result.reruns.contains(where: { $0.args.contains { $0.contains(" ") } }) {
+            ids.insert("spaces-survivor")
+        }
+        if level.type == .longHaul, result.checks.contains(where: { $0.passed && $0.label.hasPrefix("ShellCheck") }) {
+            ids.insert("clean-inspection")
+        }
+        for id in result.badges where Badge.named(id)?.fromRuns == true { ids.insert(id) }
+        return ids
+    }
+
     /// Night Driver's hours: from 22:00 up to (not including) 05:00, local time.
     static func isNight(_ date: Date, calendar: Calendar = .current) -> Bool {
         let hour = calendar.component(.hour, from: date)

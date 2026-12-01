@@ -174,7 +174,7 @@ final class LevelSession {
         lastRunWasCheck = check
         if let selected = selectedFile, !result.treeAfter.contains(where: { $0.path == selected }) { selectedFile = nil }
         if check {
-            recordCheck(result.checks, runFailed: Self.failed(result))
+            recordCheck(result.checks, runFailed: Self.failed(result), result: result)
             outputTab = .checks
         } else {
             recordRun(failed: Self.failed(result))
@@ -189,7 +189,7 @@ final class LevelSession {
     }
 
     /// Records a press of Check and its results. A pass records the clear.
-    func recordCheck(_ results: [CheckResult], runFailed: Bool = false) {
+    func recordCheck(_ results: [CheckResult], runFailed: Bool = false, result: ShellRunResult? = nil) {
         checkAttempts += 1
         model?.recordCheck()
         checks = results
@@ -202,8 +202,7 @@ final class LevelSession {
         let passed = !results.isEmpty && results.allSatisfy { $0.passed && $0.internal != true }
         if passed, let model {
             let score = self.score
-            let outcome = model.recordClear(level: level, score: score, code: code,
-                                            hadErrorThisAttempt: hadErrorThisAttempt || runFailed)
+            let outcome = model.recordClear(level: level, score: score, code: code, runResult: result)
             completion = Completion(score: score, outcome: outcome)
         }
     }
@@ -243,7 +242,7 @@ final class LevelSession {
     func finishQuiz() {
         guard quiz.finished, completion == nil, let model else { return }
         let score = self.score
-        let outcome = model.recordClear(level: level, score: score, code: "", hadErrorThisAttempt: false)
+        let outcome = model.recordClear(level: level, score: score)
         completion = Completion(score: score, outcome: outcome)
     }
 

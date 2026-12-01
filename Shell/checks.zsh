@@ -47,6 +47,11 @@
 #   expect_shellcheck_clean [--allow SC2086,SC2034]
 #                                  ShellCheck finds nothing (Bash levels only)
 #   check_that COMMAND…            passes when COMMAND succeeds (needs --label)
+#   badge ID                       if the level is cleared by this Check, award a run-based badge
+#                                  (e.g. `badge safe-hands` after checking a dry run came first)
+#
+# Every run_script also reports its arguments and exit status to the app (for the Exit Zero and
+# Spaces in Filenames Survivor badges); those records aren't checks.
 
 emulate -L zsh
 setopt extendedglob nonomatch
@@ -155,6 +160,15 @@ run_script() {
   done
   local shown=${(j: :)${(q-)args}}
   __ez_fresh_run "your script${shown:+ run with $shown}" "$stdin_text" -- $EXITZERO_SHELL $__ez_script "${args[@]}"
+  local argjson='[]'
+  (( $#args )) && argjson=$(printf '%s\0' "${args[@]}" | /usr/bin/jq -Rs 'split("\u0000") | .[:-1]')
+  /usr/bin/jq -cn --argjson args "$argjson" --arg status "$__ez_ctx_status" --arg exit "$__ez_ctx_exit" \
+    '{kind: "run", args: $args, status: $status, exit: (if $exit == "" then null else ($exit | tonumber) end)}' >&3
+}
+
+badge() {
+  [[ -n ${1-} ]] || { __ez_internal "badge" "badge needs a badge id"; return 0 }
+  /usr/bin/jq -cn --arg id "$1" '{kind: "badge", id: $id}' >&3
 }
 
 use_main_run() {

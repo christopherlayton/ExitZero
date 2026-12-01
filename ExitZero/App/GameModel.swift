@@ -138,8 +138,8 @@ final class GameModel {
         return true
     }
 
-    /// `code` and `hadErrorThisAttempt` are for the run-based badges (Step 5).
-    func recordClear(level: Level, score: StarScore, code: String = "", hadErrorThisAttempt: Bool = false) -> ClearOutcome {
+    /// `code` and `runResult` (the clearing Check's run) decide the run-based badges.
+    func recordClear(level: Level, score: StarScore, code: String = "", runResult: ShellRunResult? = nil) -> ClearOutcome {
         let date = now()
         let oldMiles = miles
         let oldRank = rank
@@ -158,6 +158,7 @@ final class GameModel {
 
         var newBadges: [Badge] = []
         let earned = Badge.earned(by: progress, legs: content, clearedAt: date)
+            .union(level.type.isQuiz ? [] : Badge.earnedFromRun(level: level, code: code, result: runResult))
         for badge in Badge.all where earned.contains(badge.id) {
             if let new = award(badge.id) { newBadges.append(new) }
         }

@@ -86,6 +86,13 @@ struct ShellRunResult: Decodable, Sendable {
         let target: String?
     }
 
+    /// One run of the learner's script that the checks did (`run_script`).
+    struct Rerun: Decodable, Hashable, Sendable {
+        let args: [String]
+        let status: String
+        let exit: Int?
+    }
+
     struct MockCall: Decodable, Hashable, Sendable {
         let cmd: String
         let args: [String]
@@ -111,6 +118,9 @@ struct ShellRunResult: Decodable, Sendable {
     let files: [String: String]
     let mocks: [MockCall]
     let checks: [CheckResult]
+    let reruns: [Rerun]
+    /// Badge ids the checks asked for (`badge ID` in check.zsh), awarded if the level is cleared.
+    let badges: [String]
     /// There were checks and every one passed, none of them internal.
     let passed: Bool
     let runFolder: String?
@@ -120,7 +130,7 @@ struct ShellRunResult: Decodable, Sendable {
         case stdoutBytes = "stdout_bytes", stderrBytes = "stderr_bytes"
         case stdoutTruncated = "stdout_truncated", stderrTruncated = "stderr_truncated"
         case interleaved, trace, state, treeBefore = "tree_before", treeAfter = "tree_after", files
-        case mocks, checks, passed, runFolder = "run_folder"
+        case mocks, checks, reruns, badges, passed, runFolder = "run_folder"
     }
 
     /// The shell ran to the end and exited 0.

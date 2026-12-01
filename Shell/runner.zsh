@@ -43,6 +43,8 @@
 #                 work folder before the code ran (after setup) and after
 #   mocks         [{cmd, args}] calls to the stand-in commands in mocks/
 #   checks        [{label, passed, message, step, internal}] (only when the job had checks)
+#   reruns        [{args, status, exit}] for each run_script the checks did
+#   badges        badge ids the checks asked for with `badge ID`
 #   passed        true when there were checks and every one passed with none internal
 #   run_folder    the run folder, when keep was true
 #
@@ -84,7 +86,7 @@ fail_early() {   # status message
   $JQ -n --arg s $1 --arg m $2 '{status: $s, message: $m, exit_code: null, signal: null, duration: 0,
       stdout: "", stderr: "", stdout_bytes: 0, stderr_bytes: 0, stdout_truncated: false,
       stderr_truncated: false, interleaved: [], trace: [], state: {skipped: true, reason: $m},
-      tree_before: [], tree_after: [], files: {}, mocks: [], checks: [], passed: false}' > $result
+      tree_before: [], tree_after: [], files: {}, mocks: [], checks: [], reruns: [], badges: [], passed: false}' > $result
   exit 0
 }
 
@@ -396,7 +398,7 @@ if [[ -f $run/sys/check.zsh ]]; then
   elif [[ -s $run/meta/check.err ]]; then
     $JQ -cn --arg m "check.zsh printed errors: $(head -c 600 $run/meta/check.err | sed "s|$run/sys/||g")" \
       '{label: "check.zsh ran cleanly", passed: false, message: $m, step: null, internal: true}' >> $run/meta/checks.jsonl
-  elif [[ ! -s $run/meta/checks.jsonl ]]; then
+  elif [[ $($JQ -s '[.[] | select(.kind == null)] | length' $run/meta/checks.jsonl 2>/dev/null) == 0 ]]; then
     $JQ -cn '{label: "check.zsh reported checks", passed: false, message: "check.zsh finished without reporting any checks.",
       step: null, internal: true}' >> $run/meta/checks.jsonl
   fi
@@ -445,7 +447,8 @@ $JQ -n \
   # Split stderr into lines, keeping each line ending, so trace lines can be lifted out.
   def lines_keep: [scan("[^\n]*\n|[^\n]+$")];
   ($err | short | lines_keep) as $err_lines
-  | ($checks | split("\n") | map(select(length > 0) | fromjson)) as $check_list
+  | ($checks | split("\n") | map(select(length > 0) | fromjson)) as $records
+  | ($records | map(select(.kind == null))) as $check_list
   | {
       status: $status,
       message: (if $message == "" then null else $message end),
@@ -464,6 +467,8 @@ $JQ -n \
       tree_before: $before[0], tree_after: $after[0], files: $files[0],
       mocks: $mocks[0],
       checks: $check_list,
+      reruns: ($records | map(select(.kind == "run") | del(.kind))),
+      badges: ($records | map(select(.kind == "badge") | .id) | unique),
       passed: ($has_checks and ($check_list | length > 0) and ($check_list | all(.passed and (.internal | not)))),
       run_folder: (if $run_folder == "" then null else $run_folder end)
     }' > $result.partial && mv $result.partial $result || fail_early runner_error "Couldn't write the result."
