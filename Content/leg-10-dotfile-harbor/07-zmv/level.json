@@ -1,0 +1,14 @@
+{
+  "id": "dotfile-harbor.zmv",
+  "title": "zmv",
+  "summary": "Rename many files at once with a pattern.",
+  "type": "script",
+  "shell": "zsh",
+  "miles": 90,
+  "par": 3,
+  "hints": [
+    "`autoload -Uz zmv` first (Mags's .zshrc does it).",
+    "In the pattern, `(…)` captures; in the new name, `$1`, `$2` are what was captured.",
+    "`zmv 'IMG_(*).JPG' '2019-$1.jpg'`, in single quotes so the shell leaves them for zmv."
+  ]
+}

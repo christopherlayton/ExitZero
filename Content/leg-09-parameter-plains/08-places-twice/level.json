@@ -1,0 +1,15 @@
+{
+  "id": "parameter-plains.places-twice",
+  "title": "Places, Twice or More",
+  "summary": "Count every place in an associative array.",
+  "type": "script",
+  "miles": 110,
+  "par": 3,
+  "files": "glovebox",
+  "hints": [
+    "`declare -A visits` makes an associative array: keys are text.",
+    "The place is what's after `YEAR - ` in `2019/2019 - Utah`: `${trip#*/* - }`.",
+    "`visits[$place]=$(( ${visits[$place]:-0} + 1 ))` counts. `\"${!visits[@]}\"` is every key.",
+    "Sort at the end: `| sort -k1,1nr -k2`."
+  ]
+}

@@ -7,7 +7,7 @@ import Testing
 struct Step12Tests {
     @Test func everyFinishedLegHasReviewCards() throws {
         let library = try ContentLibrary.loadBundled()
-        for leg in library.legs.prefix(9) {
+        for leg in library.legs.prefix(12) {
             #expect(leg.reviewCards.count >= 6, "\(leg.name) has \(leg.reviewCards.count) cards")
             let kinds = Set(leg.reviewCards.map(\.kind))
             #expect(kinds.contains(.fill), "\(leg.name) has no fill cards")

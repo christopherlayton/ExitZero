@@ -1,0 +1,13 @@
+{
+  "id": "parameter-plains.default-year",
+  "title": "A Default Year",
+  "summary": "${1:-2024}: an argument if given, a default if not.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`year=${1:-2024}`",
+    "`for trip in \"$year\"/*/; do … done`, then trim the `/` at the end and the year folder at the front."
+  ]
+}

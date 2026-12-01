@@ -1,0 +1,11 @@
+#!/bin/zsh -f
+# Exit Zero stand-in for `ps` (Shell/mocks/). The real ps is setuid, and setuid programs can't
+# run in the sandbox (nor can pgrep list processes there), so this one shows only what it can
+# know for certain: the shell that ran it (its parent) and itself. It says so on stderr.
+source ${0:h}/_log.zsh
+__mock_log ps "$@"
+printf '%5s %5s %-8s %s\n' PID PPID TIME CMD
+printf '%5d %5s %-8s %s\n' $PPID - 0:00.01 ${SHELL:t}
+printf '%5d %5d %-8s %s\n' $$ $PPID 0:00.00 "ps $*"
+print -u2 "(Exit Zero's ps is a stand-in: inside the sandbox it can only show the shell that ran it and itself. Use jobs -l, \$! and \$\$ to see your own processes.)"
+exit 0

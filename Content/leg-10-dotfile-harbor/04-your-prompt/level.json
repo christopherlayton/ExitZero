@@ -1,0 +1,13 @@
+{
+  "id": "dotfile-harbor.your-prompt",
+  "title": "Your Prompt",
+  "summary": "PROMPT with %1~ and %#.",
+  "type": "script",
+  "shell": "zsh",
+  "miles": 80,
+  "par": 2,
+  "hints": [
+    "`%1~` is the last part of the current folder; `%#` is `%` (or `#` for root).",
+    "Add `PROMPT='%1~ %# '` to ~/.zshrc, single quotes and the space at the end included."
+  ]
+}

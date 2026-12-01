@@ -1,0 +1,14 @@
+{
+  "id": "process-pines.stop-that-job",
+  "title": "Stop That Job",
+  "summary": "kill a background job, and read its status from wait.",
+  "type": "script",
+  "miles": 80,
+  "par": 2,
+  "time_limit": 5,
+  "hints": [
+    "`sleep 30 &` then `pid=$!`.",
+    "`kill \"$pid\"` sends TERM; `wait \"$pid\"` then returns the job's status.",
+    "Print `$?` straight after `wait`."
+  ]
+}

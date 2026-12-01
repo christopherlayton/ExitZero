@@ -1,0 +1,15 @@
+{
+  "id": "dotfile-harbor.newest-first",
+  "title": "Newest First",
+  "summary": "Every trip folder, newest first, with one glob.",
+  "type": "script",
+  "shell": "zsh",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`20*/*(/)` is every trip folder.",
+    "Add `On` for reverse name order: `20*/*(/On)`.",
+    "`print -rl -- …` prints one per line."
+  ]
+}

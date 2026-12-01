@@ -17,8 +17,8 @@ struct ContentLibraryTests {
     }
 
     @Test func legsZeroToTwoHaveTheirLevels() throws {
-        #expect(library.legs.prefix(9).map(\.levels.count) == [7, 11, 13, 11, 10, 10, 9, 9, 11])
-        let laterLegsEmpty = library.legs.dropFirst(9).allSatisfy { $0.levels.isEmpty }
+        #expect(library.legs.prefix(12).map(\.levels.count) == [7, 11, 13, 11, 10, 10, 9, 9, 11, 9, 8, 8])
+        let laterLegsEmpty = library.legs.dropFirst(12).allSatisfy { $0.levels.isEmpty }
         #expect(laterLegsEmpty)
         let driveway = try #require(library.legs.first)
         #expect(driveway.levels.prefix(3).map(\.type) == [.briefing, .script, .predict])
@@ -26,8 +26,8 @@ struct ContentLibraryTests {
         #expect(script.filesFolder?.lastPathComponent == "glovebox")   // "files": "glovebox"
         #expect(!script.checkCode.isEmpty)
         #expect(driveway.levels[2].par == 3)   // quiz par defaults to one answer per question
-        #expect(library.reviewCards.count == 78 + 68)   // 78 quiz questions plus 68 review.json cards
-        let postcards = library.legs.prefix(9).allSatisfy { $0.postcard != nil }
+        #expect(library.reviewCards.count == 104 + 89)   // 104 quiz questions plus 89 review.json cards
+        let postcards = library.legs.prefix(12).allSatisfy { $0.postcard != nil }
         #expect(postcards)
     }
 

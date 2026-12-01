@@ -18,7 +18,8 @@
 // the sandbox.
 //
 // History: Step 3 wrote the year, trip, README and scripts parts; Step 6 added receipts and
-// .campsites.txt (drawn after everything else, so the earlier parts didn't change).
+// .campsites.txt (drawn after everything else, so the earlier parts didn't change); Step 9 added
+// favourites/ and campsites.txt, Step 11 photo dates, Step 13 laptop/ (Mags's dotfiles).
 //
 // Only Foundation is used. Places are real; Mags and her trips are made up.
 import Foundation
@@ -296,5 +297,41 @@ for _ in 0..<needed {
     photoCounter += 1
     try write("\(busiestTrip.folder)/photos/IMG_\(n).JPG", "not really a photo: \(busiestTrip.place) \(busiestTrip.year) #\(n)\nTaken: \(busiestDate)\n")
 }
+
+// MARK: - Step 13: Mags's dotfiles for Dotfile Harbor
+// Copied from her laptop into laptop/. Fixed text, no randomness, so nothing above changes.
+// (The drive was mounted at ~/Drive on the laptop; `home` points at her last Big Sur trip.)
+try write("laptop/.zshenv", """
+    # Read by every zsh, scripts too. Keep it short.
+    export EDITOR=nano
+    export DRIVE="$HOME/Drive"
+
+    """)
+try write("laptop/.zprofile", """
+    # Login shells only: on a Mac, every new Terminal window.
+    path=(/opt/homebrew/bin $path)
+
+    """)
+try write("laptop/.zshrc", """
+    # Interactive shells. Mags, 2024. If you're reading this, the van is yours.
+    setopt AUTO_CD            # type a folder's name to go there
+    setopt HIST_IGNORE_DUPS
+    HISTSIZE=5000
+    PROMPT='%F{yellow}%1~%f %# '
+
+    alias ll='ls -lhG'
+    alias drive='cd "$DRIVE"'
+    alias trips='ls -d "$DRIVE"/*/*/'
+    alias home='cd "$DRIVE/2024/2024 - Big Sur"'
+
+    autoload -Uz zmv
+
+    """)
+try write("laptop/.bash_profile", """
+    # From before the Mac switched to zsh (2019). Bash read this one at login.
+    export PS1='\\W \\$ '
+    alias ll='ls -lh'
+
+    """)
 
 print("Wrote the glovebox drive (seed \(seed), \(years.count) years) to \(output.path)")

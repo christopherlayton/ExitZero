@@ -1,0 +1,53 @@
+{
+  "id": "parameter-plains.parameter-expansion",
+  "title": "Parameter Expansion",
+  "summary": "Defaults, lengths, and trimming a name from either end.",
+  "type": "briefing",
+  "miles": 30,
+  "hints": [
+    "`#` trims from the front, `%` from the back; doubled, they trim as much as they can.",
+    "`${var:-word}` uses word when var is unset *or empty*."
+  ],
+  "quiz": [
+    {
+      "prompt": "`trip` is set but empty. What does `\"${trip:-Nowhere}\"` give?",
+      "choices": [
+        "Nowhere",
+        "An empty string",
+        "An error"
+      ],
+      "answer": 0,
+      "explain": "With the colon, `:-` steps in for unset *and* empty. Without it, `${trip-Nowhere}` steps in only when trip is unset, so here it would give the empty string."
+    },
+    {
+      "prompt": "`f=photo.final.jpg`. What is `${f%.*}`?",
+      "choices": [
+        "photo.final",
+        "photo",
+        "jpg"
+      ],
+      "answer": 0,
+      "explain": "`%` removes the *shortest* match of `.*` from the end, which is `.jpg`. `${f%%.*}` removes the longest (`.final.jpg`), leaving `photo`."
+    },
+    {
+      "prompt": "`town=Kanab`. What is `${#town}`?",
+      "choices": [
+        "5",
+        "1",
+        "Kanab"
+      ],
+      "answer": 0,
+      "explain": "`${#var}` is the length in characters."
+    },
+    {
+      "prompt": "`p=2019/2019 - Utah/photos`. Which gives `photos`?",
+      "choices": [
+        "${p##*/}",
+        "${p#*/}",
+        "${p%/*}"
+      ],
+      "answer": 0,
+      "explain": "`##*/` removes the longest match of `*/` from the front, everything up to the last `/`: like `basename`, with no new process. `${p%/*}` is the `dirname` half: `2019/2019 - Utah`."
+    }
+  ]
+}

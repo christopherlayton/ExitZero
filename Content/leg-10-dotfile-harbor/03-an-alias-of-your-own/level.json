@@ -1,0 +1,15 @@
+{
+  "id": "dotfile-harbor.an-alias-of-your-own",
+  "title": "An Alias of Your Own",
+  "summary": "Add an alias to ~/.zshrc, quoting it right.",
+  "type": "script",
+  "shell": "zsh",
+  "miles": 90,
+  "par": 3,
+  "files": "glovebox",
+  "hints": [
+    "Append a line with `>>`: `print -r -- \"…\" >> ~/.zshrc`.",
+    "The line to add is `alias trips='ls -d 20*/*/'`. Wrap it in double quotes so the single quotes go into the file.",
+    "If the glob isn't quoted inside the alias, it's expanded when .zshrc runs, not when you type `trips`."
+  ]
+}

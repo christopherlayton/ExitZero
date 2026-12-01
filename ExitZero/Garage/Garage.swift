@@ -11,6 +11,9 @@ enum GarageTool: String, Sendable, Codable, CaseIterable, Identifiable {
     case redirectionPlumbing = "redirection_plumbing"
     case exitCodeJunction = "exit_code_junction"
     case regexRoadSigns = "regex_road_signs"
+    case processTree = "process_tree"
+    case pathFinder = "path_finder"
+    case cronClock = "cron_clock"
 
     var id: Self { self }
 
@@ -23,6 +26,9 @@ enum GarageTool: String, Sendable, Codable, CaseIterable, Identifiable {
         case .redirectionPlumbing: "Redirection Plumbing"
         case .exitCodeJunction: "Exit Code Junction"
         case .regexRoadSigns: "Regex Road Signs"
+        case .processTree: "Process Tree"
+        case .pathFinder: "PATH Finder"
+        case .cronClock: "Cron Clock"
         }
     }
 
@@ -35,6 +41,9 @@ enum GarageTool: String, Sendable, Codable, CaseIterable, Identifiable {
         case .redirectionPlumbing: "drop"
         case .exitCodeJunction: "arrow.triangle.branch"
         case .regexRoadSigns: "textformat.abc"
+        case .processTree: "point.3.connected.trianglepath.dotted"
+        case .pathFinder: "signpost.right"
+        case .cronClock: "clock"
         }
     }
 
@@ -47,6 +56,9 @@ enum GarageTool: String, Sendable, Codable, CaseIterable, Identifiable {
         case .redirectionPlumbing: "Reroute stdout and stderr one redirection at a time, and see where each ends up."
         case .exitCodeJunction: "Drive an exit status through &&, || and ;, with or without set -e."
         case .regexRoadSigns: "Test a pattern against lines with grep, grep -E or zsh, matches highlighted."
+        case .processTree: "Subshells, child shells, pipes and jobs: see which process holds which variable."
+        case .pathFinder: "How a command name is found: alias, function, builtin, then $PATH in order."
+        case .cronClock: "A cron line and a launchd schedule side by side, with the next ten runs."
         }
     }
 
@@ -108,6 +120,38 @@ enum GarageTool: String, Sendable, Codable, CaseIterable, Identifiable {
             "bre": "1 in grep (basic) mode",
             "zsh": "1 in zsh pattern mode",
             "error": "1 when the tool reported an error",
+        ]
+        case .processTree: [
+            "processes": "processes started besides the main shell",
+            "subshells": "subshells started (( ), Bash pipes, & jobs)",
+            "children": "child shells started (a new bash or zsh)",
+            "exported": "variables the main shell exports",
+            "shows": "echo lines",
+            "change_lost": "1 when an echo shows that a change made in a subshell or child didn't come back",
+            "change_kept": "1 when a change made inside a zsh pipe's last part was still there afterwards",
+            "child_saw_export": "1 when a child shell printed a variable its parent exported",
+            "child_missed_var": "1 when a child shell didn't see a variable its parent set but didn't export",
+            "zsh": "1 when the shell is zsh",
+            "shell_agrees": "1 when the real shell, asked, printed the same lines",
+        ]
+        case .pathFinder: [
+            "found": "1 when the name means something",
+            "kind": "what runs: 1 alias, 2 keyword, 3 function, 4 builtin, 5 a file in $PATH, 0 not found",
+            "candidates": "things the name could mean (type -a)",
+            "shadowed": "1 when more than one thing has the name",
+            "first_folder": "which $PATH folder the file that runs is in (1 = first), 0 if not a file",
+            "runs_from_system": "1 when the file that runs is one of macOS's own (/usr/bin, /bin, /usr/sbin, /sbin)",
+            "path_folders": "folders in $PATH",
+            "bash_agrees": "1 when real Bash's type -a, asked, agreed",
+        ]
+        case .cronClock: [
+            "valid": "1 when the line is a valid schedule",
+            "runs_per_week": "runs in the next seven days",
+            "weekdays": "different weekdays it runs on in the next seven days",
+            "hour": "the hour, when there's exactly one (else -1)",
+            "minute": "the minute, when there's exactly one (else -1)",
+            "launchd_entries": "dictionaries launchd's StartCalendarInterval needs",
+            "uses_step": "1 when the line uses a /step",
         ]
         }
     }

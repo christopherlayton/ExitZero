@@ -1,0 +1,14 @@
+{
+  "id": "process-pines.side-by-side",
+  "title": "Side by Side",
+  "summary": "Two counts in the background, then wait.",
+  "type": "script",
+  "miles": 90,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "End a command with `&` to start it in the background.",
+    "Each count writes to its own file: `… > 2009.count &`.",
+    "`wait` with no arguments waits for every background job."
+  ]
+}

@@ -238,6 +238,7 @@ process_limit=$(( current_processes + EXTRA_PROCESSES ))
 base_env=(
   PATH=$run/sys/mocks:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin
   HOME=$run/home TMPDIR=$run/home/tmp USER=${USER:-driver} LOGNAME=${USER:-driver}
+  TMPPREFIX=$run/home/tmp/zsh   # zsh's here-documents and =(…) go here, not /tmp (blocked)
   LANG=en_US.UTF-8 TERM=dumb SHELL=$shell_path
   EXITZERO_RUN=$run EXITZERO_MOCK_LOG=$run/home/.exitzero/mocks.log
 )

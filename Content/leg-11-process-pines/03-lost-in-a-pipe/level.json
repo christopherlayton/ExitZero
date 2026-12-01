@@ -1,0 +1,13 @@
+{
+  "id": "process-pines.lost-in-a-pipe",
+  "title": "Lost in a Pipe",
+  "summary": "Why `| while read` forgets its count, and the fix.",
+  "type": "breakdown",
+  "miles": 80,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "In Bash the `while` loop after `|` runs in a subshell, so its `count` vanishes when it ends.",
+    "Feed the loop from the end instead: `done < <(grep -v '^#' campsites.txt)`."
+  ]
+}

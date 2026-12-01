@@ -1,0 +1,15 @@
+{
+  "id": "parameter-plains.bash-three-two",
+  "title": "No declare -A in 3.2",
+  "summary": "Make the visits count run on macOS's /bin/bash 3.2.",
+  "type": "breakdown",
+  "shell": "bash3",
+  "miles": 90,
+  "par": 3,
+  "files": "glovebox",
+  "hints": [
+    "Bash 3.2 has no associative arrays: `declare -A` is an invalid option there.",
+    "Print one place per line, then `sort | uniq -c` counts them.",
+    "`uniq -c` pads the count with spaces; `while read -r count place` reads them back neatly."
+  ]
+}

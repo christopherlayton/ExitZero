@@ -1,0 +1,85 @@
+{
+  "cards": [
+    {
+      "id": "pines/background",
+      "level": "process-pines.processes",
+      "type": "fill",
+      "prompt": "Start the sleep in the background, so the script carries on.",
+      "code": "sleep 30 ___",
+      "answers": [
+        "&"
+      ],
+      "explain": "& starts a command and moves on at once; $! holds its process ID."
+    },
+    {
+      "id": "pines/wait",
+      "level": "process-pines.side-by-side",
+      "type": "fill",
+      "prompt": "Wait until every background job has finished.",
+      "code": "___",
+      "answers": [
+        "wait"
+      ],
+      "explain": "wait with no arguments waits for all of them; wait PID waits for one and returns its status."
+    },
+    {
+      "id": "pines/export",
+      "level": "process-pines.process-tree",
+      "type": "fill",
+      "prompt": "Make TRIP visible to the programs this script starts.",
+      "code": "___ TRIP=Utah",
+      "answers": [
+        "export"
+      ],
+      "explain": "Child programs get copies of exported variables only, and nothing they change comes back."
+    },
+    {
+      "id": "pines/subshell-cd",
+      "level": "process-pines.processes",
+      "type": "concept",
+      "prompt": "A script runs ( cd /tmp ) and then pwd. What does pwd print?",
+      "choices": [
+        "The folder it was already in",
+        "/tmp",
+        "An error"
+      ],
+      "answer": 0,
+      "explain": "( … ) is a subshell: a copy of the shell in a new process. Its cd changes only the copy."
+    },
+    {
+      "id": "pines/procsub",
+      "level": "process-pines.lost-in-a-pipe",
+      "type": "fill",
+      "prompt": "Feed the loop the lines that aren't comments, without a pipe, so count survives.",
+      "code": "count=0\nwhile IFS= read -r _; do count=$((count + 1)); done < ___",
+      "answers": [
+        "<(grep -v '^#' campsites.txt)"
+      ],
+      "explain": "In Bash the parts of a pipe are subshells. < <(command) feeds the loop while it runs in the main shell."
+    },
+    {
+      "id": "pines/pipefail",
+      "level": "process-pines.pipeline-status",
+      "type": "fill",
+      "prompt": "Make a pipeline fail when any part of it fails.",
+      "code": "set -o ___",
+      "answers": [
+        "pipefail"
+      ],
+      "explain": "Without it, a pipeline's status is only its last command's."
+    },
+    {
+      "id": "pines/143",
+      "level": "process-pines.stop-that-job",
+      "type": "concept",
+      "prompt": "A background job is stopped with kill (TERM, signal 15). What status does wait return?",
+      "choices": [
+        "143",
+        "15",
+        "1"
+      ],
+      "answer": 0,
+      "explain": "A process ended by a signal exits with 128 + the signal's number: 143 for TERM, 130 for Ctrl-C (INT)."
+    }
+  ]
+}

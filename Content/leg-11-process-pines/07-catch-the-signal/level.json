@@ -1,0 +1,12 @@
+{
+  "id": "process-pines.catch-the-signal",
+  "title": "Catch the Signal",
+  "summary": "trap TERM, then send it to yourself.",
+  "type": "script",
+  "miles": 80,
+  "par": 2,
+  "hints": [
+    "`trap 'echo \"Packing up\"; exit 0' TERM` sets what happens on TERM.",
+    "`kill -TERM $$` sends TERM to the script itself."
+  ]
+}

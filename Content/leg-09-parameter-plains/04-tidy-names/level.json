@@ -1,0 +1,12 @@
+{
+  "id": "parameter-plains.tidy-names",
+  "title": "Tidy Names",
+  "summary": "Lower case and dashes, with ${f,,} and ${f// /-}.",
+  "type": "script",
+  "miles": 80,
+  "par": 2,
+  "hints": [
+    "`${name,,}` is the lower-case version (Bash 4 and later).",
+    "`${name// /-}` replaces every space with `-`; one `/` would replace only the first."
+  ]
+}

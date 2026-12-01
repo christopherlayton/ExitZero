@@ -1,0 +1,13 @@
+{
+  "id": "parameter-plains.name-and-extension",
+  "title": "Name, No Extension",
+  "summary": "Strip the folder and the extension with ${f##*/} and ${f%.*}.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "hints": [
+    "`for f in drafts/*; do … done` gives `drafts/NAME`.",
+    "`name=${f##*/}` drops the folder; `${name%.*}` drops the last extension.",
+    "A name with no dot comes through `%.*` unchanged."
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "process-pines.process-tree",
+  "title": "In the Process Tree",
+  "summary": "Subshells, child shells and export, drawn as a tree.",
+  "type": "garage",
+  "miles": 90,
+  "par": 2,
+  "garage": {
+    "tool": "process_tree",
+    "goals": [
+      {
+        "text": "Make a child shell miss a variable its parent set",
+        "detail": "Set it, don't export it, open a child shell, echo it.",
+        "when": [
+          {
+            "reading": "child_missed_var",
+            "equals": 1
+          }
+        ]
+      },
+      {
+        "text": "Export it, and have the child see it",
+        "when": [
+          {
+            "reading": "child_saw_export",
+            "equals": 1
+          }
+        ]
+      },
+      {
+        "text": "Keep a change made inside a pipe",
+        "detail": "In Bash it's lost. Which shell runs the last part of a pipe in the same process?",
+        "when": [
+          {
+            "reading": "change_kept",
+            "equals": 1
+          }
+        ]
+      },
+      {
+        "text": "Build a tree with two processes or more and ask the real shell",
+        "when": [
+          {
+            "reading": "processes",
+            "min": 2
+          },
+          {
+            "reading": "shell_agrees",
+            "equals": 1
+          }
+        ]
+      }
+    ]
+  },
+  "shellcheck_allow": [
+    "SC2016"
+  ],
+  "hints": [
+    "`export TRIP=Utah`",
+    "`bash -c 'echo \"$TRIP\"'`: single quotes, so the child expands `$TRIP`, not this script."
+  ]
+}

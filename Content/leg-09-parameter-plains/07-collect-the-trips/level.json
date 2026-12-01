@@ -1,0 +1,13 @@
+{
+  "id": "parameter-plains.collect-the-trips",
+  "title": "Collect the Trips",
+  "summary": "A glob into an array: count, first and last.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`trips=( 20*/*/ )` fills an array from a glob.",
+    "`${#trips[@]}`, `${trips[0]}`, `${trips[-1]}`; then trim the `/` with `%/`."
+  ]
+}

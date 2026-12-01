@@ -1,0 +1,46 @@
+{
+  "id": "process-pines.pipeline-status",
+  "title": "A Pipeline's Status",
+  "summary": "Predict $?, pipefail and PIPESTATUS.",
+  "type": "predict",
+  "miles": 50,
+  "hints": [
+    "A pipeline's status is its last command's, unless pipefail is on.",
+    "`PIPESTATUS` holds every part's status."
+  ],
+  "quiz": [
+    {
+      "prompt": "What does this print?",
+      "code": "false | true\necho $?",
+      "choices": [
+        "0",
+        "1",
+        "0 1"
+      ],
+      "answer": 0,
+      "explain": "A pipeline's exit status is the last command's, so the failure in the middle is hidden."
+    },
+    {
+      "prompt": "And with pipefail?",
+      "code": "set -o pipefail\nfalse | true\necho $?",
+      "choices": [
+        "1",
+        "0",
+        "141"
+      ],
+      "answer": 0,
+      "explain": "With `pipefail`, the status is the last command that failed (or 0 if none did). That's why strict mode includes it."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "true | false | true\necho \"${PIPESTATUS[@]}\"",
+      "choices": [
+        "0 1 0",
+        "0",
+        "1"
+      ],
+      "answer": 0,
+      "explain": "Bash's `PIPESTATUS` array holds the status of every part of the last pipeline. (zsh calls it `pipestatus`, in lower case.)"
+    }
+  ]
+}

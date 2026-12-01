@@ -1,0 +1,54 @@
+{
+  "id": "dotfile-harbor.startup-files",
+  "title": "Startup Files",
+  "summary": "Which dotfile runs when, in zsh and in Bash.",
+  "type": "briefing",
+  "shell": "zsh",
+  "miles": 30,
+  "hints": [
+    "Login shells read the profile files; interactive shells read the rc files.",
+    "On a Mac, every new Terminal window is a login shell."
+  ],
+  "quiz": [
+    {
+      "prompt": "Which file does *every* zsh read, even one running a script?",
+      "choices": [
+        "~/.zshenv",
+        "~/.zshrc",
+        "~/.zprofile"
+      ],
+      "answer": 0,
+      "explain": "`.zshenv` is read by every zsh, so keep it small: settings a script would need too, like `EDITOR` or `PATH`. Nothing that prints."
+    },
+    {
+      "prompt": "You open a new Terminal window on a Mac. Which of Mags's zsh files run, in order?",
+      "choices": [
+        ".zshenv, .zprofile, .zshrc",
+        "only .zshrc",
+        ".zshrc, .zprofile"
+      ],
+      "answer": 0,
+      "explain": "Terminal starts a *login* shell that is also *interactive*, so zsh reads .zshenv, then .zprofile (login), then .zshrc (interactive), then .zlogin if there is one."
+    },
+    {
+      "prompt": "Where should an alias go so you have it at every prompt?",
+      "choices": [
+        "~/.zshrc",
+        "~/.zshenv",
+        "~/.zprofile"
+      ],
+      "answer": 0,
+      "explain": "Aliases, the prompt and `setopt`s are for typing at, so they go in .zshrc, which every interactive shell reads."
+    },
+    {
+      "prompt": "In Bash, a login shell reads ~/.bash_profile. What does an interactive Bash that isn't a login shell read?",
+      "choices": [
+        "~/.bashrc",
+        "~/.bash_profile",
+        "~/.profile"
+      ],
+      "answer": 0,
+      "explain": "Non-login interactive Bash reads .bashrc. That's why so many .bash_profile files end with `source ~/.bashrc`."
+    }
+  ]
+}

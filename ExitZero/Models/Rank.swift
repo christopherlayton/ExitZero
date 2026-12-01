@@ -28,7 +28,7 @@ enum Rank: Int, CaseIterable, Comparable, Sendable {
         case .driver: 2300         // about the end of Pipeline Pass (2,480 with every star)
         case .mechanic: 4900       // about the end of Fork Junction (5,200 with every star)
         case .roadCaptain: 7400    // about the end of the Sed & Awk Badlands (7,840 with every star)
-        case .shellNomad: 15000    // provisional
+        case .shellNomad: 15000    // provisional (Legs 0–11 hold 10,180 with every star; Legs 12–13 arrive in Step 14)
         }
     }
 

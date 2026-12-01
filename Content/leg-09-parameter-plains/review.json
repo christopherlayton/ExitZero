@@ -1,0 +1,86 @@
+{
+  "cards": [
+    {
+      "id": "plains/no-ext",
+      "level": "parameter-plains.name-and-extension",
+      "type": "fill",
+      "prompt": "Print $f without its last extension.",
+      "code": "echo \"${f___}\"",
+      "answers": [
+        "%.*"
+      ],
+      "explain": "% trims the shortest match from the end; %% the longest."
+    },
+    {
+      "id": "plains/last-part",
+      "level": "parameter-plains.name-and-extension",
+      "type": "fill",
+      "prompt": "Print only the last part of the path in $f, like basename.",
+      "code": "echo \"${f___}\"",
+      "answers": [
+        "##*/"
+      ],
+      "explain": "## trims the longest match of */ from the front: everything up to the last slash."
+    },
+    {
+      "id": "plains/default",
+      "level": "parameter-plains.default-year",
+      "type": "fill",
+      "prompt": "Use the first argument, or 2024 if it's missing or empty.",
+      "code": "year=${1___}",
+      "answers": [
+        ":-2024"
+      ],
+      "explain": "With the colon, :- also steps in for an empty value; without it, only for an unset one."
+    },
+    {
+      "id": "plains/replace-all",
+      "level": "parameter-plains.tidy-names",
+      "type": "fill",
+      "prompt": "Turn every space in $name into a dash.",
+      "code": "echo \"${name___}\"",
+      "answers": [
+        "// /-"
+      ],
+      "explain": "${var//old/new} replaces every match; one slash replaces only the first."
+    },
+    {
+      "id": "plains/index",
+      "level": "parameter-plains.indexed-arrays",
+      "type": "concept",
+      "prompt": "In Bash, after a=(x y z), what is ${a[1]}?",
+      "choices": [
+        "y",
+        "x",
+        "z"
+      ],
+      "answer": 0,
+      "explain": "Bash arrays count from 0. In zsh, $a[1] is x: zsh counts from 1."
+    },
+    {
+      "id": "plains/count",
+      "level": "parameter-plains.collect-the-trips",
+      "type": "fill",
+      "prompt": "Print how many elements the Bash array trips has.",
+      "code": "echo \"___\"",
+      "answers": [
+        "${#trips[@]}"
+      ],
+      "explain": "${#array[@]} counts elements; ${#var} is a string's length."
+    },
+    {
+      "id": "plains/bash32",
+      "level": "parameter-plains.bash-three-two",
+      "type": "concept",
+      "prompt": "Which of these works in macOS's /bin/bash 3.2?",
+      "choices": [
+        "sort | uniq -c",
+        "declare -A",
+        "${name,,}",
+        "mapfile"
+      ],
+      "answer": 0,
+      "explain": "Associative arrays, case changes and mapfile all arrived in Bash 4. Pipelines work everywhere."
+    }
+  ]
+}

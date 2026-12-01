@@ -62,6 +62,15 @@ struct GarageToolStage: View {
                     } else if let model = session.regexRoadSigns {
                         RegexRoadSignsView(model: model)
                             .onChange(of: ReadingsKey(model.readings), initial: true) { _, key in feed(key.readings) }
+                    } else if let model = session.processTree {
+                        ProcessTreeView(model: model)
+                            .onChange(of: ReadingsKey(model.readings), initial: true) { _, key in feed(key.readings) }
+                    } else if let model = session.pathFinder {
+                        PathFinderView(model: model)
+                            .onChange(of: ReadingsKey(model.readings), initial: true) { _, key in feed(key.readings) }
+                    } else if let model = session.cronClock {
+                        CronClockView(model: model)
+                            .onChange(of: ReadingsKey(model.readings), initial: true) { _, key in feed(key.readings) }
                     }
                 }
                 .padding(18)

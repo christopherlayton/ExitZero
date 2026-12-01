@@ -1,0 +1,91 @@
+{
+  "cards": [
+    {
+      "id": "harbor/zshrc",
+      "level": "dotfile-harbor.startup-files",
+      "type": "concept",
+      "prompt": "Where do aliases and your prompt belong?",
+      "choices": [
+        "~/.zshrc",
+        "~/.zshenv",
+        "~/.zprofile"
+      ],
+      "answer": 0,
+      "explain": "Every interactive zsh reads .zshrc. .zshenv is read even by scripts, so keep it small."
+    },
+    {
+      "id": "harbor/zshenv",
+      "level": "dotfile-harbor.startup-files",
+      "type": "concept",
+      "prompt": "Which file does every zsh read, scripts included?",
+      "choices": [
+        "~/.zshenv",
+        "~/.zshrc",
+        "~/.zlogin"
+      ],
+      "answer": 0,
+      "explain": "Login shells add .zprofile and .zlogin; interactive ones add .zshrc."
+    },
+    {
+      "id": "harbor/source",
+      "level": "dotfile-harbor.her-zshrc",
+      "type": "fill",
+      "prompt": "Run laptop/.zshrc in this shell, so its aliases stay defined.",
+      "code": "___ laptop/.zshrc",
+      "answers": [
+        "source",
+        "."
+      ],
+      "explain": "source (or .) runs a file in the current shell. Running it as a program would define everything in a shell that then ends.",
+      "shell": "zsh"
+    },
+    {
+      "id": "harbor/dirs",
+      "level": "dotfile-harbor.glob-qualifiers",
+      "type": "fill",
+      "prompt": "List only the folders here, with a zsh glob qualifier.",
+      "code": "print -l *___",
+      "answers": [
+        "(/)"
+      ],
+      "explain": "(/) keeps folders and (.) plain files.",
+      "shell": "zsh"
+    },
+    {
+      "id": "harbor/zmv",
+      "level": "dotfile-harbor.zmv",
+      "type": "fill",
+      "prompt": "Rename every .jpeg to .jpg with zmv.",
+      "code": "zmv '(*).jpeg' '___'",
+      "answers": [
+        "$1.jpg"
+      ],
+      "explain": "The brackets capture, and $1 puts the captured text in the new name. Single quotes leave both for zmv to read.",
+      "shell": "zsh"
+    },
+    {
+      "id": "harbor/type-a",
+      "level": "dotfile-harbor.path-finder",
+      "type": "fill",
+      "prompt": "List everything python3 could mean, in the order Bash tries them.",
+      "code": "type ___ python3",
+      "answers": [
+        "-a"
+      ],
+      "explain": "type -a lists aliases, keywords, functions, builtins and every file in $PATH; the first is what runs."
+    },
+    {
+      "id": "harbor/path-order",
+      "level": "dotfile-harbor.path-finder",
+      "type": "concept",
+      "prompt": "Two folders in $PATH both hold python3. Which one runs?",
+      "choices": [
+        "The one in the folder that comes first in $PATH",
+        "The newer one",
+        "The one in /usr/bin"
+      ],
+      "answer": 0,
+      "explain": "PATH is searched left to right, and the first match wins. That's how Homebrew's tools win over macOS's own."
+    }
+  ]
+}

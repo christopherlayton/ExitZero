@@ -1,16 +1,10 @@
 import SwiftUI
 
-/// The Garage: the interactive tools, free to play with. Built tools open; the rest arrive in
-/// Steps 10 and 13. Garage *levels* (with goals) are stops on the Road Atlas.
+/// The Garage: the interactive tools, free to play with. Garage *levels* (with goals) are stops
+/// on the Road Atlas.
 struct GarageView: View {
     @Environment(GameModel.self) private var model
     @State private var open: GarageTool?
-
-    private let comingLater: [(name: String, symbol: String, detail: String)] = [
-        ("Process Tree", "point.3.connected.trianglepath.dotted", "Subshells, pipes and jobs, and who holds which variable."),
-        ("PATH Finder", "signpost.right", "How a command name is found: alias, function, builtin, $PATH."),
-        ("Cron Clock", "clock", "A cron line and a launchd schedule side by side, with the next runs."),
-    ]
 
     var body: some View {
         ZStack {
@@ -46,9 +40,6 @@ struct GarageView: View {
                                     card(tool.title, tool.symbol, tool.blurb, ready: true)
                                 }
                                 .buttonStyle(.plain)
-                            }
-                            ForEach(comingLater, id: \.name) { tool in
-                                card(tool.name, tool.symbol, tool.detail, ready: false)
                             }
                         }
                     }
@@ -90,6 +81,9 @@ private struct FreePlayTool: View {
     @State private var plumbing = RedirectionPlumbingModel(settings: GarageSettings())
     @State private var junction = ExitCodeJunctionModel(settings: GarageSettings())
     @State private var regex: RegexRoadSignsModel
+    @State private var processTree: ProcessTreeModel
+    @State private var pathFinder: PathFinderModel
+    @State private var cron = CronClockModel(settings: GarageSettings())
 
     init(tool: GarageTool, engine: ShellEngine?, glovebox: URL?) {
         self.tool = tool
@@ -97,6 +91,8 @@ private struct FreePlayTool: View {
         _pipeline = State(initialValue: PipelineGarageModel(settings: GarageSettings(), engine: engine, files: glovebox))
         _glob = State(initialValue: GlobGardenModel(settings: GarageSettings(), engine: engine))
         _regex = State(initialValue: RegexRoadSignsModel(settings: GarageSettings(), engine: engine))
+        _processTree = State(initialValue: ProcessTreeModel(settings: GarageSettings(), engine: engine))
+        _pathFinder = State(initialValue: PathFinderModel(settings: GarageSettings(), engine: engine))
     }
 
     var body: some View {
@@ -108,6 +104,9 @@ private struct FreePlayTool: View {
         case .redirectionPlumbing: RedirectionPlumbingView(model: plumbing)
         case .exitCodeJunction: ExitCodeJunctionView(model: junction)
         case .regexRoadSigns: RegexRoadSignsView(model: regex)
+        case .processTree: ProcessTreeView(model: processTree)
+        case .pathFinder: PathFinderView(model: pathFinder)
+        case .cronClock: CronClockView(model: cron)
         }
     }
 }

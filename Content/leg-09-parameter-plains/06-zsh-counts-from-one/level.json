@@ -1,0 +1,47 @@
+{
+  "id": "parameter-plains.zsh-counts-from-one",
+  "title": "zsh Counts from One",
+  "summary": "Predict the same arrays in zsh.",
+  "type": "predict",
+  "shell": "zsh",
+  "miles": 50,
+  "hints": [
+    "zsh arrays start at 1.",
+    "zsh doesn't split an unquoted variable's value."
+  ],
+  "quiz": [
+    {
+      "prompt": "What does this print in zsh?",
+      "code": "trips=(\"Big Sur\" Moab \"White Sands\")\necho $trips[1]",
+      "choices": [
+        "Big Sur",
+        "Moab",
+        "Big Sur[1]"
+      ],
+      "answer": 0,
+      "explain": "zsh counts from 1, and doesn't need the braces: `$trips[1]` is the first element."
+    },
+    {
+      "prompt": "And the length?",
+      "code": "trips=(\"Big Sur\" Moab \"White Sands\")\necho $#trips",
+      "choices": [
+        "3",
+        "5",
+        "0"
+      ],
+      "answer": 0,
+      "explain": "`$#trips` (or `${#trips}`) is the number of elements."
+    },
+    {
+      "prompt": "What does this loop print in zsh?",
+      "code": "trips=(\"Big Sur\" Moab)\nfor t in $trips; do echo \"[$t]\"; done",
+      "choices": [
+        "[Big Sur]\n[Moab]",
+        "[Big]\n[Sur]\n[Moab]",
+        "[Big Sur Moab]"
+      ],
+      "answer": 0,
+      "explain": "zsh doesn't split unquoted variables, so each element arrives whole even without quotes. (Empty elements are dropped, though; `\"${trips[@]}\"` keeps them.)"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "dotfile-harbor.path-finder",
+  "title": "In the PATH Finder",
+  "summary": "Aliases, functions, builtins and $PATH: what does a name run?",
+  "type": "garage",
+  "miles": 90,
+  "par": 2,
+  "garage": {
+    "tool": "path_finder",
+    "settings": {
+      "line": "python3"
+    },
+    "goals": [
+      {
+        "text": "Find a name that means more than one thing",
+        "detail": "`type -a` lists two or more. Try `python3` or `echo`.",
+        "when": [
+          {
+            "reading": "shadowed",
+            "equals": 1
+          }
+        ]
+      },
+      {
+        "text": "Reorder $PATH so macOS's own python3 runs instead of Homebrew's",
+        "detail": "Move `/usr/bin` above `/opt/homebrew/bin`.",
+        "when": [
+          {
+            "reading": "kind",
+            "equals": 5
+          },
+          {
+            "reading": "shadowed",
+            "equals": 1
+          },
+          {
+            "reading": "runs_from_system",
+            "equals": 1
+          }
+        ]
+      },
+      {
+        "text": "Make a function win over a file in $PATH",
+        "detail": "Add a function with the same name as a command.",
+        "when": [
+          {
+            "reading": "kind",
+            "equals": 3
+          },
+          {
+            "reading": "candidates",
+            "min": 2
+          }
+        ]
+      },
+      {
+        "text": "Hide a builtin behind an alias, and ask Bash",
+        "detail": "An alias called `cd`, say; then Ask Bash.",
+        "when": [
+          {
+            "reading": "kind",
+            "equals": 1
+          },
+          {
+            "reading": "bash_agrees",
+            "equals": 1
+          },
+          {
+            "reading": "candidates",
+            "min": 2
+          }
+        ]
+      }
+    ]
+  },
+  "hints": [
+    "`type -t cd` prints the kind; `command -v bash` prints the path that would run."
+  ]
+}

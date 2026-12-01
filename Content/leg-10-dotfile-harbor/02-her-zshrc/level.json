@@ -1,0 +1,14 @@
+{
+  "id": "dotfile-harbor.her-zshrc",
+  "title": "Her .zshrc",
+  "summary": "Load Mags's .zshrc and ask what `home` means.",
+  "type": "script",
+  "shell": "zsh",
+  "miles": 100,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`source laptop/.zshrc` runs her file in your shell, so her aliases are defined.",
+    "`alias home` prints how `home` is defined."
+  ]
+}

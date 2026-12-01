@@ -7,5 +7,10 @@
     "x": 0.812,
     "y": 0.396
   },
-  "briefing": "Her photo script takes an hour; run things side by side."
+  "briefing": "Her photo script takes an hour; run things side by side.",
+  "postcard": {
+    "title": "Postcard 12: Three Good Years",
+    "place": "White Sands, New Mexico",
+    "text": "Counted all at once, three years tie for the most photos: 2010, 2014 and 2023, with 34 each. She never could pick a favourite."
+  }
 }

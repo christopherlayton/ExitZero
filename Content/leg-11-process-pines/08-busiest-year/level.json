@@ -1,0 +1,14 @@
+{
+  "id": "process-pines.busiest-year",
+  "title": "The Busiest Year, in Parallel",
+  "summary": "Count every year's photos at once; print the top year or years.",
+  "type": "script",
+  "miles": 120,
+  "par": 3,
+  "files": "glovebox",
+  "hints": [
+    "Start one background count per year folder, each into `YEAR.count`, then `wait`.",
+    "Find the biggest count, then print every year that has it.",
+    "`$(< file)` reads a file without `cat`."
+  ]
+}

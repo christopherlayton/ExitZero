@@ -58,7 +58,7 @@ folders of data files.
 | 8 | Sed & Awk Badlands | Three date formats and Windows line endings in one file. | Total miles per year once the dates agree (and what a gallon cost each year). |
 | 9 | Parameter Plains | Names like `2019 - Utah (final) FINAL.txt`. | Every place she visited more than once, counted in an associative array. |
 | 10 | Dotfile Harbor | The laptop's shell still has Mags's prompt and aliases. | Her alias `home=` points at the place she calls home. |
-| 11 | Process Pines | Her photo script takes an hour; run things side by side. | The year with the most photos, counted in parallel. |
+| 11 | Process Pines | Her photo script takes an hour; run things side by side. | The year with the most photos, counted in parallel (three years tie, at 34 each). |
 | 12 | Mac Mesa | The laptop is a Mac; use what's built in. | A photo's creation date and size (`sips -g`), placing her favourite shot. |
 | 13 | The Coast | Put it all together. | *The Whole Shebang*: the full route, and "come back here". |
 | 14 | *(optional)* Research Rig | Back from the road, with data of your own. | A one-command analysis pipeline: Rscript and Quarto, run from a script. |
@@ -152,3 +152,34 @@ tail -q -n +2 receipts/*.csv | awk -F, 'match($1, /[0-9][0-9][0-9][0-9]/) { y = 
 ```
 (The receipts are fiction; the prices are made up to rise over the years.)
 
+
+### Leg 9, Postcard 10: Back Again (checked 2026-12-01)
+In `Content/glovebox`:
+
+```bash
+ls -d 20*/*/ | sed 's|^[0-9]*/[0-9]* - ||; s|/$||' | sort | uniq -c | awk '$1 > 1' | sort -k1,1nr -k2
+# 5 Big Sur, 5 White Sands, 4 Glacier, 3 Black Hills, 3 Joshua Tree, 3 Olympic Peninsula,
+# then 2 each: Death Valley, Grand Canyon, Moab, Oregon Coast, Outer Banks, Utah (12 places)
+```
+
+### Leg 10, Postcard 11: Home (checked 2026-12-01)
+`laptop/` on the drive holds Mags's dotfiles (added by `scripts/make_glovebox.swift` in Step 13).
+
+```zsh
+source laptop/.zshrc; alias home
+# home='cd "$DRIVE/2024/2024 - Big Sur"'
+```
+2024 - Big Sur is the last trip on the drive (`ls -d 2024/*/`), and Big Sur ties with White
+Sands for the most visits (Postcard 10).
+
+### Leg 11, Postcard 12: Three Good Years (checked 2026-12-01)
+In `Content/glovebox`:
+
+```bash
+for y in 20*/; do printf '%s %s\n' "$(find "$y" -path '*/photos/*' -type f | wc -l | tr -d ' ')" "${y%/}"; done | sort -rn | head -4
+# 34 2023
+# 34 2014
+# 34 2010
+# 31 2009
+```
+The tie wasn't planned: it is what the generator produced, and the postcard tells it as it is.

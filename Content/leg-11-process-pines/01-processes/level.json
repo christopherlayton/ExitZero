@@ -1,0 +1,53 @@
+{
+  "id": "process-pines.processes",
+  "title": "Processes",
+  "summary": "Every command is a process; & runs one alongside.",
+  "type": "briefing",
+  "miles": 30,
+  "hints": [
+    "`$$` is the shell's own process ID; `$!` the last background job's.",
+    "A child gets copies of exported variables; nothing comes back."
+  ],
+  "quiz": [
+    {
+      "prompt": "What does `&` at the end of a command do?",
+      "choices": [
+        "Runs it in the background: the shell carries on without waiting",
+        "Runs it only if the last command worked",
+        "Sends its output to a file"
+      ],
+      "answer": 0,
+      "explain": "`cmd &` starts cmd and moves on at once. `$!` holds its process ID, and `wait` waits for it."
+    },
+    {
+      "prompt": "A script runs `( cd /tmp )` and then `pwd`. What does `pwd` print?",
+      "choices": [
+        "The folder the script was already in",
+        "/tmp",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explain": "`( … )` is a subshell, a copy of the shell in a new process. Its `cd` changes only the copy."
+    },
+    {
+      "prompt": "`x=1` (not exported), then `bash -c 'echo $x'`. What's printed?",
+      "choices": [
+        "An empty line",
+        "1",
+        "x"
+      ],
+      "answer": 0,
+      "explain": "A new program only gets *exported* variables. `export x` first, and it would print 1."
+    },
+    {
+      "prompt": "What does `wait` with no arguments do?",
+      "choices": [
+        "Waits until every background job has finished",
+        "Pauses for one second",
+        "Waits for a key press"
+      ],
+      "answer": 0,
+      "explain": "`wait` blocks until all background jobs end; `wait PID` waits for one and returns its exit status."
+    }
+  ]
+}

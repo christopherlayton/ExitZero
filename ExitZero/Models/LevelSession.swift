@@ -103,6 +103,12 @@ final class LevelSession {
         level.garage?.tool == .exitCodeJunction ? ExitCodeJunctionModel(settings: level.garage!.settings) : nil
     @ObservationIgnored private(set) lazy var regexRoadSigns: RegexRoadSignsModel? =
         level.garage?.tool == .regexRoadSigns ? RegexRoadSignsModel(settings: level.garage!.settings, engine: engine) : nil
+    @ObservationIgnored private(set) lazy var processTree: ProcessTreeModel? =
+        level.garage?.tool == .processTree ? ProcessTreeModel(settings: level.garage!.settings, engine: engine) : nil
+    @ObservationIgnored private(set) lazy var pathFinder: PathFinderModel? =
+        level.garage?.tool == .pathFinder ? PathFinderModel(settings: level.garage!.settings, engine: engine) : nil
+    @ObservationIgnored private(set) lazy var cronClock: CronClockModel? =
+        level.garage?.tool == .cronClock ? CronClockModel(settings: level.garage!.settings) : nil
     @ObservationIgnored private(set) lazy var pipelineGarage: PipelineGarageModel? =
         level.garage?.tool == .pipelineGarage
             ? PipelineGarageModel(settings: level.garage!.settings, engine: engine, files: level.filesFolder) : nil

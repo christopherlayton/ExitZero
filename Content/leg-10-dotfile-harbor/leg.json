@@ -7,5 +7,10 @@
     "x": 0.742,
     "y": 0.631
   },
-  "briefing": "The laptop's shell still has Mags's prompt and aliases."
+  "briefing": "The laptop's shell still has Mags's prompt and aliases.",
+  "postcard": {
+    "title": "Postcard 11: Home",
+    "place": "Big Sur, California",
+    "text": "Her .zshrc settles it: `home` takes you to 2024 - Big Sur, the last trip on the drive."
+  }
 }

@@ -1,0 +1,57 @@
+{
+  "id": "parameter-plains.indexed-arrays",
+  "title": "Indexed Arrays",
+  "summary": "Predict: counting, indexing and looping over a Bash array.",
+  "type": "predict",
+  "miles": 50,
+  "hints": [
+    "Bash arrays count from 0.",
+    "Quoted `\"${a[@]}\"` keeps each element whole."
+  ],
+  "quiz": [
+    {
+      "prompt": "What does this print?",
+      "code": "trips=(\"Big Sur\" Moab \"White Sands\")\necho \"${#trips[@]}\"",
+      "choices": [
+        "3",
+        "5",
+        "1"
+      ],
+      "answer": 0,
+      "explain": "`${#trips[@]}` is the number of elements. The quotes made \"Big Sur\" one element."
+    },
+    {
+      "prompt": "And this?",
+      "code": "trips=(\"Big Sur\" Moab \"White Sands\")\necho \"${trips[1]}\"",
+      "choices": [
+        "Moab",
+        "Big Sur",
+        "White Sands"
+      ],
+      "answer": 0,
+      "explain": "Bash counts from 0, so `[1]` is the second element. (zsh counts from 1.)"
+    },
+    {
+      "prompt": "What does this loop print?",
+      "code": "trips=(\"Big Sur\" Moab)\nfor t in ${trips[@]}; do echo \"[$t]\"; done",
+      "choices": [
+        "[Big]\n[Sur]\n[Moab]",
+        "[Big Sur]\n[Moab]",
+        "[Big Sur Moab]"
+      ],
+      "answer": 0,
+      "explain": "Unquoted, `${trips[@]}` is split at spaces like any unquoted expansion. Quote it, `\"${trips[@]}\"`, to get each element whole."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "trips=(\"Big Sur\" Moab)\ntrips+=(Kanab)\necho \"${trips[-1]} ${#trips[@]}\"",
+      "choices": [
+        "Kanab 3",
+        "Moab 2",
+        "Kanab 2"
+      ],
+      "answer": 0,
+      "explain": "`+=( … )` appends, and `[-1]` is the last element (Bash 4.3 and later)."
+    }
+  ]
+}

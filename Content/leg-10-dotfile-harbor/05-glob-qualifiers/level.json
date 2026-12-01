@@ -1,0 +1,58 @@
+{
+  "id": "dotfile-harbor.glob-qualifiers",
+  "title": "Glob Qualifiers",
+  "summary": "Predict zsh's *(/), *(.) and *(.OL).",
+  "type": "predict",
+  "shell": "zsh",
+  "miles": 50,
+  "hints": [
+    "`(/)` keeps folders, `(.)` plain files.",
+    "`o` sorts up, `O` down; `L` is by size, `n` by name, `m` by time."
+  ],
+  "quiz": [
+    {
+      "prompt": "What does this print?",
+      "code": "mkdir trips; touch a.txt b.txt\nprint -l *(/)",
+      "choices": [
+        "trips",
+        "a.txt\nb.txt",
+        "a.txt\nb.txt\ntrips"
+      ],
+      "answer": 0,
+      "explain": "The qualifier `(/)` keeps only folders."
+    },
+    {
+      "prompt": "And this?",
+      "code": "mkdir trips; touch a.txt b.txt\nprint -l *(.)",
+      "choices": [
+        "a.txt\nb.txt",
+        "trips",
+        "a.txt\nb.txt\ntrips"
+      ],
+      "answer": 0,
+      "explain": "`(.)` keeps only plain files."
+    },
+    {
+      "prompt": "What order does this print in?",
+      "code": "print 1 > one; print 1 2 3 > three; print 1 2 > two\nprint -l *(.OL)",
+      "choices": [
+        "three\ntwo\none",
+        "one\ntwo\nthree",
+        "one\nthree\ntwo"
+      ],
+      "answer": 0,
+      "explain": "`OL` sorts by size, biggest first (`oL` would be smallest first). The files hold 2, 6 and 4 bytes."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "touch a b c d\nprint -l *([1,2])",
+      "choices": [
+        "a\nb",
+        "c\nd",
+        "a"
+      ],
+      "answer": 0,
+      "explain": "`[1,2]` keeps the first two matches, after sorting (by name, unless you say otherwise)."
+    }
+  ]
+}
