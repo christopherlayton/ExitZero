@@ -1,0 +1,87 @@
+{
+  "id": "quote-canyon.glob-garden",
+  "title": "Glob Garden",
+  "summary": "Grow a pattern that matches exactly the right files, in Bash and zsh.",
+  "type": "garage",
+  "miles": 90,
+  "par": 2,
+  "garage": {
+    "tool": "glob_garden",
+    "settings": {
+      "line": "*.jpg",
+      "files": [
+        "IMG_0042.JPG",
+        "img_42.jpeg",
+        "photo 3.jpg",
+        "DSC00012.JPG",
+        "notes.txt",
+        ".hidden.jpg",
+        "trip/beach.jpg",
+        "trip/route.txt"
+      ]
+    },
+    "goals": [
+      {
+        "text": "Match all five photos at the top: every spelling of JPG and JPEG, but not the hidden one",
+        "detail": "Character classes help: `[jJ]` matches j or J. Or two patterns? This garden takes one.",
+        "when": [
+          {
+            "reading": "matches",
+            "equals": 5
+          },
+          {
+            "reading": "dotfile_matched",
+            "equals": 0
+          },
+          {
+            "reading": "into_folders",
+            "equals": 0
+          }
+        ]
+      },
+      {
+        "text": "Make a pattern that matches nothing, and see what Bash does with it",
+        "when": [
+          {
+            "reading": "no_match",
+            "equals": 1
+          },
+          {
+            "reading": "zsh",
+            "equals": 0
+          }
+        ]
+      },
+      {
+        "text": "Now switch to zsh with a pattern that matches nothing",
+        "when": [
+          {
+            "reading": "no_match",
+            "equals": 1
+          },
+          {
+            "reading": "zsh",
+            "equals": 1
+          }
+        ]
+      },
+      {
+        "text": "In zsh, reach into the folder with `**`",
+        "when": [
+          {
+            "reading": "zsh",
+            "equals": 1
+          },
+          {
+            "reading": "into_folders",
+            "equals": 1
+          }
+        ]
+      }
+    ]
+  },
+  "hints": [
+    "`*.[jJ][pP]*[gG]` matches .jpg, .JPG, .jpeg and .JPEG.",
+    "`printf '%s\\n' photos/*.[jJ][pP]*[gG]`"
+  ]
+}

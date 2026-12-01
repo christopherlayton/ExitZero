@@ -7,11 +7,6 @@ struct GarageView: View {
     @State private var open: GarageTool?
 
     private let comingLater: [(name: String, symbol: String, detail: String)] = [
-        ("Glob Garden", "leaf", "Type a glob and watch the matching files light up."),
-        ("Permissions Panel", "lock.shield", "Toggle rwx bits; octal, symbolic and ls -l update together."),
-        ("Redirection Plumbing", "drop", "File descriptors 0, 1 and 2 as pipes you can reroute."),
-        ("Exit Code Junction", "arrow.triangle.branch", "Drive an exit status through &&, || and ;."),
-        ("Regex Road Signs", "textformat.abc", "Test patterns: BRE, ERE and zsh, with matches highlighted."),
         ("Process Tree", "point.3.connected.trianglepath.dotted", "Subshells, pipes and jobs, and who holds which variable."),
         ("PATH Finder", "signpost.right", "How a command name is found: alias, function, builtin, $PATH."),
         ("Cron Clock", "clock", "A cron line and a launchd schedule side by side, with the next runs."),
@@ -90,17 +85,29 @@ private struct FreePlayTool: View {
     let tool: GarageTool
     @State private var expansion: ExpansionEngineModel
     @State private var pipeline: PipelineGarageModel
+    @State private var glob: GlobGardenModel
+    @State private var permissions = PermissionsPanelModel(settings: GarageSettings())
+    @State private var plumbing = RedirectionPlumbingModel(settings: GarageSettings())
+    @State private var junction = ExitCodeJunctionModel(settings: GarageSettings())
+    @State private var regex: RegexRoadSignsModel
 
     init(tool: GarageTool, engine: ShellEngine?, glovebox: URL?) {
         self.tool = tool
         _expansion = State(initialValue: ExpansionEngineModel(settings: GarageSettings(), engine: engine))
         _pipeline = State(initialValue: PipelineGarageModel(settings: GarageSettings(), engine: engine, files: glovebox))
+        _glob = State(initialValue: GlobGardenModel(settings: GarageSettings(), engine: engine))
+        _regex = State(initialValue: RegexRoadSignsModel(settings: GarageSettings(), engine: engine))
     }
 
     var body: some View {
         switch tool {
         case .expansionEngine: ExpansionEngineView(model: expansion)
         case .pipelineGarage: PipelineGarageView(model: pipeline)
+        case .globGarden: GlobGardenView(model: glob)
+        case .permissionsPanel: PermissionsPanelView(model: permissions)
+        case .redirectionPlumbing: RedirectionPlumbingView(model: plumbing)
+        case .exitCodeJunction: ExitCodeJunctionView(model: junction)
+        case .regexRoadSigns: RegexRoadSignsView(model: regex)
         }
     }
 }

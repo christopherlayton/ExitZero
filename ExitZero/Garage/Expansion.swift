@@ -441,9 +441,12 @@ enum Expansion {
         return (matches.map { [Seg(text: $0, quote: .none, expanded: true)] }, true, false)
     }
 
-    /// The order Bash sorts glob results in a UTF-8 locale on macOS (byte order, as `strcoll`
-    /// does there).
-    static func bashOrder(_ a: String, _ b: String) -> Bool { Array(a.utf8).lexicographicallyPrecedes(Array(b.utf8)) }
+    /// The order Bash sorts glob results in, in the `en_US.UTF-8` locale the sandbox uses: the
+    /// locale's collation (`_x 1 a B c Z`), not byte order (`B Z _x a c`). Checked against
+    /// real Bash and zsh on 2026-12-01.
+    static func bashOrder(_ a: String, _ b: String) -> Bool {
+        a.compare(b, locale: Locale(identifier: "en_US")) == .orderedAscending
+    }
 }
 
 // MARK: - Arithmetic

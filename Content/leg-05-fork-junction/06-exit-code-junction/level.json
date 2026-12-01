@@ -1,0 +1,75 @@
+{
+  "id": "fork-junction.exit-code-junction",
+  "title": "Exit Code Junction",
+  "summary": "Drive exit statuses through &&, ||, ; and set -e.",
+  "type": "garage",
+  "miles": 90,
+  "par": 2,
+  "garage": {
+    "tool": "exit_code_junction",
+    "goals": [
+      {
+        "text": "Build a chain of three where the middle command is skipped",
+        "when": [
+          {
+            "reading": "commands",
+            "min": 3
+          },
+          {
+            "reading": "skipped",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "text": "Make a chain that ends with status 0 even though a command in it failed",
+        "detail": "`false || true`: the `||` catches the failure.",
+        "when": [
+          {
+            "reading": "status",
+            "equals": 0
+          },
+          {
+            "reading": "commands",
+            "min": 2
+          },
+          {
+            "reading": "ran",
+            "min": 2
+          }
+        ]
+      },
+      {
+        "text": "Turn on set -e and make it stop the script",
+        "when": [
+          {
+            "reading": "set_e_stopped",
+            "equals": 1
+          }
+        ]
+      },
+      {
+        "text": "With set -e on, have a command fail without stopping the script",
+        "detail": "A failure that's tested (before `&&` or `||`, or after `!`) doesn't trigger set -e.",
+        "when": [
+          {
+            "reading": "set_e",
+            "equals": 1
+          },
+          {
+            "reading": "set_e_stopped",
+            "equals": 0
+          },
+          {
+            "reading": "ran",
+            "min": 2
+          }
+        ]
+      }
+    ]
+  },
+  "hints": [
+    "`[ -f README.txt ] && echo \"README is here\" || echo \"no README\"`",
+    "`set -e` stops at a failed command only when it's the last in its `&&`/`||` chain."
+  ]
+}

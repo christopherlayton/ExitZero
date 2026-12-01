@@ -6,6 +6,11 @@ import Foundation
 enum GarageTool: String, Sendable, Codable, CaseIterable, Identifiable {
     case expansionEngine = "expansion_engine"
     case pipelineGarage = "pipeline_garage"
+    case globGarden = "glob_garden"
+    case permissionsPanel = "permissions_panel"
+    case redirectionPlumbing = "redirection_plumbing"
+    case exitCodeJunction = "exit_code_junction"
+    case regexRoadSigns = "regex_road_signs"
 
     var id: Self { self }
 
@@ -13,6 +18,11 @@ enum GarageTool: String, Sendable, Codable, CaseIterable, Identifiable {
         switch self {
         case .expansionEngine: "Expansion Engine"
         case .pipelineGarage: "Pipeline Garage"
+        case .globGarden: "Glob Garden"
+        case .permissionsPanel: "Permissions Panel"
+        case .redirectionPlumbing: "Redirection Plumbing"
+        case .exitCodeJunction: "Exit Code Junction"
+        case .regexRoadSigns: "Regex Road Signs"
         }
     }
 
@@ -20,6 +30,11 @@ enum GarageTool: String, Sendable, Codable, CaseIterable, Identifiable {
         switch self {
         case .expansionEngine: "gearshape.2"
         case .pipelineGarage: "arrow.right.arrow.left"
+        case .globGarden: "leaf"
+        case .permissionsPanel: "lock.shield"
+        case .redirectionPlumbing: "drop"
+        case .exitCodeJunction: "arrow.triangle.branch"
+        case .regexRoadSigns: "textformat.abc"
         }
     }
 
@@ -27,6 +42,11 @@ enum GarageTool: String, Sendable, Codable, CaseIterable, Identifiable {
         switch self {
         case .expansionEngine: "Type a command line and watch Bash turn it into arguments, one expansion at a time."
         case .pipelineGarage: "Build a pipeline from commands and see the text that flows out of every stage."
+        case .globGarden: "Type a glob and watch the matching files light up, in Bash or zsh."
+        case .permissionsPanel: "Toggle rwx bits; octal, symbolic and ls -l update together."
+        case .redirectionPlumbing: "Reroute stdout and stderr one redirection at a time, and see where each ends up."
+        case .exitCodeJunction: "Drive an exit status through &&, || and ;, with or without set -e."
+        case .regexRoadSigns: "Test a pattern against lines with grep, grep -E or zsh, matches highlighted."
         }
     }
 
@@ -47,6 +67,47 @@ enum GarageTool: String, Sendable, Codable, CaseIterable, Identifiable {
             "lines": "lines coming out of the last stage",
             "matches_target": "1 when the last stage's output is exactly the goal's",
             "errors": "1 when a stage wrote to stderr",
+        ]
+        case .globGarden: [
+            "matches": "files the pattern matched",
+            "files": "files in the garden",
+            "no_match": "1 when the pattern matched nothing",
+            "zsh": "1 when the shell is zsh",
+            "dotfile_matched": "1 when a hidden (dot) file matched",
+            "into_folders": "1 when a match is inside a folder",
+        ]
+        case .permissionsPanel: [
+            "octal": "the mode as an octal number, e.g. 755",
+            "owner_can_run": "1 when the owner has x",
+            "others_can_read": "1 when others have r",
+            "others_can_write": "1 when others have w",
+            "is_folder": "1 when it's a folder",
+        ]
+        case .redirectionPlumbing: [
+            "steps": "redirections added",
+            "out_in_file": "1 when stdout ends up in a file",
+            "err_in_file": "1 when stderr ends up in a file",
+            "out_on_screen": "1 when stdout reaches the screen",
+            "err_on_screen": "1 when stderr reaches the screen",
+            "same_file": "1 when both end up in the same file",
+            "err_in_pipe": "1 when stderr goes down the pipe",
+            "err_thrown_away": "1 when stderr goes to /dev/null",
+        ]
+        case .exitCodeJunction: [
+            "commands": "commands in the chain",
+            "ran": "commands that ran",
+            "skipped": "commands that were skipped",
+            "status": "the final exit status, $?",
+            "set_e_stopped": "1 when set -e ended the script",
+            "set_e": "1 when set -e is on",
+        ]
+        case .regexRoadSigns: [
+            "matched": "lines that matched",
+            "lines": "lines tested",
+            "ere": "1 in grep -E mode",
+            "bre": "1 in grep (basic) mode",
+            "zsh": "1 in zsh pattern mode",
+            "error": "1 when the tool reported an error",
         ]
         }
     }
@@ -87,6 +148,18 @@ struct GarageSettings: Hashable, Sendable, Decodable {
     var stages: [String]?
     /// A pipeline whose output is the goal (`matches_target`).
     var target: String?
+
+    // Glob Garden (also uses `line` as the pattern and `files`), Regex Road Signs (`line` is the
+    // pattern, `files` the lines to test)
+    var shell: ShellKind?
+    /// "bre", "ere" or "zsh".
+    var regexMode: String?
+
+    // Permissions Panel: the starting mode, e.g. "644"
+    var mode: String?
+
+    // Redirection Plumbing: start with the command piped into `cat -n`
+    var piped: Bool?
 }
 
 /// One goal: met when every condition holds at the same moment. Once met it stays met.

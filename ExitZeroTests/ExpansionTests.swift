@@ -30,7 +30,8 @@ extension ShellEngineTests {
     @Test func theExpansionEngineAgreesWithBash() async throws {
         let context = Expansion.Context(
             variables: ["trip": "Big Sur", "n": "4", "empty": "", "spaces": "  a   b  ", "glob": "*.jpg", "file": "my photo.jpg"],
-            files: ["a.jpg", "b.jpg", "notes.txt", ".hidden.jpg", "my photo.jpg", "2019/", "2019/x.jpg", "2019/y.txt"])
+            files: ["a.jpg", "b.jpg", "notes.txt", ".hidden.jpg", "my photo.jpg", "2019/", "2019/x.jpg", "2019/y.txt",
+                    "Z.jpg", "_x.jpg", "1.jpg", "C.JPG"])
         let lines = [
             "echo hello world", "echo 'hello   world'", "echo \"hello   world\"", "echo hello\\ world",
             "echo $trip", "echo \"$trip\"", "echo '$trip'", "echo ${trip}s", "echo \"${trip}s\"",
@@ -42,7 +43,7 @@ extension ShellEngineTests {
             "echo *.jpg", "echo '*.jpg'", "echo \"*.jpg\"", "echo *.nothing", "echo .*.jpg", "echo 2019/*",
             "echo ?.jpg", "echo [ab].jpg", "echo [!a].jpg", "echo $glob", "echo \"$glob\"",
             "echo ~", "echo ~/trips", "echo '~'", "echo \"~\"",
-            "ls $file", "ls \"$file\"", "echo pre\"$trip\"post", "echo $trip\"$trip\"",
+            "ls $file", "ls \"$file\"", "echo *", "echo *.[jJ][pP][gG]", "echo pre\"$trip\"post", "echo $trip\"$trip\"",
         ]
         for line in lines {
             let model = Expansion.expand(line, context: context)

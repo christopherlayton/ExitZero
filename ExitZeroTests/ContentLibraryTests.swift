@@ -17,7 +17,7 @@ struct ContentLibraryTests {
     }
 
     @Test func legsZeroToTwoHaveTheirLevels() throws {
-        #expect(library.legs.prefix(6).map(\.levels.count) == [7, 11, 12, 10, 9, 9])
+        #expect(library.legs.prefix(6).map(\.levels.count) == [7, 11, 13, 11, 10, 10])
         let laterLegsEmpty = library.legs.dropFirst(6).allSatisfy { $0.levels.isEmpty }
         #expect(laterLegsEmpty)
         let driveway = try #require(library.legs.first)

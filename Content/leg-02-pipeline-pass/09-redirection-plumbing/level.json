@@ -1,0 +1,67 @@
+{
+  "id": "pipeline-pass.redirection-plumbing",
+  "title": "Redirection Plumbing",
+  "summary": "Reroute stdout and stderr one redirection at a time.",
+  "type": "garage",
+  "miles": 90,
+  "par": 2,
+  "files": "glovebox",
+  "garage": {
+    "tool": "redirection_plumbing",
+    "goals": [
+      {
+        "text": "Send only the errors to a file, and keep the normal output on the screen",
+        "when": [
+          {
+            "reading": "err_in_file",
+            "equals": 1
+          },
+          {
+            "reading": "out_on_screen",
+            "equals": 1
+          }
+        ]
+      },
+      {
+        "text": "Get both streams into the same file",
+        "detail": "With `>` and then `2>&1`, or with `&>`.",
+        "when": [
+          {
+            "reading": "same_file",
+            "equals": 1
+          }
+        ]
+      },
+      {
+        "text": "Find an order where stdout goes to a file but stderr still reaches the screen, using `2>&1`",
+        "detail": "Put `2>&1` *before* `> out.txt`. At that moment stdout still points at the screen.",
+        "when": [
+          {
+            "reading": "out_in_file",
+            "equals": 1
+          },
+          {
+            "reading": "err_on_screen",
+            "equals": 1
+          },
+          {
+            "reading": "steps",
+            "min": 2
+          }
+        ]
+      },
+      {
+        "text": "Pipe the command, and send its errors down the pipe too",
+        "when": [
+          {
+            "reading": "err_in_pipe",
+            "equals": 1
+          }
+        ]
+      }
+    ]
+  },
+  "hints": [
+    "`ls receipts nowhere > all.txt 2>&1` puts the listing and the error in all.txt."
+  ]
+}

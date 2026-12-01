@@ -93,6 +93,16 @@ final class LevelSession {
     private(set) var garageGoals: GarageGoalTracker
     @ObservationIgnored private(set) lazy var expansionEngine: ExpansionEngineModel? =
         level.garage?.tool == .expansionEngine ? ExpansionEngineModel(settings: level.garage!.settings, engine: engine) : nil
+    @ObservationIgnored private(set) lazy var globGarden: GlobGardenModel? =
+        level.garage?.tool == .globGarden ? GlobGardenModel(settings: level.garage!.settings, engine: engine) : nil
+    @ObservationIgnored private(set) lazy var permissionsPanel: PermissionsPanelModel? =
+        level.garage?.tool == .permissionsPanel ? PermissionsPanelModel(settings: level.garage!.settings) : nil
+    @ObservationIgnored private(set) lazy var redirectionPlumbing: RedirectionPlumbingModel? =
+        level.garage?.tool == .redirectionPlumbing ? RedirectionPlumbingModel(settings: level.garage!.settings) : nil
+    @ObservationIgnored private(set) lazy var exitCodeJunction: ExitCodeJunctionModel? =
+        level.garage?.tool == .exitCodeJunction ? ExitCodeJunctionModel(settings: level.garage!.settings) : nil
+    @ObservationIgnored private(set) lazy var regexRoadSigns: RegexRoadSignsModel? =
+        level.garage?.tool == .regexRoadSigns ? RegexRoadSignsModel(settings: level.garage!.settings, engine: engine) : nil
     @ObservationIgnored private(set) lazy var pipelineGarage: PipelineGarageModel? =
         level.garage?.tool == .pipelineGarage
             ? PipelineGarageModel(settings: level.garage!.settings, engine: engine, files: level.filesFolder) : nil

@@ -1,0 +1,55 @@
+{
+  "id": "shebang-springs.permissions-panel",
+  "title": "Permissions Panel",
+  "summary": "rwx for user, group and others, in octal and letters.",
+  "type": "garage",
+  "miles": 90,
+  "par": 2,
+  "garage": {
+    "tool": "permissions_panel",
+    "settings": {
+      "mode": "644"
+    },
+    "goals": [
+      {
+        "text": "Make a script anyone can run but only you can change: 755",
+        "when": [
+          {
+            "reading": "octal",
+            "equals": 755
+          }
+        ]
+      },
+      {
+        "text": "Make a private file only you can read and write: 600",
+        "when": [
+          {
+            "reading": "octal",
+            "equals": 600
+          }
+        ]
+      },
+      {
+        "text": "Make it a folder others can look into but not change",
+        "detail": "For a folder, x means \"may go into it\" and r means \"may list it\".",
+        "when": [
+          {
+            "reading": "is_folder",
+            "equals": 1
+          },
+          {
+            "reading": "others_can_read",
+            "equals": 1
+          },
+          {
+            "reading": "others_can_write",
+            "equals": 0
+          }
+        ]
+      }
+    ]
+  },
+  "hints": [
+    "`chmod 755 run.sh` and `chmod 600 secrets.txt`."
+  ]
+}

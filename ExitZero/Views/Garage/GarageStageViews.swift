@@ -47,6 +47,21 @@ struct GarageToolStage: View {
                     } else if let model = session.pipelineGarage {
                         PipelineGarageView(model: model)
                             .onChange(of: ReadingsKey(model.readings), initial: true) { _, key in feed(key.readings) }
+                    } else if let model = session.globGarden {
+                        GlobGardenView(model: model)
+                            .onChange(of: ReadingsKey(model.readings), initial: true) { _, key in feed(key.readings) }
+                    } else if let model = session.permissionsPanel {
+                        PermissionsPanelView(model: model)
+                            .onChange(of: ReadingsKey(model.readings), initial: true) { _, key in feed(key.readings) }
+                    } else if let model = session.redirectionPlumbing {
+                        RedirectionPlumbingView(model: model)
+                            .onChange(of: ReadingsKey(model.readings), initial: true) { _, key in feed(key.readings) }
+                    } else if let model = session.exitCodeJunction {
+                        ExitCodeJunctionView(model: model)
+                            .onChange(of: ReadingsKey(model.readings), initial: true) { _, key in feed(key.readings) }
+                    } else if let model = session.regexRoadSigns {
+                        RegexRoadSignsView(model: model)
+                            .onChange(of: ReadingsKey(model.readings), initial: true) { _, key in feed(key.readings) }
                     }
                 }
                 .padding(18)
