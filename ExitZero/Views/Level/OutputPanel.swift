@@ -157,7 +157,7 @@ struct TerminalText: View {
                 Text("(no output)").font(Theme.code(codeFontSize)).foregroundStyle(.secondary)
             }
             ForEach(Array(chunks.enumerated()), id: \.offset) { _, chunk in
-                Text(chunk.text.hasSuffix("\n") ? String(chunk.text.dropLast()) : chunk.text)
+                Text(Self.display(chunk.text))
                     .font(Theme.code(codeFontSize))
                     .foregroundStyle(chunk.stream == .err ? Theme.fail : Theme.codeText)
                     .fixedSize(horizontal: false, vertical: true)
@@ -176,6 +176,19 @@ struct TerminalText: View {
                 }
             }
         }
+    }
+
+    /// The text as a terminal would show it: without the final newline, and with `man`'s
+    /// overstrike bold (`N\bN`) and underline (`_\bN`) reduced to the plain letter.
+    static func display(_ text: String) -> String {
+        var out = text.hasSuffix("\n") ? String(text.dropLast()) : text
+        guard out.contains("\u{8}") else { return out }
+        var chars: [Character] = []
+        for c in out {
+            if c == "\u{8}" { if !chars.isEmpty { chars.removeLast() } } else { chars.append(c) }
+        }
+        out = String(chars)
+        return out
     }
 
     /// One tip per different error in the chunk.

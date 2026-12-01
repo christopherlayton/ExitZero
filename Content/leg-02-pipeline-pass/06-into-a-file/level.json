@@ -1,0 +1,13 @@
+{
+  "id": "pipeline-pass.into-a-file",
+  "title": "Into a File",
+  "summary": "> writes stdout to a file; >> adds to the end.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`> towns.txt` at the end of the 2019 pipeline writes the file.",
+    "For 2021, the same pipeline ending `>> towns.txt` adds to the file instead of replacing it."
+  ]
+}

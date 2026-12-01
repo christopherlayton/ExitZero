@@ -1,0 +1,57 @@
+{
+  "id": "pipeline-pass.where-does-it-go",
+  "title": "Where Does It Go?",
+  "summary": "Predict what pipes and redirections print.",
+  "type": "predict",
+  "miles": 40,
+  "hints": [
+    "`2> /dev/null` hides error messages; it doesn't change whether the command worked.",
+    "`uniq` only removes repeats that are next to each other."
+  ],
+  "quiz": [
+    {
+      "prompt": "What does this print?",
+      "code": "ls nowhere 2> /dev/null\necho \"status $?\"",
+      "choices": [
+        "status 0",
+        "status 1",
+        "ls: nowhere: No such file or directory\nstatus 1"
+      ],
+      "answer": 1,
+      "explain": "`2> /dev/null` throws the error message away, but `ls` still failed, and `$?` (the last command's exit status) says so: 1. Hiding an error doesn't make it not happen."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "printf 'b\\na\\nb\\n' | uniq",
+      "choices": [
+        "a\nb",
+        "b\na\nb",
+        "b\na"
+      ],
+      "answer": 1,
+      "explain": "No two neighbouring lines are the same, so `uniq` removes nothing. Sort first to bring the two `b`s together."
+    },
+    {
+      "prompt": "And with sort first?",
+      "code": "printf 'b\\na\\nb\\n' | sort | uniq",
+      "choices": [
+        "a\nb",
+        "b\na\nb",
+        "a\nb\nb"
+      ],
+      "answer": 0,
+      "explain": "`sort` gives `a b b`; `uniq` drops the second `b`."
+    },
+    {
+      "prompt": "What reaches the screen?",
+      "code": "echo hidden > /dev/null\necho shown",
+      "choices": [
+        "hidden\nshown",
+        "shown",
+        "nothing"
+      ],
+      "answer": 1,
+      "explain": "`/dev/null` swallows everything written to it."
+    }
+  ]
+}

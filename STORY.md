@@ -77,3 +77,21 @@ ls -d [0-9][0-9][0-9][0-9] | head -1                                 # 2005
 ls -d [0-9][0-9][0-9][0-9] | tail -1                                 # 2024
 for y in $(seq 2005 2024); do [ -d "$y" ] || echo "missing $y"; done   # missing 2020
 ```
+
+### Leg 1, Postcard 2: The First Summer (checked 2026-11-30)
+In `Content/glovebox`:
+
+```bash
+ls | sort | head -1          # 2005
+ls 2005 | sort | head -1     # 2005 - Badlands
+```
+
+### Leg 2, Postcard 3: The Home Pump (checked 2026-11-30)
+In `Content/glovebox`:
+
+```bash
+tail -q -n +2 receipts/*.csv | wc -l                                         # 176 receipts
+tail -q -n +2 receipts/*.csv | cut -d, -f2 | sort -u | wc -l                 # 44 towns
+tail -q -n +2 receipts/*.csv | cut -d, -f2 | sort | uniq -c | sort -rn | head -1   # 39 Kanab
+ls -d [0-9][0-9][0-9][0-9]/*/ | wc -l                                         # 39 trips
+```

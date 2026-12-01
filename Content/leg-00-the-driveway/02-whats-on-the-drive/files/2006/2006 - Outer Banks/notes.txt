@@ -1,4 +1,0 @@
-Trip: Outer Banks
-Year: 2006
-Nights: 12
-Miles: 200

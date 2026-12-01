@@ -1,0 +1,14 @@
+{
+  "id": "pipeline-pass.cut-a-column",
+  "title": "Cut a Column",
+  "summary": "cut -d, -f2 picks out the towns.",
+  "type": "script",
+  "miles": 60,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "The columns are separated by commas: `-d,`.",
+    "The town is the second field: `-f2`.",
+    "`tail -n +2 receipts/fuel-2019.csv | cut -d, -f2`"
+  ]
+}

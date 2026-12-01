@@ -1,0 +1,43 @@
+{
+  "id": "pipeline-pass.three-streams",
+  "title": "Three Streams",
+  "summary": "stdin, stdout, stderr, and the pipe that joins commands.",
+  "type": "briefing",
+  "miles": 30,
+  "hints": [
+    "Error messages go to a stream of their own, so they don't get mixed into data.",
+    "A pipe connects one command's stdout to the next command's stdin."
+  ],
+  "quiz": [
+    {
+      "prompt": "A command's normal output goes to which stream?",
+      "choices": [
+        "stdin (0)",
+        "stdout (1)",
+        "stderr (2)"
+      ],
+      "answer": 1,
+      "explain": "Standard output, file descriptor 1. Input arrives on stdin (0); error messages go to stderr (2)."
+    },
+    {
+      "prompt": "In `cut -d, -f2 fuel.csv | sort`, where does `sort` get its input?",
+      "choices": [
+        "From fuel.csv",
+        "From cut's standard output, through the pipe",
+        "From the keyboard"
+      ],
+      "answer": 1,
+      "explain": "The `|` joins `cut`'s stdout to `sort`'s stdin. `sort` never sees the file itself, only what `cut` passes on."
+    },
+    {
+      "prompt": "`ls nosuch | wc -l` prints `0`, but you still see an error message. Why?",
+      "choices": [
+        "`wc` printed the error",
+        "The error went to stderr, which the pipe doesn't carry, so it went straight to the screen",
+        "The pipe failed"
+      ],
+      "answer": 1,
+      "explain": "A pipe carries stdout only. `ls`'s error went to stderr, which still points at the terminal, and `wc` counted the zero lines of stdout."
+    }
+  ]
+}

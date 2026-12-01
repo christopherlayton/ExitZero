@@ -1,0 +1,14 @@
+{
+  "id": "pipeline-pass.count-the-stops",
+  "title": "Count the Stops",
+  "summary": "Your first pipe: tail into wc.",
+  "type": "script",
+  "miles": 60,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "The first line of the CSV is a header (`date,town,…`), not a stop.",
+    "`tail -n +2 FILE` prints from line 2 onwards.",
+    "`tail -n +2 receipts/fuel-2019.csv | wc -l`"
+  ]
+}

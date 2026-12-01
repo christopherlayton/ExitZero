@@ -3,9 +3,10 @@ import Foundation
 /// Driver ranks, earned with miles. Thresholds live here and nowhere else, so they are easy to
 /// retune as content grows.
 ///
-/// **Provisional:** there is no content yet, so these numbers are placeholders. As in Sample
-/// Space, peg them to leg milestones once the levels exist (a little below the all-stars total
-/// at each milestone, since few drivers three-star everything).
+/// Pegged to leg milestones, a little below the all-stars total there (few drivers three-star
+/// everything). With every star, the Driveway holds 440 miles, Legs 0–1 1,140 and Legs 0–2
+/// 1,880 (Step 6). Navigator and Driver are set from those; **Mechanic, Road Captain and Shell
+/// Nomad are still provisional** until Legs 3 onwards exist (Steps 9, 11, 13, 14).
 enum Rank: Int, CaseIterable, Comparable, Sendable {
     case passenger, navigator, driver, mechanic, roadCaptain, shellNomad
 
@@ -23,11 +24,11 @@ enum Rank: Int, CaseIterable, Comparable, Sendable {
     var minimumMiles: Int {
         switch self {
         case .passenger: 0
-        case .navigator: 400
-        case .driver: 2500
-        case .mechanic: 5500
-        case .roadCaptain: 9000
-        case .shellNomad: 15000
+        case .navigator: 400       // about the end of the Driveway (440 with every star)
+        case .driver: 1700         // about the end of Pipeline Pass (1,880 with every star)
+        case .mechanic: 4000       // provisional
+        case .roadCaptain: 8000    // provisional
+        case .shellNomad: 15000    // provisional
         }
     }
 

@@ -1,0 +1,17 @@
+{
+  "id": "driveway.where-am-i",
+  "title": "Where Am I?",
+  "summary": "pwd tells you where you are; cd moves you.",
+  "type": "script",
+  "miles": 50,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`cd 2019` goes into the 2019 folder.",
+    "After the `cd`, `pwd` prints the folder you're now in and `ls` lists it.",
+    "Three lines: `cd 2019`, then `pwd`, then `ls`."
+  ],
+  "shellcheck_allow": [
+    "SC2164"
+  ]
+}

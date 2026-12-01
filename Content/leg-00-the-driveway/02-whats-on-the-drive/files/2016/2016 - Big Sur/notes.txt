@@ -1,4 +1,0 @@
-Trip: Big Sur
-Year: 2016
-Nights: 15
-Miles: 1950

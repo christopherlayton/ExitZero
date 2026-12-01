@@ -1,4 +1,0 @@
-Trip: Badlands
-Year: 2005
-Nights: 12
-Miles: 1000

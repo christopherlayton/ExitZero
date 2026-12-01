@@ -1,4 +1,0 @@
-Trip: Ozarks
-Year: 2010
-Nights: 12
-Miles: 700

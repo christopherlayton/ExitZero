@@ -36,6 +36,8 @@
 #   expect_var NAME [VALUE]        at exit, NAME is set (to VALUE); --unset: NAME isn't set;
 #                                  --array: VALUE is the elements joined by single spaces
 #   expect_function NAME           at exit, a function NAME is defined
+#   expect_pwd FOLDER              at exit, the shell is in FOLDER (relative to where it started;
+#                                  `.` for the starting folder)
 #   call_function NAME [ARGS…] [--stdout TEXT] [--status N]
 #                                  source the script in a fresh run, call NAME ARGS, compare
 #   expect_used TOKEN…             the learner's code uses these words in sequence (parsed by
@@ -198,7 +200,7 @@ __ez_match_text() {   # mode actual expected → status
     exact) [[ ${actual%$'\n'} == ${expected%$'\n'} ]] ;;
     line) (( ${${(f)actual}[(Ie)$expected]} )) ;;
     contains) [[ $actual == *"$expected"* ]] ;;
-    regex) print -rn -- $actual | /usr/bin/grep -Eq -- $expected ;;
+    regex) print -rn -- "$actual" | /usr/bin/grep -Eq -- "$expected" ;;
   esac
 }
 
@@ -218,7 +220,7 @@ __ez_expect_stream() {   # stream-name file args…
     contains) : ${label:="The $what includes \"$(__ez_clip $expected)\""} ;;
     regex) : ${label:="The $what matches /$expected/"} ;;
   esac
-  if __ez_match_text $mode $actual $expected; then __ez_pass
+  if __ez_match_text $mode "$actual" "$expected"; then __ez_pass
   else
     case $mode in
       exact) __ez_fail "Expected the $what to be:
@@ -277,7 +279,7 @@ expect_file() {
   [[ -z $mode ]] && { __ez_pass; return 0 }
   local actual=$(<$p; print -n x); actual=${actual%x}
   local m=$mode; [[ $m == content ]] && m=exact
-  if __ez_match_text $m $actual $expected; then __ez_pass
+  if __ez_match_text $m "$actual" "$expected"; then __ez_pass
   else __ez_fail "$rel contains:
 $(__ez_show $actual)"
   fi
@@ -383,6 +385,23 @@ expect_var() {
   elif [[ -z $isset ]]; then __ez_fail "\$$name isn't set when the script ends."
   elif (( $#r2 > 1 )) && [[ $value != ${r2[2]} ]]; then __ez_fail "\$$name is \"$(__ez_clip $value)\", not \"$(__ez_clip ${r2[2]})\"."
   else __ez_pass
+  fi
+}
+
+expect_pwd() {
+  local label="" message="" ; local -a rest
+  __ez_opts "$@"
+  (( $#rest == 1 )) || { __ez_internal "expect_pwd" "expect_pwd needs a folder (relative to the start, . for the start)"; return 0 }
+  local want=${rest[1]%/}
+  : ${label:="Ends in ${want/#./the starting folder}"}
+  __ez_state_ready || return 0
+  local have=$(<$__ez_ctx_state/pwd)
+  local base=${__ez_ctx_work:A}
+  local expected=$base; [[ $want != . ]] && expected=$base/$want
+  if [[ ${have:A} == ${expected:A} ]]; then __ez_pass
+  elif [[ $have == $base/* ]]; then __ez_fail "The script ended in ${have#$base/}, not $want."
+  elif [[ $have == $base ]]; then __ez_fail "The script ended in the starting folder, not $want."
+  else __ez_fail "The script ended in $have, outside the starting folder."
   fi
 }
 

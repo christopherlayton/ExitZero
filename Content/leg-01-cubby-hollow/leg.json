@@ -7,5 +7,10 @@
     "x": 0.119,
     "y": 0.731
   },
-  "briefing": "The drive is a jumble. Make a home for things."
+  "briefing": "The drive is a jumble. Make a home for things.",
+  "postcard": {
+    "title": "Postcard 2: The First Summer",
+    "place": "Badlands, South Dakota",
+    "text": "Sort the drive and 2005 comes first. Sort 2005 and its first trip is the Badlands. Whatever else happened that summer, it's where the archive begins: a folder called 2005 - Badlands."
+  }
 }

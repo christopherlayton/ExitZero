@@ -1,0 +1,13 @@
+{
+  "id": "cubby-hollow.make-a-home",
+  "title": "Make a Home",
+  "summary": "mkdir -p builds folders inside folders; touch makes empty files.",
+  "type": "script",
+  "miles": 60,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`mkdir -p sorted/2019/photos` makes all three folders at once.",
+    "`touch sorted/README.txt` makes an empty file."
+  ]
+}

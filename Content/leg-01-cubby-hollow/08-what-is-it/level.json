@@ -1,0 +1,13 @@
+{
+  "id": "cubby-hollow.what-is-it",
+  "title": "What Is It?",
+  "summary": "du says how much space; file says what kind of file.",
+  "type": "script",
+  "miles": 60,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`du -sh 2019` prints one total for the folder, human-readable.",
+    "`file README.txt` names the file's type."
+  ]
+}

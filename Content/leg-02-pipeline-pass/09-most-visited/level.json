@@ -1,0 +1,15 @@
+{
+  "id": "pipeline-pass.most-visited",
+  "title": "The Most Visited Town",
+  "summary": "Count every fuel stop by town, across all the years.",
+  "type": "script",
+  "miles": 100,
+  "par": 3,
+  "files": "glovebox",
+  "hints": [
+    "`tail -q -n +2 receipts/*.csv` prints every receipt from every year, without the headers (`-q` stops tail labelling each file).",
+    "`sort | uniq -c` counts how many times each town appears.",
+    "`sort -rn` sorts those counts biggest first; `head -n 1` keeps the top one.",
+    "`tail -q -n +2 receipts/*.csv | cut -d, -f2 | sort | uniq -c | sort -rn | head -n 1`"
+  ]
+}

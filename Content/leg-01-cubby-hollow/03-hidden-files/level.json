@@ -1,0 +1,14 @@
+{
+  "id": "cubby-hollow.hidden-files",
+  "title": "Hidden Files",
+  "summary": "ls -a shows the files whose names start with a dot.",
+  "type": "script",
+  "miles": 60,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "Run `ls -a` first to see what's hiding.",
+    "The hidden file's name starts with `.campsites`.",
+    "`cat .campsites.txt`"
+  ]
+}

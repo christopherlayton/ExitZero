@@ -1,0 +1,54 @@
+{
+  "id": "cubby-hollow.paths",
+  "title": "Paths",
+  "summary": "Absolute and relative paths, ~, . and ..",
+  "type": "briefing",
+  "miles": 30,
+  "hints": [
+    "A path that starts with `/` starts at the very top of the disk.",
+    "`..` is the folder one level up.",
+    "`~` is your home folder."
+  ],
+  "quiz": [
+    {
+      "prompt": "Which path is **absolute**, the same wherever you are?",
+      "choices": [
+        "`2019/notes.txt`",
+        "`/Users/mags/glovebox/2019`",
+        "`../2019`"
+      ],
+      "answer": 1,
+      "explain": "An absolute path starts with `/`, the root of the disk. The others are relative: they start from the current folder."
+    },
+    {
+      "prompt": "You're in `/Users/mags/glovebox/2019`. Where is `..`?",
+      "choices": [
+        "`/Users/mags/glovebox`",
+        "`/Users/mags/glovebox/2019/..`, a hidden folder",
+        "`/`"
+      ],
+      "answer": 0,
+      "explain": "`..` means the folder that contains this one, one step up the tree. `cd ..` goes there."
+    },
+    {
+      "prompt": "In `cp notes.txt ./backup`, what does the `.` mean?",
+      "choices": [
+        "Nothing; it's a typo",
+        "The current folder",
+        "A hidden file"
+      ],
+      "answer": 1,
+      "explain": "`.` is the current folder, so `./backup` is the `backup` folder right here. You'll see `./` again when running your own scripts: `./where.sh`."
+    },
+    {
+      "prompt": "What does `~` stand for at the start of a path?",
+      "choices": [
+        "Your home folder, e.g. `/Users/mags`",
+        "The root of the disk",
+        "The last folder you were in"
+      ],
+      "answer": 0,
+      "explain": "The shell replaces a leading `~` with your home folder, so `cd ~` always takes you home. (`cd -` goes back to the last folder.)"
+    }
+  ]
+}

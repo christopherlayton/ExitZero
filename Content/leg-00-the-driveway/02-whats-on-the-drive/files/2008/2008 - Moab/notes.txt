@@ -1,4 +1,0 @@
-Trip: Moab
-Year: 2008
-Nights: 14
-Miles: 1300

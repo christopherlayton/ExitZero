@@ -1,0 +1,14 @@
+{
+  "id": "pipeline-pass.head-and-tail",
+  "title": "Head and Tail",
+  "summary": "The first few receipts, and the last.",
+  "type": "script",
+  "miles": 60,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`head -n 3` keeps the first 3 lines of whatever it reads.",
+    "Skip the header first with `tail -n +2`, then take the first 3 with `head -n 3`.",
+    "For the last receipt, `tail -n 1 FILE` is enough."
+  ]
+}

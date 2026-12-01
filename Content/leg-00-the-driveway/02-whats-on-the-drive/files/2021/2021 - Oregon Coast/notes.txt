@@ -1,4 +1,0 @@
-Trip: Oregon Coast
-Year: 2021
-Nights: 15
-Miles: 1650

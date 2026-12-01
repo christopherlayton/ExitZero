@@ -7,5 +7,10 @@
     "x": 0.188,
     "y": 0.783
   },
-  "briefing": "The fuel receipts hold the route, if you can sift them."
+  "briefing": "The fuel receipts hold the route, if you can sift them.",
+  "postcard": {
+    "title": "Postcard 3: The Home Pump",
+    "place": "Kanab, Utah",
+    "text": "176 fuel receipts over nineteen years, from 44 towns. One town is on 39 of them, one for every trip on the drive: Kanab, Utah. Every trip started with a full tank at home."
+  }
 }

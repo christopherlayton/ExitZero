@@ -1,4 +1,0 @@
-Trip: Glacier
-Year: 2007
-Nights: 18
-Miles: 1050

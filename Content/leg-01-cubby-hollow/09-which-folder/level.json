@@ -1,0 +1,46 @@
+{
+  "id": "cubby-hollow.which-folder",
+  "title": "Which Folder?",
+  "summary": "Predict where cd ends up.",
+  "type": "predict",
+  "miles": 40,
+  "hints": [
+    "`..` always means one level up from wherever you are at that moment.",
+    "`a/b/..` is the same place as `a`."
+  ],
+  "quiz": [
+    {
+      "prompt": "What does `pwd` print?",
+      "code": "cd /usr/bin\ncd ..\npwd",
+      "choices": [
+        "/usr/bin",
+        "/usr",
+        "/"
+      ],
+      "answer": 1,
+      "explain": "From `/usr/bin`, `..` is one level up: `/usr`."
+    },
+    {
+      "prompt": "And this one?",
+      "code": "cd /usr\ncd ./bin/../lib\npwd",
+      "choices": [
+        "/usr/bin/lib",
+        "/usr/lib",
+        "/lib"
+      ],
+      "answer": 1,
+      "explain": "Read the path one step at a time: `.` stays in `/usr`, `bin` goes into `/usr/bin`, `..` comes back to `/usr`, and `lib` goes into `/usr/lib`."
+    },
+    {
+      "prompt": "What does this print?",
+      "code": "cd /\ncd usr/share\ncd ../..\npwd",
+      "choices": [
+        "/",
+        "/usr",
+        "/usr/share"
+      ],
+      "answer": 0,
+      "explain": "`usr/share` is two levels below `/`, so `../..` climbs back to `/`."
+    }
+  ]
+}

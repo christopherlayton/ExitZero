@@ -1,0 +1,13 @@
+{
+  "id": "driveway.read-the-readme",
+  "title": "Read the README",
+  "summary": "cat prints a file. What did Mags leave you?",
+  "type": "script",
+  "miles": 50,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`cat` prints the whole of a file.",
+    "`cat README.txt`"
+  ]
+}

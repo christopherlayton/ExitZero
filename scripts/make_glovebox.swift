@@ -7,13 +7,18 @@
 // their own copy under `files/`; scripts/validate_content.sh regenerates the drive into a
 // temporary folder and fails if Content/glovebox or any level's copy has drifted from it.
 //
-// First version (Step 3): one folder per year of trips, each with trip folders named
-// "YYYY - Place", each trip with notes.txt and a photos/ folder whose files are named every
-// which way (IMG_0042.JPG, img_42.jpeg, "photo 3.jpg", DSC00012.JPG). Plus README.txt and a
-// scripts/ folder. Later steps add the messes the curriculum needs (fuel receipt CSVs in three
-// date formats, Windows line endings, a duplicate trip folder, …). Hidden .DS_Store files are
-// not stored here: git and Finder both meddle with them, so levels that need them create them
-// in setup.sh inside the sandbox.
+// Contents: one folder per year of trips, each with trip folders named "YYYY - Place", each
+// trip with notes.txt and a photos/ folder whose files are named every which way
+// (IMG_0042.JPG, img_42.jpeg, "photo 3.jpg", DSC00012.JPG). README.txt, a scripts/ folder, a
+// hidden .campsites.txt, and receipts/fuel-YYYY.csv (date,town,state,gallons,price,total; every
+// trip starts with a fill-up at home in Kanab, UT). Messes planted for later legs: the receipts
+// use three date formats (MM/DD/YYYY up to 2010, YYYY-MM-DD 2011–2017, "D Mon YYYY" from 2018)
+// and fuel-2016.csv has Windows (CRLF) line endings. Hidden .DS_Store files are not stored here:
+// git and Finder both meddle with them, so levels that need them create them in setup.sh inside
+// the sandbox.
+//
+// History: Step 3 wrote the year, trip, README and scripts parts; Step 6 added receipts and
+// .campsites.txt (drawn after everything else, so the earlier parts didn't change).
 //
 // Only Foundation is used. Places are real; Mags and her trips are made up.
 import Foundation
@@ -120,6 +125,76 @@ for year in years {
             try write("\(trip)/photos/\(name)", "not really a photo: \(place) \(year) #\(n)\n")
         }
     }
+}
+
+// MARK: - Step 6: fuel receipts and a hidden file
+// Drawn from the same generator *after* everything above, so adding them changed nothing that
+// was already on the drive.
+
+try write(".campsites.txt", """
+    Campsites worth going back to (don't tell anyone):
+    - Muley Point, Utah
+    - Alstrom Point, Utah
+    - Kaiser Pass, California
+
+    """)
+
+// Towns where Mags bought fuel near each place, with their states.
+let fuelTowns: [String: [(String, String)]] = [
+    "Utah": [("Moab", "UT"), ("Green River", "UT"), ("Hanksville", "UT")],
+    "Big Sur": [("Monterey", "CA"), ("Cambria", "CA"), ("Salinas", "CA")],
+    "Badlands": [("Wall", "SD"), ("Rapid City", "SD"), ("Kadoka", "SD")],
+    "Olympic Peninsula": [("Port Angeles", "WA"), ("Forks", "WA"), ("Aberdeen", "WA")],
+    "Joshua Tree": [("Twentynine Palms", "CA"), ("Yucca Valley", "CA"), ("Indio", "CA")],
+    "Glacier": [("Whitefish", "MT"), ("Browning", "MT"), ("Kalispell", "MT")],
+    "Outer Banks": [("Nags Head", "NC"), ("Hatteras", "NC"), ("Manteo", "NC")],
+    "Ozarks": [("Harrison", "AR"), ("Branson", "MO"), ("Jasper", "AR")],
+    "Grand Canyon": [("Tusayan", "AZ"), ("Williams", "AZ"), ("Flagstaff", "AZ")],
+    "Death Valley": [("Beatty", "NV"), ("Lone Pine", "CA"), ("Pahrump", "NV")],
+    "Oregon Coast": [("Newport", "OR"), ("Florence", "OR"), ("Coos Bay", "OR")],
+    "Black Hills": [("Custer", "SD"), ("Hill City", "SD"), ("Rapid City", "SD")],
+    "Moab": [("Moab", "UT"), ("Monticello", "UT"), ("Green River", "UT")],
+    "Yellowstone": [("West Yellowstone", "MT"), ("Gardiner", "MT"), ("Cody", "WY")],
+    "Zion": [("Springdale", "UT"), ("Hurricane", "UT"), ("St. George", "UT")],
+    "White Sands": [("Alamogordo", "NM"), ("Las Cruces", "NM"), ("Tularosa", "NM")],
+    "Great Smoky Mountains": [("Gatlinburg", "TN"), ("Cherokee", "NC"), ("Pigeon Forge", "TN")],
+    "Acadia": [("Bar Harbor", "ME"), ("Ellsworth", "ME"), ("Bangor", "ME")],
+    "Sedona": [("Sedona", "AZ"), ("Cottonwood", "AZ"), ("Flagstaff", "AZ")],
+    "Sierra Nevada": [("Bishop", "CA"), ("Mammoth Lakes", "CA"), ("Lee Vining", "CA")],
+]
+let months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+func receiptDate(_ year: Int, _ month: Int, _ day: Int) -> String {
+    switch year {
+    case ...2010: String(format: "%02d/%02d/%04d", month, day, year)
+    case 2011...2017: String(format: "%04d-%02d-%02d", year, month, day)
+    default: "\(day) \(months[month - 1]) \(year)"
+    }
+}
+
+// The trips again, in the order written above, read back from the folders on disk.
+for year in years {
+    let tripFolders = try fm.contentsOfDirectory(atPath: output.appendingPathComponent("\(year)").path).sorted()
+    var lines = ["date,town,state,gallons,price,total"]
+    // A rough price per gallon for the year (made up, rising over time with some wobble).
+    let basePrice = 2.10 + Double(year - 2005) * 0.07 + Double(roll(-20...20)) / 100
+    var month = roll(3...6)
+    for folder in tripFolders {
+        let place = String(folder.dropFirst("\(year) - ".count))
+        var day = roll(1...20)
+        func stop(_ town: (String, String)) {
+            let gallons = Double(roll(90...240)) / 10
+            let price = basePrice + Double(roll(-15...25)) / 100
+            lines.append(String(format: "%@,%@,%@,%.1f,%.2f,%.2f", receiptDate(year, month, day), town.0, town.1,
+                                gallons, price, gallons * price))
+            day = min(day + roll(1...3), 28)
+        }
+        stop(("Kanab", "UT"))   // home: every trip starts with a full tank
+        for _ in 0..<roll(2...5) { stop(pick(fuelTowns[place] ?? [("Kanab", "UT")])) }
+        month = min(month + roll(1...3), 12)
+    }
+    let ending = year == 2016 ? "\r\n" : "\n"   // one file saved on a Windows machine
+    try write("receipts/fuel-\(year).csv", lines.joined(separator: ending) + ending)
 }
 
 print("Wrote the glovebox drive (seed \(seed), \(years.count) years) to \(output.path)")

@@ -99,7 +99,9 @@ struct LongHaulStep: Hashable, Sendable, Decodable {
 ///   with others, see `run_script`).
 /// - `portable: true` means the solution must also pass under Bash 3.2 (the validator checks).
 /// - `shellcheck_allow` lists ShellCheck codes the solution may trigger (e.g. "SC2086").
-/// - `glovebox: true` means `files/` is part of the glovebox drive and must match it exactly.
+/// - `"files": "glovebox"` runs the level in a fresh copy of the whole glovebox drive (no files/
+///   folder needed); `glovebox: true` means the level's own `files/` is a subset of the drive and
+///   must match it exactly.
 /// - Briefing and Predict levels have a `quiz` list instead of script files.
 struct Level: Identifiable, Hashable, Sendable {
     let id: String

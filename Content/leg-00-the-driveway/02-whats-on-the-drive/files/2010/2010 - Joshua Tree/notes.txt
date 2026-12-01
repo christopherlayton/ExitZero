@@ -1,4 +1,0 @@
-Trip: Joshua Tree
-Year: 2010
-Nights: 10
-Miles: 1800

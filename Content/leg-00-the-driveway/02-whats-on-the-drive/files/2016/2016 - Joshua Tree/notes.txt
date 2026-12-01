@@ -1,4 +1,0 @@
-Trip: Joshua Tree
-Year: 2016
-Nights: 5
-Miles: 1000

@@ -1,4 +1,0 @@
-Trip: Joshua Tree
-Year: 2012
-Nights: 16
-Miles: 1600

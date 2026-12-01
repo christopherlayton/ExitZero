@@ -1,4 +1,0 @@
-Trip: Glacier
-Year: 2014
-Nights: 14
-Miles: 1000

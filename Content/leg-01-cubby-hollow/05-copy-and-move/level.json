@@ -1,0 +1,14 @@
+{
+  "id": "cubby-hollow.copy-and-move",
+  "title": "Copy and Move",
+  "summary": "cp copies, mv moves (and renames).",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "Make the folders first: `mkdir backup tools`.",
+    "`cp README.txt backup/` copies the file into backup.",
+    "`mv scripts/where.sh tools/` moves the script."
+  ]
+}

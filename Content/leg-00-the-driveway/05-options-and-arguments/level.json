@@ -1,0 +1,14 @@
+{
+  "id": "driveway.options-and-arguments",
+  "title": "Options and Arguments",
+  "summary": "How big is the README? wc with an option and an argument.",
+  "type": "script",
+  "miles": 50,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`wc` counts lines, words and bytes. An option picks just one of them.",
+    "`-c` counts bytes (characters, for plain English text).",
+    "`wc -c README.txt`"
+  ]
+}

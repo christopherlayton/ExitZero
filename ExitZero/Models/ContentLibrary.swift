@@ -38,7 +38,8 @@ struct ContentLibrary: Sendable {
     }
 
     static func load(from root: URL) throws -> ContentLibrary {
-        var legs = try subfolders(of: root, prefix: "leg-").map(loadLeg)
+        let glovebox = root.appending(path: "glovebox", directoryHint: .isDirectory)
+        var legs = try subfolders(of: root, prefix: "leg-").map { try loadLeg(at: $0, glovebox: glovebox) }
         legs.sort { $0.id < $1.id }
 
         var seenLegs = Set<Int>()
@@ -62,7 +63,7 @@ struct ContentLibrary: Sendable {
 
     // MARK: - Loading
 
-    private static func loadLeg(at folder: URL) throws -> Leg {
+    private static func loadLeg(at folder: URL, glovebox: URL) throws -> Leg {
         let json = folder.appending(path: "leg.json")
         let file: LegFile = try decode(json)
         if let number = Int(folder.lastPathComponent.dropFirst(4).prefix(2)), number != file.id {
@@ -73,7 +74,7 @@ struct ContentLibrary: Sendable {
                       isOptional: file.optional ?? false, briefing: file.briefing ?? "", postcard: file.postcard)
         leg.levels = try subfolders(of: folder)
             .filter { FileManager.default.fileExists(atPath: $0.appending(path: "level.json").path) }
-            .map(loadLevel)
+            .map { try loadLevel(at: $0, glovebox: glovebox) }
         if !leg.levels.isEmpty, leg.postcard == nil {
             throw ContentError.badJSON(json.path, "a leg with levels needs a \"postcard\" (see STORY.md)")
         }
@@ -88,7 +89,7 @@ struct ContentLibrary: Sendable {
         return leg
     }
 
-    private static func loadLevel(at folder: URL) throws -> Level {
+    private static func loadLevel(at folder: URL, glovebox: URL) throws -> Level {
         let json = folder.appending(path: "level.json")
         let file: LevelFile = try decode(json)
         if file.type.isQuiz, (file.quiz ?? []).isEmpty {
@@ -109,7 +110,11 @@ struct ContentLibrary: Sendable {
         func code(_ name: String) throws -> String {
             file.type.isQuiz ? ((try? text(folder, name)) ?? "") : try text(folder, name)
         }
-        let files = folder.appending(path: "files", directoryHint: .isDirectory)
+        // `"files": "glovebox"` runs the level in a copy of the whole drive; otherwise its own files/.
+        if let name = file.files, name != "glovebox" {
+            throw ContentError.badJSON(json.path, "\"files\" can only be \"glovebox\" (or leave it out and use a files/ folder)")
+        }
+        let files = file.files == "glovebox" ? glovebox : folder.appending(path: "files", directoryHint: .isDirectory)
         // Quiz levels default to par = one answer per question (every one right first time).
         let par = file.par ?? (file.type.isQuiz ? file.quiz?.count ?? 2 : 2)
         return Level(
@@ -208,4 +213,5 @@ private struct LevelFile: Decodable {
     let portable: Bool?
     let shellcheckAllow: [String]?
     let glovebox: Bool?
+    let files: String?
 }

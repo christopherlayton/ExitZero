@@ -1,4 +1,0 @@
-Trip: Death Valley
-Year: 2011
-Nights: 11
-Miles: 1650

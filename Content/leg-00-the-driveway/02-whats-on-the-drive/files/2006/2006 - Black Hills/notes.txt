@@ -1,4 +1,0 @@
-Trip: Black Hills
-Year: 2006
-Nights: 15
-Miles: 1250

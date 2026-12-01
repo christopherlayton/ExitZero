@@ -1,0 +1,17 @@
+{
+  "id": "cubby-hollow.up-and-down",
+  "title": "Up and Down",
+  "summary": "Into a trip folder, read the notes, and back up with ..",
+  "type": "script",
+  "miles": 60,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "The folder name has spaces, so put the path in double quotes: `cd \"2019/2019 - Black Hills\"`.",
+    "Inside the trip folder, `cat notes.txt` prints the notes.",
+    "`cd ../..` goes up two levels, back to where you started."
+  ],
+  "shellcheck_allow": [
+    "SC2164"
+  ]
+}

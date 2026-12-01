@@ -17,6 +17,7 @@
 #            Predict questions have code, which is run in the level's shell, and what it prints
 #            must match the right choice and no other ("match_output": false skips this,
 #            "run": false skips running).
+#            `"files": "glovebox"`: the level runs in a copy of the whole drive.
 #            `"glovebox": true`: every file under files/ is identical to the same file in a
 #            freshly generated glovebox drive.
 # Campfire:  review.json cards have unique ids, belong to a level in the leg and have a known
@@ -169,6 +170,11 @@ for leg in $content/leg-*(N/); do
 
     files_arg=""
     [[ -d $folder/files ]] && files_arg=${folder:A}/files
+    case $($JQ -r '.files // ""' $lj) in
+      glovebox) files_arg=${content:A}/glovebox ;;
+      "") ;;
+      *) problem "\"files\" can only be \"glovebox\"" ;;
+    esac
     make_job() {   # code-file shell
       $JQ -n --rawfile c $1 --arg s $2 --rawfile k $folder/check.zsh --arg f "$files_arg" \
         --arg setup "$([[ -f $folder/setup.sh ]] && cat $folder/setup.sh)" \

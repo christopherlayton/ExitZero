@@ -1,4 +1,0 @@
-Trip: Glacier
-Year: 2022
-Nights: 11
-Miles: 200

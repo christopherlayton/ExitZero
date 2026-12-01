@@ -1,0 +1,14 @@
+{
+  "id": "pipeline-pass.sort-and-uniq",
+  "title": "Sort and Uniq",
+  "summary": "Each 2019 town once, in alphabetical order.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`uniq` only removes a repeat that comes *right after* the same line.",
+    "So sort first: `sort | uniq`.",
+    "`tail -n +2 receipts/fuel-2019.csv | cut -d, -f2 | sort | uniq`"
+  ]
+}

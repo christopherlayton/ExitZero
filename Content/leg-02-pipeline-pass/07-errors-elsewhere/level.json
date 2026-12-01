@@ -1,0 +1,13 @@
+{
+  "id": "pipeline-pass.errors-elsewhere",
+  "title": "Errors Elsewhere",
+  "summary": "2> sends error messages to their own file.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`2>` redirects stream 2, stderr.",
+    "`ls receipts nowhere 2> errors.txt`"
+  ]
+}

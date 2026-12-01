@@ -1,0 +1,54 @@
+{
+  "id": "driveway.help-yourself",
+  "title": "Help Yourself",
+  "summary": "man pages, --help, history and Tab.",
+  "type": "briefing",
+  "miles": 30,
+  "hints": [
+    "Mac commands mostly come from BSD Unix, and BSD tools rarely know `--help`.",
+    "`man` is short for manual.",
+    "The Up arrow brings back the last command you typed."
+  ],
+  "quiz": [
+    {
+      "prompt": "On a Mac, you type `ls --help`. What happens?",
+      "choices": [
+        "ls prints a full help page",
+        "ls says `unrecognized option` and prints a one-line usage summary",
+        "The shell says `command not found`"
+      ],
+      "answer": 1,
+      "explain": "The Mac's `ls` is the BSD version, which has no `--help` option. It complains and shows a short usage line. GNU tools on Linux do understand `--help`. For the full story on a Mac, use `man ls`."
+    },
+    {
+      "prompt": "Which command shows the full manual page for `ls`?",
+      "choices": [
+        "`help ls`",
+        "`man ls`",
+        "`ls -h`"
+      ],
+      "answer": 1,
+      "explain": "`man ls` opens the manual page: press Space for the next page, `/word` to search, `q` to quit. (`ls -h` means human-readable sizes, and `help` only covers commands built into the shell.)"
+    },
+    {
+      "prompt": "You're typing `cd 2019/2019 - Bl` and press Tab. What does Tab do?",
+      "choices": [
+        "Inserts a tab character",
+        "Completes the name, if only one thing starts that way",
+        "Runs the command"
+      ],
+      "answer": 1,
+      "explain": "Tab completion fills in the rest of a file or command name, adding a backslash before spaces. If several names match, press Tab again to see them. It saves typing and spelling mistakes."
+    },
+    {
+      "prompt": "You want to run the command you typed a minute ago again. What's quickest?",
+      "choices": [
+        "Press the Up arrow, then Return",
+        "Type `history -run`",
+        "Close Terminal and start again"
+      ],
+      "answer": 0,
+      "explain": "The Up arrow steps back through your **history**, the commands you've run before. `history` lists them, and in zsh and Bash `!!` repeats the last one."
+    }
+  ]
+}

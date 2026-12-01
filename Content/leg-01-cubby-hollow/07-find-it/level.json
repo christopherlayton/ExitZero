@@ -1,0 +1,14 @@
+{
+  "id": "cubby-hollow.find-it",
+  "title": "Find It",
+  "summary": "find searches a whole tree by name.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "hints": [
+    "`find` takes the folder to search first, then what to look for.",
+    "`-name notes.txt` matches files with exactly that name.",
+    "`find 2019 -name notes.txt`"
+  ]
+}

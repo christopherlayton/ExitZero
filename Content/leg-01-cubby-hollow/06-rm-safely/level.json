@@ -1,0 +1,13 @@
+{
+  "id": "cubby-hollow.rm-safely",
+  "title": "rm, Carefully",
+  "summary": "rm deletes for good. Delete only what you mean to.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "hints": [
+    "List the junk folder first: `ls junk`.",
+    "Name each file to delete: `rm junk/old-1.tmp junk/old-2.tmp junk/old-3.tmp`.",
+    "`rmdir` removes a folder only if it's empty; that's the safe way to delete the empty one."
+  ]
+}
