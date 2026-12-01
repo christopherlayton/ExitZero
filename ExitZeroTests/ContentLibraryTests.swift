@@ -17,7 +17,7 @@ struct ContentLibraryTests {
     }
 
     @Test func legsZeroToTwoHaveTheirLevels() throws {
-        #expect(library.legs.prefix(3).map(\.levels.count) == [7, 9, 9])
+        #expect(library.legs.prefix(3).map(\.levels.count) == [7, 9, 10])
         let laterLegsEmpty = library.legs.dropFirst(3).allSatisfy { $0.levels.isEmpty }
         #expect(laterLegsEmpty)
         let driveway = try #require(library.legs.first)
@@ -44,6 +44,19 @@ struct ContentLibraryTests {
                 count += 1
             }
             #expect(count > 0)
+        }
+    }
+
+    @Test func dataBankCopiesMatchTheBank() throws {
+        let bank = try #require(Bundle.main.url(forResource: "data-bank", withExtension: nil, subdirectory: "Content"))
+        let users = library.levels.filter { !$0.dataBankFiles.isEmpty }
+        #expect(!users.isEmpty)
+        for level in users {
+            let files = try #require(level.filesFolder)
+            for name in level.dataBankFiles {
+                #expect(try Data(contentsOf: files.appending(path: name)) == Data(contentsOf: bank.appending(path: name)),
+                        "\(level.id): \(name)")
+            }
         }
     }
 

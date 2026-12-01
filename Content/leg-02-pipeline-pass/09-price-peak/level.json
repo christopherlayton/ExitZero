@@ -1,0 +1,15 @@
+{
+  "id": "pipeline-pass.price-peak",
+  "title": "Price Peak",
+  "summary": "Real data: the week US gas cost the most, with sort -t, -k2 -n.",
+  "type": "script",
+  "miles": 70,
+  "par": 2,
+  "data_bank": ["gasoline-weekly.csv"],
+  "hints": [
+    "Skip the header line first, or it gets sorted in with the data.",
+    "`sort -t, -k2 -n` sorts by the second comma-separated field, as a number.",
+    "The biggest number ends up last: `tail -n 1`.",
+    "`tail -n +2 gasoline-weekly.csv | sort -t, -k2 -n | tail -n 1`"
+  ]
+}

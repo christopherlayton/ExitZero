@@ -18,6 +18,7 @@
 #            must match the right choice and no other ("match_output": false skips this,
 #            "run": false skips running).
 #            `"files": "glovebox"`: the level runs in a copy of the whole drive.
+#            `"data_bank": ["name.csv"]`: files/name.csv is identical to Content/data-bank/name.csv.
 #            `"glovebox": true`: every file under files/ is identical to the same file in a
 #            freshly generated glovebox drive.
 # Campfire:  review.json cards have unique ids, belong to a level in the leg and have a known
@@ -208,6 +209,12 @@ for leg in $content/leg-*(N/); do
       if report=$(/opt/homebrew/bin/shellcheck $sc_opts $folder/solution.$ext 2>&1); then ok "solution is ShellCheck-clean"
       else problem "ShellCheck: ${report//$folder\//}"; fi
     fi
+
+    for name in ${(f)"$($JQ -r '(.data_bank // [])[]' $lj)"}; do
+      if [[ ! -f $content/data-bank/$name ]]; then problem "data_bank lists $name, which isn't in $content/data-bank"
+      elif cmp -s $folder/files/$name $content/data-bank/$name; then ok "files/$name matches the data bank"
+      else problem "files/$name differs from $content/data-bank/$name (or is missing)"; fi
+    done
 
     if [[ $($JQ -r '.glovebox // false' $lj) == true ]]; then
       if [[ ! -d $folder/files ]]; then problem "\"glovebox\": true but there's no files/ folder"

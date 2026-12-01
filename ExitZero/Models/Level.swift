@@ -102,6 +102,8 @@ struct LongHaulStep: Hashable, Sendable, Decodable {
 /// - `"files": "glovebox"` runs the level in a fresh copy of the whole glovebox drive (no files/
 ///   folder needed); `glovebox: true` means the level's own `files/` is a subset of the drive and
 ///   must match it exactly.
+/// - `"data_bank": ["x.csv"]` lists data-bank files the level keeps a copy of in `files/`; the
+///   validator and a test check the copies match `Content/data-bank/`.
 /// - Briefing and Predict levels have a `quiz` list instead of script files.
 struct Level: Identifiable, Hashable, Sendable {
     let id: String
@@ -126,6 +128,7 @@ struct Level: Identifiable, Hashable, Sendable {
     var portable = false
     var shellcheckAllow: [String] = []
     var usesGlovebox = false
+    var dataBankFiles: [String] = []
 
     var lesson = ""
     var starterCode = ""

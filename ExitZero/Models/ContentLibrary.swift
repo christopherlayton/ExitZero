@@ -123,6 +123,7 @@ struct ContentLibrary: Sendable {
             timeLimit: file.timeLimit ?? 10, quiz: file.quiz, steps: file.steps,
             args: file.args ?? [], stdin: file.stdin ?? "", portable: file.portable ?? false,
             shellcheckAllow: file.shellcheckAllow ?? [], usesGlovebox: file.glovebox ?? false,
+            dataBankFiles: file.dataBank ?? [],
             lesson: try text(folder, "lesson.md"),
             starterCode: try code("starter.\(ext)"),
             solutionCode: try code("solution.\(ext)"),
@@ -214,4 +215,5 @@ private struct LevelFile: Decodable {
     let shellcheckAllow: [String]?
     let glovebox: Bool?
     let files: String?
+    let dataBank: [String]?
 }
