@@ -8,7 +8,7 @@ the story is in `STORY.md`.
 ## How to work in this repo
 - When asked to "do the next step", read `PLAN.md`, do the first unchecked step only, then tick its box and add a dated line to the Decisions log.
 - Finish each session with the app building. If a step can't be finished, write what's left under that step in `PLAN.md`.
-- Commit at the end of each step, then push `main` to origin (github.com/christopherlayton/ExitZero, private for now; don't change its visibility unless asked).
+- Commit at the end of each step, then push `main` to origin (github.com/christopherlayton/ExitZero, public since 2026-12-01).
 - When porting a piece from Sample Space, read its entry in Sample Space's `PLAN.md` decisions log first, and keep what was learned there (e.g. TextKit 1 editor, missing keys in saves decode as defaults).
 
 ## Build
