@@ -1,0 +1,14 @@
+{
+  "id": "pipeline-pass.wrong-town",
+  "title": "The Wrong Town",
+  "summary": "Breakdown: a counting pipeline that names the wrong town.",
+  "type": "breakdown",
+  "miles": 80,
+  "par": 3,
+  "files": "glovebox",
+  "hints": [
+    "Run it and look at the town it prints. Is it the most visited, or the least?",
+    "`sort -n` puts the smallest count first. Biggest first needs `-r` as well.",
+    "There's a second bug: the header line `town` gets counted too. Skip it with `tail -n +2`."
+  ]
+}

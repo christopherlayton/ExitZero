@@ -100,8 +100,8 @@ struct LevelView: View {
 
     private var bugReport: some View {
         Label {
-            Text("**Breakdown:** this script is broken. Run it, read what the shell says, and fix it. "
-                 + "Reset brings the broken version back.")
+            Text("**Breakdown:** this script is broken. Run it, read what the shell says (and what the "
+                 + "Inspection tab says), and fix it. Reset brings the broken version back.")
                 .fixedSize(horizontal: false, vertical: true)
         } icon: {
             Image(systemName: "wrench.and.screwdriver.fill").foregroundStyle(Theme.fail)
@@ -113,12 +113,27 @@ struct LevelView: View {
         .background(Theme.fail.opacity(0.1))
     }
 
+    private var finderBar: some View {
+        Label {
+            Text("**Finder Translate:** the lesson shows someone doing this in Finder. Write the commands that do the same.")
+                .fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            Image(systemName: "macwindow").foregroundStyle(Theme.accent)
+        }
+        .font(.callout)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.accent.opacity(0.1))
+    }
+
     private func codeWorkspace(_ session: LevelSession) -> some View {
         VSplitView {
             VStack(spacing: 0) {
                 actionBar(session)
                 Divider()
                 if level.type == .breakdown { bugReport }
+                if level.type == .finderTranslate { finderBar }
                 CodeEditor(text: Bindable(session).code, shell: level.shell, fontSize: codeFontSize)
             }
             .frame(minHeight: 200, idealHeight: 360)

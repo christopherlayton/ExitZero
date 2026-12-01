@@ -156,6 +156,15 @@ for leg in $content/leg-*(N/); do
       continue
     fi
 
+    if [[ $type == finder_translate ]]; then
+      $JQ -e '.finder | (.folder | type == "string") and (.steps | length > 0)
+          and all(.steps[]; .action | IN("select","new_folder","move","copy","rename","trash","duplicate","open"))' $lj >/dev/null 2>&1 \
+        || problem "a finder_translate level needs a \"finder\" object with a folder and known steps"
+    fi
+    if [[ $type == breakdown ]]; then
+      grep -q . $folder/starter.$ext 2>/dev/null || problem "a breakdown level's starter is the broken script, so it can't be empty"
+    fi
+
     if [[ $type == garage ]]; then
       $JQ -e '.garage | (.tool | type == "string") and ((.goals // []) | length > 0)' $lj >/dev/null 2>&1 \
         || problem "a garage level needs a \"garage\" object with a tool and goals"

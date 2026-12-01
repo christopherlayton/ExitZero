@@ -111,6 +111,14 @@ struct ContentLibrary: Sendable {
                 }
             }
         }
+        if file.type == .finderTranslate {
+            guard let finder = file.finder, !finder.steps.isEmpty else {
+                throw ContentError.badJSON(json.path, "a finder_translate level needs a \"finder\" object with steps")
+            }
+            for step in finder.steps where !FinderScene.actions.contains(step.action) {
+                throw ContentError.badJSON(json.path, "unknown Finder action \"\(step.action)\"")
+            }
+        }
         if file.type == .longHaul, (file.steps ?? []).count < 2 {
             throw ContentError.badJSON(json.path, "a long_haul level needs a \"steps\" list with at least two steps")
         }
@@ -130,7 +138,7 @@ struct ContentLibrary: Sendable {
         return Level(
             id: file.id, title: file.title, summary: file.summary ?? "", type: file.type, shell: shell,
             miles: file.miles, par: par, hints: file.hints ?? [], unlocks: file.unlocks,
-            timeLimit: file.timeLimit ?? 10, quiz: file.quiz, steps: file.steps, garage: file.garage,
+            timeLimit: file.timeLimit ?? 10, quiz: file.quiz, steps: file.steps, garage: file.garage, finder: file.finder,
             args: file.args ?? [], stdin: file.stdin ?? "", portable: file.portable ?? false,
             shellcheckAllow: file.shellcheckAllow ?? [], usesGlovebox: file.glovebox ?? false,
             dataBankFiles: file.dataBank ?? [],
@@ -220,6 +228,7 @@ private struct LevelFile: Decodable {
     let quiz: [QuizQuestion]?
     let steps: [LongHaulStep]?
     let garage: GarageSpec?
+    let finder: FinderScene?
     let args: [String]?
     let stdin: String?
     let portable: Bool?

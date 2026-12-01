@@ -15,6 +15,9 @@ struct OutputPanel: View {
                     Text("Terminal").tag(LevelSession.OutputTab.terminal)
                     Text(filesTitle).tag(LevelSession.OutputTab.files)
                     Text("Trace").tag(LevelSession.OutputTab.trace)
+                    if !session.isTerminal {
+                        Text(inspectionTitle).tag(LevelSession.OutputTab.inspection)
+                    }
                     if !session.level.checkCode.isEmpty {
                         Text(checksTitle).tag(LevelSession.OutputTab.checks)
                     }
@@ -34,6 +37,7 @@ struct OutputPanel: View {
                 case .terminal: TerminalView(session: session)
                 case .files: FilesView(session: session)
                 case .trace: TraceView(session: session)
+                case .inspection: InspectionView(session: session)
                 case .checks: ChecksView(session: session)
                 }
             }
@@ -47,6 +51,11 @@ struct OutputPanel: View {
         let changed = FileChange.compare(before: result.treeBefore, after: result.treeAfter)
             .filter { $0.status != .unchanged }.count
         return changed == 0 ? "Files" : "Files (\(changed))"
+    }
+
+    private var inspectionTitle: String {
+        guard let inspection = session.inspection, !session.inspecting else { return "Inspection" }
+        return inspection.findings.isEmpty ? "Inspection ✓" : "Inspection (\(inspection.findings.count))"
     }
 
     private var checksTitle: String {
@@ -360,6 +369,72 @@ private struct TraceView: View {
                             symbol: "list.bullet.indent")
             }
         }
+    }
+}
+
+// MARK: - Inspection
+
+private struct InspectionView: View {
+    let session: LevelSession
+
+    var body: some View {
+        if session.inspecting {
+            HStack { ProgressView().controlSize(.small); Text("Inspecting…") }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else if let inspection = session.inspection {
+            if let problem = inspection.problem {
+                placeholder(problem, symbol: "exclamationmark.triangle")
+            } else if inspection.findings.isEmpty {
+                placeholder(inspection.shell == .zsh
+                            ? "zsh can read every line of this script. (ShellCheck doesn't understand zsh, so that's all "
+                                + "that's checked for zsh code.)"
+                            : "**Clean inspection.** ShellCheck found nothing to point out.",
+                            symbol: "checkmark.seal")
+            } else {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(inspection.shell == .zsh ? "zsh couldn't read the script:"
+                             : "ShellCheck reads your script without running it and points out likely bugs. "
+                                + "These don't stop a Check, but they're worth fixing.")
+                            .font(.callout).foregroundStyle(.secondary)
+                        ForEach(inspection.findings) { finding in FindingRow(finding: finding) }
+                    }
+                    .padding(14)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .textSelection(.enabled)
+                }
+            }
+        } else {
+            placeholder("Press **Run** or **Check** and your script is also inspected by "
+                        + (session.level.shell == .zsh ? "zsh's syntax check." : "ShellCheck, which reads code for likely bugs."),
+                        symbol: "magnifyingglass")
+        }
+    }
+}
+
+private struct FindingRow: View {
+    let finding: Inspection.Finding
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Image(systemName: finding.level == .error ? "xmark.octagon.fill"
+                  : finding.level == .warning ? "exclamationmark.triangle.fill" : "info.circle.fill")
+                .foregroundStyle(finding.level == .error ? Theme.fail : finding.level == .warning ? Theme.warn : Theme.accent)
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(spacing: 8) {
+                    Text("Line \(finding.line)").font(.caption.monospacedDigit().weight(.semibold))
+                    if let link = finding.link {
+                        Link("SC\(finding.code)", destination: link).font(.caption.monospacedDigit())
+                    }
+                }
+                Text(AttributedString.inlineMarkdown(finding.plainReason ?? finding.message))
+                    .fixedSize(horizontal: false, vertical: true)
+                if finding.plainReason != nil {
+                    Text(finding.message).font(.caption).foregroundStyle(.secondary)
+                }
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 

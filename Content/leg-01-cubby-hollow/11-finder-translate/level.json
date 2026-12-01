@@ -1,0 +1,24 @@
+{
+  "id": "cubby-hollow.finder-translate",
+  "title": "From Finder to Shell",
+  "summary": "Finder Translate: do what the Finder steps do, with mkdir and mv.",
+  "type": "finder_translate",
+  "miles": 70,
+  "par": 2,
+  "files": "glovebox",
+  "finder": {
+    "folder": "glovebox",
+    "items": ["2019/", "2021/", "README.txt", "receipts/", "scripts/"],
+    "steps": [
+      {"action": "new_folder", "name": "archive", "caption": "File ▸ New Folder, and name it `archive`"},
+      {"action": "select", "items": ["README.txt"], "caption": "Click `README.txt` to select it"},
+      {"action": "move", "items": ["README.txt"], "to": "archive", "caption": "Drag it onto `archive`"},
+      {"action": "rename", "from": "archive", "to": "old-notes", "caption": "Click the folder's name and rename it `old-notes`"}
+    ]
+  },
+  "hints": [
+    "New Folder is `mkdir`, dragging into a folder is `mv`, and renaming is also `mv`.",
+    "`mkdir archive`, then `mv README.txt archive/`, then `mv archive old-notes`.",
+    "You could skip a step and make `old-notes` straight away; the result is what's checked."
+  ]
+}

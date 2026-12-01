@@ -19,7 +19,7 @@ struct CheckResult: Hashable, Sendable, Decodable {
 @MainActor @Observable
 final class LevelSession {
     enum OutputTab: String, CaseIterable, Identifiable {
-        case terminal, files, trace, checks
+        case terminal, files, trace, inspection, checks
         var id: Self { self }
     }
 
@@ -52,6 +52,10 @@ final class LevelSession {
     var traceOn = false
     /// The file open in the Files tab's viewer.
     var selectedFile: String?
+    /// ShellCheck's (or `zsh -n`'s) view of the code at the last Run or Check.
+    private(set) var inspection: Inspection?
+    private(set) var inspecting = false
+    private var inspectTask: Task<Void, Never>?
 
     // Attempt
     private(set) var hintsShown = 0
@@ -194,6 +198,7 @@ final class LevelSession {
         activity = check ? .checking : .running
         defer { if generation == thisRun { activity = .idle } }
 
+        if terminal == nil { inspect() }
         var job = level.job(code: code, check: check)
         job.captureFiles = true
         job.trace = traceOn && !check
@@ -219,6 +224,23 @@ final class LevelSession {
         guard !Task.isCancelled, generation == thisRun else { return }
         apply(result, check: check)
     }
+
+    /// Inspects the code in the editor (in the background; the Inspection tab shows it).
+    func inspect() {
+        guard let engine else { return }
+        let code = self.code, shell = level.shell
+        inspectTask?.cancel()
+        inspecting = true
+        inspectTask = Task {
+            let result = try? await engine.run(Inspection.job(code: code, shell: shell))
+            guard !Task.isCancelled else { return }
+            inspection = result.map { Inspection.parse($0, shell: shell) }
+            inspecting = false
+        }
+    }
+
+    /// Waits for the inspection (for tests).
+    func waitForInspection() async { await inspectTask?.value }
 
     /// Shows a run's result and, for a Check, scores it. (Separate from `perform` so tests
     /// can feed results in.)

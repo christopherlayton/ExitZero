@@ -12,7 +12,12 @@ struct LessonView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     header
-                    MarkdownView(markdown: level.lesson)
+                    MarkdownView(markdown: level.lesson) { name in
+                        if name == "gui", let finder = level.finder { AnyView(FinderCardsView(scene: finder)) } else { nil }
+                    }
+                    if let finder = level.finder, !level.lesson.contains("{{gui}}") {
+                        FinderCardsView(scene: finder)
+                    }
                     hints
                     if session.solutionShown, !level.solutionCode.isEmpty { solution.id("solution") }
                 }

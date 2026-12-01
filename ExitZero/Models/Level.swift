@@ -127,6 +127,8 @@ struct Level: Identifiable, Hashable, Sendable {
     var steps: [LongHaulStep]? = nil
     /// The tool and goals, for Garage levels.
     var garage: GarageSpec? = nil
+    /// The Finder window and steps, for Finder Translate levels (shown at `{{gui}}` in lesson.md).
+    var finder: FinderScene? = nil
     var args: [String] = []
     var stdin = ""
     var portable = false
